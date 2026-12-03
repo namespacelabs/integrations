@@ -17,3 +17,13 @@ func GlobalEndpoint() string {
 
 	return "https://private-api.global.namespaceapis.com"
 }
+
+// PublicGlobalEndpoint returns the endpoint of Namespace's public global API
+// (e.g. runner profiles, egress policies).
+func PublicGlobalEndpoint() string {
+	if v := os.Getenv("NSC_PUBLIC_GLOBAL_ENDPOINT"); v != "" {
+		return v
+	}
+
+	return "https://global.namespaceapis.com"
+}
