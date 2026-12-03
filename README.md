@@ -25,6 +25,33 @@ Also, it provides convenience wrappers to simplify the upload/download of artifa
 For large artifacts, `storage/downloader` supports parallel downloads, retries, and resuming partial downloads.
 The public API definition can be found at [buf.build/namespace](https://buf.build/namespace/cloud/docs/main:namespace.cloud.storage.v1beta).
 
+### Runner profile and egress policy SDKs
+
+`api/github` provides a client for GitHub runner profiles
+([`namespace.cloud.github.v1beta.ProfileService`](https://buf.build/namespace/cloud/docs/main:namespace.cloud.github.v1beta)), and
+`api/network` one for workspace egress policies
+([`namespace.cloud.network.v1beta.EgressPolicyService`](https://buf.build/namespace/cloud/docs/main:namespace.cloud.network.v1beta)).
+Both connect to `https://global.namespaceapis.com` by default (override with `NSC_PUBLIC_GLOBAL_ENDPOINT`).
+
+### Testing against fakes
+
+`api/apitest` provides in-memory fakes of Namespace APIs for tests, currently
+runner profiles and egress policies. They copy production's validation rules,
+error codes and messages, defaults and normalization, and version semantics,
+so code tested against them behaves the same way against Namespace.
+
+```go
+srv, err := apitest.NewServer()
+if err != nil { ... }
+defer srv.Close()
+
+cli, err := srv.GitHubClient(ctx) // or srv.NetworkClient(ctx)
+```
+
+`apitest.NewTLSServer` listens on a localhost port, for callers running in
+another process. See the package documentation for the configuration knobs
+and what is not modeled.
+
 ### Protobuf definitions
 
 Generated Go protobuf and gRPC packages are checked in under `proto`.
