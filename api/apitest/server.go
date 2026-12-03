@@ -19,6 +19,7 @@ import (
 	"google.golang.org/grpc/credentials"
 	"google.golang.org/grpc/test/bufconn"
 	"namespacelabs.dev/go-ids"
+	"namespacelabs.dev/integrations/api"
 	"namespacelabs.dev/integrations/api/github"
 	"namespacelabs.dev/integrations/api/network"
 	"namespacelabs.dev/integrations/nsc/grpcapi"
@@ -119,6 +120,7 @@ func NewServer(opts ...Option) (*Server, error) {
 	lis := bufconn.Listen(4 << 20)
 	s, err := newServer(lis, bufconnEndpoint, opts)
 	if err != nil {
+		lis.Close()
 		return nil, err
 	}
 	s.bufconn = lis
@@ -205,9 +207,9 @@ func (s *Server) DialOptions() []grpc.DialOption {
 // Conn opens a new client connection to the server. If token is non-empty,
 // it is sent as a bearer token.
 func (s *Server) Conn(ctx context.Context, token string) (*grpc.ClientConn, error) {
-	var ts = StaticToken(token)
-	if token == "" {
-		ts = nil
+	var ts api.TokenSource
+	if token != "" {
+		ts = StaticToken(token)
 	}
 	return grpcapi.NewConnectionWithEndpoint(ctx, s.endpoint, ts, s.DialOptions()...)
 }
@@ -231,17 +233,21 @@ func (s *Server) NetworkClient(ctx context.Context, opts ...ClientOption) (netwo
 }
 
 // ClientOption configures clients returned by GitHubClient and NetworkClient.
-type ClientOption func(*string)
+type ClientOption func(*clientOptions)
+
+type clientOptions struct {
+	token string
+}
 
 // WithClientToken makes the client send tok as its bearer token.
-func WithClientToken(tok string) ClientOption { return func(t *string) { *t = tok } }
+func WithClientToken(tok string) ClientOption { return func(o *clientOptions) { o.token = tok } }
 
 func clientToken(opts []ClientOption) string {
-	var tok string
-	for _, o := range opts {
-		o(&tok)
+	var o clientOptions
+	for _, opt := range opts {
+		opt(&o)
 	}
-	return tok
+	return o.token
 }
 
 // Close stops the server and closes its listener.
@@ -301,18 +307,25 @@ type workspace struct {
 	newID       func() string
 	imageBuilds ImageBuildPolicy
 
+	// knownRulesets is cfg.KnownRulesets, normalized.
+	knownRulesets map[string]struct{}
+
 	egress   []*storedEgressPolicy // insertion order
 	profiles []*storedProfile      // creation order
-
-	defaultsCreated bool
 }
 
 func newWorkspace(o options) *workspace {
+	known := make(map[string]struct{}, len(o.config.KnownRulesets))
+	for _, tag := range o.config.KnownRulesets {
+		known[normalizeRulesetTag(tag)] = struct{}{}
+	}
+
 	return &workspace{
-		cfg:         o.config,
-		now:         o.clock,
-		newID:       o.newID,
-		imageBuilds: o.imageBuilds,
+		cfg:           o.config,
+		now:           o.clock,
+		newID:         o.newID,
+		imageBuilds:   o.imageBuilds,
+		knownRulesets: known,
 	}
 }
 

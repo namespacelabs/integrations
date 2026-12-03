@@ -57,7 +57,7 @@ func (s *EgressPolicyService) CreateEgressPolicy(ctx context.Context, req *netwo
 	s.ws.mu.Lock()
 	defer s.ws.mu.Unlock()
 
-	if err := validateEgressPolicy(req.GetPolicy(), s.ws.knownRulesets()); err != nil {
+	if err := validateEgressPolicy(req.GetPolicy(), s.ws.knownRulesets); err != nil {
 		return nil, err
 	}
 
@@ -88,7 +88,7 @@ func (s *EgressPolicyService) UpdateEgressPolicy(ctx context.Context, req *netwo
 	s.ws.mu.Lock()
 	defer s.ws.mu.Unlock()
 
-	if err := validateEgressPolicy(req.GetPolicy(), s.ws.knownRulesets()); err != nil {
+	if err := validateEgressPolicy(req.GetPolicy(), s.ws.knownRulesets); err != nil {
 		return nil, err
 	}
 
@@ -213,14 +213,6 @@ func (w *workspace) findEgress(tag string) *storedEgressPolicy {
 	return nil
 }
 
-func (w *workspace) knownRulesets() map[string]struct{} {
-	known := map[string]struct{}{}
-	for _, tag := range w.cfg.KnownRulesets {
-		known[normalizeRulesetTag(tag)] = struct{}{}
-	}
-	return known
-}
-
 // storedEgressForm returns the policy as production stores and returns it:
 // unchanged, except that from_endpoint headers sent with a plain value are
 // returned as value_from.static.
@@ -312,6 +304,8 @@ func validateEgressPolicy(p *networkv1beta.EgressPolicy, knownRulesets map[strin
 			return invalidf("policy %q rule #%d: too many match_domains, max allowed is %d", tag, i, maxEgressPolicyDomainsPerRule)
 		}
 
+		// validateDomainAllowlist also limits the length, but the store
+		// checks it first with its own error message.
 		for _, d := range domains {
 			if len(d) > maxEgressPolicyDomainLength {
 				return invalidf("policy %q rule #%d: match domain too long, max length allowed is %d", tag, i, maxEgressPolicyDomainLength)
@@ -332,11 +326,14 @@ func validateEgressPolicy(p *networkv1beta.EgressPolicy, knownRulesets map[strin
 			if !dpi {
 				return invalidf("policy %q rule #%d: PROXY rule requires deep_packet_inspection to be enabled", tag, i)
 			}
-			if via := strings.TrimSpace(r.GetProxy().GetViaDomain()); via == "" {
+			via := strings.TrimSpace(r.GetProxy().GetViaDomain())
+			if via == "" {
 				return invalidf("policy %q rule #%d: PROXY rule requires proxy.via_domain", tag, i)
-			} else if len(via) > maxEgressPolicyStringFieldLength {
+			}
+			if len(via) > maxEgressPolicyStringFieldLength {
 				return invalidf("policy %q rule #%d: proxy.via_domain is too long, max length allowed is %d", tag, i, maxEgressPolicyStringFieldLength)
 			}
+			// Production validates the untrimmed value.
 			if err := validateProxyTarget(r.GetProxy().GetViaDomain()); err != nil {
 				return invalidf("policy %q rule #%d: %v", tag, i, err)
 			}
@@ -467,7 +464,7 @@ func validateInject(tag string, i int, inject *networkv1beta.EgressPolicySpec_In
 
 func validateDomainAllowlist(domains []string) error {
 	for _, domain := range domains {
-		if len(domain) > 256 || !allowlistDomainRegex.MatchString(domain) {
+		if len(domain) > maxEgressPolicyDomainLength || !allowlistDomainRegex.MatchString(domain) {
 			return fmt.Errorf("invalid egress allowlist domain %q: must be a DNS name of up to 256 characters (letters, digits, hyphens, underscores and dots; optional \"*.\" prefix and trailing dot)", domain)
 		}
 	}

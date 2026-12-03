@@ -139,7 +139,52 @@ func TestDefaultProfiles(t *testing.T) {
 	}
 	list, err = cli.ListProfiles(ctx, &emptypb.Empty{})
 	require.NoError(t, err)
-	assert.Len(t, list.GetProfiles(), 2)
+	assert.Equal(t, []string{"default", "default-arm64"}, profileTags(list.GetProfiles()))
+
+	// Like production, defaults are checked in order and the walk stops at
+	// the first one that exists: a deleted "default" comes back...
+	_, err = cli.DeleteProfile(ctx, &githubv1beta.DeleteProfileRequest{ProfileId: list.GetProfiles()[0].GetProfileId()})
+	require.NoError(t, err)
+	list, err = cli.ListProfiles(ctx, &emptypb.Empty{})
+	require.NoError(t, err)
+	assert.ElementsMatch(t, []string{"default", "default-arm64"}, profileTags(list.GetProfiles()))
+
+	// ...but a deleted "default-arm64" does not, while "default" exists.
+	for _, p := range list.GetProfiles() {
+		if p.GetSpec().GetTag() == "default-arm64" {
+			_, err = cli.DeleteProfile(ctx, &githubv1beta.DeleteProfileRequest{ProfileId: p.GetProfileId()})
+			require.NoError(t, err)
+		}
+	}
+	list, err = cli.ListProfiles(ctx, &emptypb.Empty{})
+	require.NoError(t, err)
+	assert.Equal(t, []string{"default"}, profileTags(list.GetProfiles()))
+}
+
+func profileTags(profiles []*githubv1beta.RunnerProfileWithStatus) []string {
+	var tags []string
+	for _, p := range profiles {
+		tags = append(tags, p.GetSpec().GetTag())
+	}
+	return tags
+}
+
+func TestRejectedCreateDoesNotConsumeIDs(t *testing.T) {
+	ctx := context.Background()
+	srv := newTestServer(t, sequentialIDs(), WithConfig(func() Config { c := DefaultConfig(); c.DisableDefaultProfiles = true; return c }()))
+	cli := githubClient(t, srv)
+
+	_, err := cli.CreateProfile(ctx, &githubv1beta.CreateProfileRequest{Spec: linuxSpec("ci")})
+	require.NoError(t, err)
+
+	dup := linuxSpec("ci")
+	dup.CustomRunnerImageSpec = &githubv1beta.CustomRunnerImageSpec{DockerSpec: &githubv1beta.DockerBaseImageSpec{DockerfileContent: "FROM scratch"}}
+	_, err = cli.CreateProfile(ctx, &githubv1beta.CreateProfileRequest{Spec: dup})
+	requireStatus(t, err, codes.FailedPrecondition, "profile with same tag already exists")
+
+	created, err := cli.CreateProfile(ctx, &githubv1beta.CreateProfileRequest{Spec: linuxSpec("ci-2")})
+	require.NoError(t, err)
+	assert.Equal(t, "ghpf_id000002", created.GetProfile().GetProfileId())
 }
 
 func TestProfileValidation(t *testing.T) {

@@ -40,5 +40,8 @@ func NewClientFromConn(conn *grpc.ClientConn) Client {
 }
 
 func (c Client) Close() error {
+	if c.Conn == nil {
+		return nil
+	}
 	return c.Conn.Close()
 }

@@ -35,8 +35,21 @@ var (
 	supportedWindowsOS   = []string{"windows-2022", "windows-2025", "windows-2025-vs2026"}
 	supportedMacReleases = []string{"sonoma", "sequoia", "sequoia-stable", "tahoe", "tahoe-latest", "tahoe-slim", "tahoe-slim-latest", "tahoe-xcode-26.4.x", "tahoe-xcode-26.4.x-latest", "goldengate", "goldengate-edge"}
 
-	defaultProfileTags = []string{profilePrefix + "-default", profilePrefix + "-default-arm64"}
+	// defaultProfiles are the built-in profiles every workspace gets.
+	defaultProfiles = []struct{ tag, description, arch string }{
+		{profilePrefix + "-default", "Default Namespace Runner Profile Label", "amd64"},
+		{profilePrefix + "-default-arm64", "Default Namespace ARM64 Runner Profile Label", "arm64"},
+	}
 )
+
+func isDefaultProfileTag(fullTag string) bool {
+	for _, d := range defaultProfiles {
+		if d.tag == fullTag {
+			return true
+		}
+	}
+	return false
+}
 
 // ImageBuildPolicy controls how the fake completes custom runner image builds.
 type ImageBuildPolicy struct {
@@ -93,8 +106,12 @@ type storedProfile struct {
 	images    []*storedImage
 }
 
-func (p *storedProfile) egressRef() string {
-	if np := p.spec.GetNetworkPolicy(); np.GetEgress() == githubv1beta.NetworkPolicy_EGRESS_POLICY_TAG {
+var errDefaultProfile = invalidf("default profiles cannot be created or updated")
+
+func (p *storedProfile) egressRef() string { return egressRefOf(p.spec) }
+
+func egressRefOf(spec *githubv1beta.RunnerProfileSpec) string {
+	if np := spec.GetNetworkPolicy(); np.GetEgress() == githubv1beta.NetworkPolicy_EGRESS_POLICY_TAG {
 		return np.GetEgressPolicyTag()
 	}
 	return ""
@@ -103,8 +120,8 @@ func (p *storedProfile) egressRef() string {
 func (s *ProfileService) CreateProfile(ctx context.Context, req *githubv1beta.CreateProfileRequest) (*githubv1beta.CreateProfileResponse, error) {
 	spec := publicSpecToStored(req.GetSpec())
 
-	if slices.Contains(defaultProfileTags, spec.GetTag()) {
-		return nil, invalidf("default profiles cannot be created or updated")
+	if isDefaultProfileTag(spec.GetTag()) {
+		return nil, errDefaultProfile
 	}
 
 	s.ws.mu.Lock()
@@ -118,26 +135,17 @@ func (s *ProfileService) CreateProfile(ctx context.Context, req *githubv1beta.Cr
 		return nil, err
 	}
 
-	now := s.ws.timestamp()
-	p := &storedProfile{
-		id:        profileIDPrefix + "_" + s.ws.newID(),
-		spec:      normalizeStoredSpec(spec),
-		version:   1,
-		createdAt: now,
-	}
-
-	if img := imageSpecOf(spec); img != nil {
-		p.images = []*storedImage{s.ws.startBuild(p, *img)}
-	}
-
 	if s.ws.findProfileByTag(spec.GetTag()) != nil {
 		return nil, status.Error(codes.FailedPrecondition, "profile with same tag already exists")
 	}
 
-	if err := s.ws.checkEgressReference("", p.egressRef()); err != nil {
+	if err := s.ws.checkEgressReference("", egressRefOf(spec)); err != nil {
 		return nil, err
 	}
 
+	// Only allocate IDs and start builds once the request is known to
+	// succeed, so rejected requests don't consume WithIDGenerator values.
+	p := s.ws.newStoredProfile(spec)
 	s.ws.profiles = append(s.ws.profiles, p)
 
 	return &githubv1beta.CreateProfileResponse{Profile: p.toPublic()}, nil
@@ -148,6 +156,8 @@ func (s *ProfileService) UpdateProfile(ctx context.Context, req *githubv1beta.Up
 		return nil, err
 	}
 
+	// Unlike CreateProfile, production does not reject default profile
+	// tags here: default profiles can be updated, and renamed to.
 	spec := publicSpecToStored(req.GetSpec())
 
 	s.ws.mu.Lock()
@@ -268,16 +278,7 @@ func (s *ProfileService) Put(spec *githubv1beta.RunnerProfileSpec) string {
 	s.ws.mu.Lock()
 	defer s.ws.mu.Unlock()
 
-	stored := publicSpecToStored(spec)
-	p := &storedProfile{
-		id:        profileIDPrefix + "_" + s.ws.newID(),
-		spec:      normalizeStoredSpec(stored),
-		version:   1,
-		createdAt: s.ws.timestamp(),
-	}
-	if img := imageSpecOf(stored); img != nil {
-		p.images = []*storedImage{s.ws.startBuild(p, *img)}
-	}
+	p := s.ws.newStoredProfile(publicSpecToStored(spec))
 	s.ws.profiles = append(s.ws.profiles, p)
 	return p.id
 }
@@ -337,6 +338,21 @@ func (w *workspace) timestamp() *timestamppb.Timestamp {
 	return timestamppb.New(w.now())
 }
 
+// newStoredProfile builds a new version-1 profile from a stored-form spec and
+// starts its custom image build, if any. It does not add it to the workspace.
+func (w *workspace) newStoredProfile(spec *githubv1beta.RunnerProfileSpec) *storedProfile {
+	p := &storedProfile{
+		id:        profileIDPrefix + "_" + w.newID(),
+		spec:      normalizeStoredSpec(spec),
+		version:   1,
+		createdAt: w.timestamp(),
+	}
+	if img := imageSpecOf(spec); img != nil {
+		p.images = []*storedImage{w.startBuild(p, *img)}
+	}
+	return p
+}
+
 func (w *workspace) findProfileByID(id string) *storedProfile {
 	for _, p := range w.profiles {
 		if p.id == id {
@@ -370,16 +386,15 @@ func (w *workspace) ensureDefaultProfiles() {
 		return
 	}
 
-	for _, tag := range defaultProfileTags {
-		if w.findProfileByTag(tag) != nil {
+	// Mirrors production's ensureDefaultProfilesForTenant: walk the defaults
+	// in order, creating missing ones, and stop at the first one that
+	// exists. So a deleted "default" comes back, but a deleted
+	// "default-arm64" only does if "default" is gone too. Defaults are
+	// stored without normalization, a version or a creation time.
+	for _, d := range defaultProfiles {
+		if w.findProfileByTag(d.tag) != nil {
 			return
 		}
-	}
-
-	for _, d := range []struct{ tag, description, arch string }{
-		{profilePrefix + "-default", "Default Namespace Runner Profile Label", "amd64"},
-		{profilePrefix + "-default-arm64", "Default Namespace ARM64 Runner Profile Label", "arm64"},
-	} {
 		w.profiles = append(w.profiles, &storedProfile{
 			id: profileIDPrefix + "_" + w.newID(),
 			spec: &githubv1beta.RunnerProfileSpec{
@@ -489,8 +504,8 @@ func (p *storedProfile) toPublic() *githubv1beta.RunnerProfileWithStatus {
 		ProfileId: p.id,
 		Spec:      spec,
 		Version:   p.version,
-		CreatedAt: p.createdAt,
-		UpdatedAt: p.updatedAt,
+		CreatedAt: proto.CloneOf(p.createdAt),
+		UpdatedAt: proto.CloneOf(p.updatedAt),
 		Status:    st,
 	}
 }
@@ -624,6 +639,8 @@ func (w *workspace) validateProfile(spec *githubv1beta.RunnerProfileSpec) error 
 		return invalidf("profile tag is invalid, it cannot contain the prefix %q", profilePrefix)
 	}
 
+	// Production compares the shape OS as sent, without lowercasing it, even
+	// though shape validation lowercases it. Keep the raw value.
 	shapeOS := spec.GetInstanceShape().GetOs()
 
 	if !slices.Contains(supportedArch, spec.GetInstanceShape().GetMachineArch()) {
