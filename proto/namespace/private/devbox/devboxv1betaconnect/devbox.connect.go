@@ -5,13 +5,14 @@
 package devboxv1betaconnect
 
 import (
-	connect "connectrpc.com/connect"
 	context "context"
 	errors "errors"
-	emptypb "google.golang.org/protobuf/types/known/emptypb"
-	devbox "namespacelabs.dev/integrations/proto/namespace/private/devbox"
 	http "net/http"
 	strings "strings"
+
+	connect "connectrpc.com/connect"
+	emptypb "google.golang.org/protobuf/types/known/emptypb"
+	devbox "namespacelabs.dev/integrations/proto/namespace/private/devbox"
 )
 
 // This is a compile-time assertion to ensure that this generated file and the connect package are
@@ -39,6 +40,9 @@ const (
 	// DevBoxServiceCreateFromTemplateProcedure is the fully-qualified name of the DevBoxService's
 	// CreateFromTemplate RPC.
 	DevBoxServiceCreateFromTemplateProcedure = "/namespace.private.devbox.v1beta.DevBoxService/CreateFromTemplate"
+	// DevBoxServiceCreateFromBlueprintProcedure is the fully-qualified name of the DevBoxService's
+	// CreateFromBlueprint RPC.
+	DevBoxServiceCreateFromBlueprintProcedure = "/namespace.private.devbox.v1beta.DevBoxService/CreateFromBlueprint"
 	// DevBoxServiceCreateFromDevboxProcedure is the fully-qualified name of the DevBoxService's
 	// CreateFromDevbox RPC.
 	DevBoxServiceCreateFromDevboxProcedure = "/namespace.private.devbox.v1beta.DevBoxService/CreateFromDevbox"
@@ -83,6 +87,24 @@ const (
 	// DevBoxServiceExpireTemplateProcedure is the fully-qualified name of the DevBoxService's
 	// ExpireTemplate RPC.
 	DevBoxServiceExpireTemplateProcedure = "/namespace.private.devbox.v1beta.DevBoxService/ExpireTemplate"
+	// DevBoxServiceCreateBlueprintProcedure is the fully-qualified name of the DevBoxService's
+	// CreateBlueprint RPC.
+	DevBoxServiceCreateBlueprintProcedure = "/namespace.private.devbox.v1beta.DevBoxService/CreateBlueprint"
+	// DevBoxServiceEnsureBlueprintProcedure is the fully-qualified name of the DevBoxService's
+	// EnsureBlueprint RPC.
+	DevBoxServiceEnsureBlueprintProcedure = "/namespace.private.devbox.v1beta.DevBoxService/EnsureBlueprint"
+	// DevBoxServiceUpdateBlueprintProcedure is the fully-qualified name of the DevBoxService's
+	// UpdateBlueprint RPC.
+	DevBoxServiceUpdateBlueprintProcedure = "/namespace.private.devbox.v1beta.DevBoxService/UpdateBlueprint"
+	// DevBoxServiceFetchBlueprintProcedure is the fully-qualified name of the DevBoxService's
+	// FetchBlueprint RPC.
+	DevBoxServiceFetchBlueprintProcedure = "/namespace.private.devbox.v1beta.DevBoxService/FetchBlueprint"
+	// DevBoxServiceListBlueprintsProcedure is the fully-qualified name of the DevBoxService's
+	// ListBlueprints RPC.
+	DevBoxServiceListBlueprintsProcedure = "/namespace.private.devbox.v1beta.DevBoxService/ListBlueprints"
+	// DevBoxServiceExpireBlueprintProcedure is the fully-qualified name of the DevBoxService's
+	// ExpireBlueprint RPC.
+	DevBoxServiceExpireBlueprintProcedure = "/namespace.private.devbox.v1beta.DevBoxService/ExpireBlueprint"
 	// DevBoxServiceWireImageProcedure is the fully-qualified name of the DevBoxService's WireImage RPC.
 	DevBoxServiceWireImageProcedure = "/namespace.private.devbox.v1beta.DevBoxService/WireImage"
 	// DevBoxServiceOptimizeImageProcedure is the fully-qualified name of the DevBoxService's
@@ -141,6 +163,7 @@ var (
 	devBoxServiceServiceDescriptor                         = devbox.File_proto_namespace_private_devbox_devbox_proto.Services().ByName("DevBoxService")
 	devBoxServiceCreateMethodDescriptor                    = devBoxServiceServiceDescriptor.Methods().ByName("Create")
 	devBoxServiceCreateFromTemplateMethodDescriptor        = devBoxServiceServiceDescriptor.Methods().ByName("CreateFromTemplate")
+	devBoxServiceCreateFromBlueprintMethodDescriptor       = devBoxServiceServiceDescriptor.Methods().ByName("CreateFromBlueprint")
 	devBoxServiceCreateFromDevboxMethodDescriptor          = devBoxServiceServiceDescriptor.Methods().ByName("CreateFromDevbox")
 	devBoxServiceActivateMethodDescriptor                  = devBoxServiceServiceDescriptor.Methods().ByName("Activate")
 	devBoxServiceStreamActivateMethodDescriptor            = devBoxServiceServiceDescriptor.Methods().ByName("StreamActivate")
@@ -158,6 +181,12 @@ var (
 	devBoxServiceFetchTemplateMethodDescriptor             = devBoxServiceServiceDescriptor.Methods().ByName("FetchTemplate")
 	devBoxServiceListTemplatesMethodDescriptor             = devBoxServiceServiceDescriptor.Methods().ByName("ListTemplates")
 	devBoxServiceExpireTemplateMethodDescriptor            = devBoxServiceServiceDescriptor.Methods().ByName("ExpireTemplate")
+	devBoxServiceCreateBlueprintMethodDescriptor           = devBoxServiceServiceDescriptor.Methods().ByName("CreateBlueprint")
+	devBoxServiceEnsureBlueprintMethodDescriptor           = devBoxServiceServiceDescriptor.Methods().ByName("EnsureBlueprint")
+	devBoxServiceUpdateBlueprintMethodDescriptor           = devBoxServiceServiceDescriptor.Methods().ByName("UpdateBlueprint")
+	devBoxServiceFetchBlueprintMethodDescriptor            = devBoxServiceServiceDescriptor.Methods().ByName("FetchBlueprint")
+	devBoxServiceListBlueprintsMethodDescriptor            = devBoxServiceServiceDescriptor.Methods().ByName("ListBlueprints")
+	devBoxServiceExpireBlueprintMethodDescriptor           = devBoxServiceServiceDescriptor.Methods().ByName("ExpireBlueprint")
 	devBoxServiceWireImageMethodDescriptor                 = devBoxServiceServiceDescriptor.Methods().ByName("WireImage")
 	devBoxServiceOptimizeImageMethodDescriptor             = devBoxServiceServiceDescriptor.Methods().ByName("OptimizeImage")
 	devBoxServiceExpireImageMethodDescriptor               = devBoxServiceServiceDescriptor.Methods().ByName("ExpireImage")
@@ -181,7 +210,10 @@ var (
 // DevBoxServiceClient is a client for the namespace.private.devbox.v1beta.DevBoxService service.
 type DevBoxServiceClient interface {
 	Create(context.Context, *connect.Request[devbox.CreateRequest]) (*connect.Response[devbox.CreateResponse], error)
+	// Retained for backwards compatibility; use CreateFromBlueprint instead.
 	CreateFromTemplate(context.Context, *connect.Request[devbox.CreateFromTemplateRequest]) (*connect.Response[devbox.CreateResponse], error)
+	CreateFromBlueprint(context.Context, *connect.Request[devbox.CreateFromBlueprintRequest]) (*connect.Response[devbox.CreateResponse], error)
+	// Experimental: this API is not stable and is not ready for production use.
 	CreateFromDevbox(context.Context, *connect.Request[devbox.CreateFromDevboxRequest]) (*connect.Response[devbox.CreateResponse], error)
 	Activate(context.Context, *connect.Request[devbox.ActivateRequest]) (*connect.Response[devbox.ActivateResponse], error)
 	StreamActivate(context.Context, *connect.Request[devbox.ActivateRequest]) (*connect.ServerStreamForClient[devbox.ActivateResponseChunk], error)
@@ -194,11 +226,24 @@ type DevBoxServiceClient interface {
 	ListSnapshots(context.Context, *connect.Request[devbox.ListSnapshotsRequest]) (*connect.Response[devbox.ListSnapshotsResponse], error)
 	AcquireLease(context.Context, *connect.Request[devbox.AcquireLeaseRequest]) (*connect.Response[devbox.AcquireLeaseResponse], error)
 	ReleaseLease(context.Context, *connect.Request[devbox.ReleaseLeaseRequest]) (*connect.Response[devbox.ReleaseLeaseResponse], error)
+	// Retained for backwards compatibility; use CreateBlueprint instead.
 	CreateTemplate(context.Context, *connect.Request[devbox.CreateTemplateRequest]) (*connect.Response[devbox.CreateTemplateResponse], error)
+	// Retained for backwards compatibility; use UpdateBlueprint instead.
 	UpdateTemplate(context.Context, *connect.Request[devbox.UpdateTemplateRequest]) (*connect.Response[devbox.UpdateTemplateResponse], error)
+	// Retained for backwards compatibility; use FetchBlueprint instead.
 	FetchTemplate(context.Context, *connect.Request[devbox.FetchTemplateRequest]) (*connect.Response[devbox.FetchTemplateResponse], error)
+	// Retained for backwards compatibility; use ListBlueprints instead.
 	ListTemplates(context.Context, *connect.Request[devbox.ListTemplatesRequest]) (*connect.Response[devbox.ListTemplatesResponse], error)
+	// Retained for backwards compatibility; use ExpireBlueprint instead.
 	ExpireTemplate(context.Context, *connect.Request[devbox.ExpireTemplateRequest]) (*connect.Response[devbox.ExpireTemplateResponse], error)
+	CreateBlueprint(context.Context, *connect.Request[devbox.CreateBlueprintRequest]) (*connect.Response[devbox.CreateBlueprintResponse], error)
+	// Fetch by spec.name, or create with the supplied parameters if missing.
+	// Existing blueprints are returned unchanged.
+	EnsureBlueprint(context.Context, *connect.Request[devbox.EnsureBlueprintRequest]) (*connect.Response[devbox.EnsureBlueprintResponse], error)
+	UpdateBlueprint(context.Context, *connect.Request[devbox.UpdateBlueprintRequest]) (*connect.Response[devbox.UpdateBlueprintResponse], error)
+	FetchBlueprint(context.Context, *connect.Request[devbox.FetchBlueprintRequest]) (*connect.Response[devbox.FetchBlueprintResponse], error)
+	ListBlueprints(context.Context, *connect.Request[devbox.ListBlueprintsRequest]) (*connect.Response[devbox.ListBlueprintsResponse], error)
+	ExpireBlueprint(context.Context, *connect.Request[devbox.ExpireBlueprintRequest]) (*connect.Response[devbox.ExpireBlueprintResponse], error)
 	WireImage(context.Context, *connect.Request[devbox.WireImageRequest]) (*connect.Response[devbox.WireImageResponse], error)
 	OptimizeImage(context.Context, *connect.Request[devbox.OptimizeImageRequest]) (*connect.ServerStreamForClient[devbox.OptimizeImageResponseChunk], error)
 	ExpireImage(context.Context, *connect.Request[devbox.ExpireImageRequest]) (*connect.Response[devbox.ExpireImageResponse], error)
@@ -239,6 +284,12 @@ func NewDevBoxServiceClient(httpClient connect.HTTPClient, baseURL string, opts 
 			httpClient,
 			baseURL+DevBoxServiceCreateFromTemplateProcedure,
 			connect.WithSchema(devBoxServiceCreateFromTemplateMethodDescriptor),
+			connect.WithClientOptions(opts...),
+		),
+		createFromBlueprint: connect.NewClient[devbox.CreateFromBlueprintRequest, devbox.CreateResponse](
+			httpClient,
+			baseURL+DevBoxServiceCreateFromBlueprintProcedure,
+			connect.WithSchema(devBoxServiceCreateFromBlueprintMethodDescriptor),
 			connect.WithClientOptions(opts...),
 		),
 		createFromDevbox: connect.NewClient[devbox.CreateFromDevboxRequest, devbox.CreateResponse](
@@ -341,6 +392,42 @@ func NewDevBoxServiceClient(httpClient connect.HTTPClient, baseURL string, opts 
 			httpClient,
 			baseURL+DevBoxServiceExpireTemplateProcedure,
 			connect.WithSchema(devBoxServiceExpireTemplateMethodDescriptor),
+			connect.WithClientOptions(opts...),
+		),
+		createBlueprint: connect.NewClient[devbox.CreateBlueprintRequest, devbox.CreateBlueprintResponse](
+			httpClient,
+			baseURL+DevBoxServiceCreateBlueprintProcedure,
+			connect.WithSchema(devBoxServiceCreateBlueprintMethodDescriptor),
+			connect.WithClientOptions(opts...),
+		),
+		ensureBlueprint: connect.NewClient[devbox.EnsureBlueprintRequest, devbox.EnsureBlueprintResponse](
+			httpClient,
+			baseURL+DevBoxServiceEnsureBlueprintProcedure,
+			connect.WithSchema(devBoxServiceEnsureBlueprintMethodDescriptor),
+			connect.WithClientOptions(opts...),
+		),
+		updateBlueprint: connect.NewClient[devbox.UpdateBlueprintRequest, devbox.UpdateBlueprintResponse](
+			httpClient,
+			baseURL+DevBoxServiceUpdateBlueprintProcedure,
+			connect.WithSchema(devBoxServiceUpdateBlueprintMethodDescriptor),
+			connect.WithClientOptions(opts...),
+		),
+		fetchBlueprint: connect.NewClient[devbox.FetchBlueprintRequest, devbox.FetchBlueprintResponse](
+			httpClient,
+			baseURL+DevBoxServiceFetchBlueprintProcedure,
+			connect.WithSchema(devBoxServiceFetchBlueprintMethodDescriptor),
+			connect.WithClientOptions(opts...),
+		),
+		listBlueprints: connect.NewClient[devbox.ListBlueprintsRequest, devbox.ListBlueprintsResponse](
+			httpClient,
+			baseURL+DevBoxServiceListBlueprintsProcedure,
+			connect.WithSchema(devBoxServiceListBlueprintsMethodDescriptor),
+			connect.WithClientOptions(opts...),
+		),
+		expireBlueprint: connect.NewClient[devbox.ExpireBlueprintRequest, devbox.ExpireBlueprintResponse](
+			httpClient,
+			baseURL+DevBoxServiceExpireBlueprintProcedure,
+			connect.WithSchema(devBoxServiceExpireBlueprintMethodDescriptor),
 			connect.WithClientOptions(opts...),
 		),
 		wireImage: connect.NewClient[devbox.WireImageRequest, devbox.WireImageResponse](
@@ -458,6 +545,7 @@ func NewDevBoxServiceClient(httpClient connect.HTTPClient, baseURL string, opts 
 type devBoxServiceClient struct {
 	create                    *connect.Client[devbox.CreateRequest, devbox.CreateResponse]
 	createFromTemplate        *connect.Client[devbox.CreateFromTemplateRequest, devbox.CreateResponse]
+	createFromBlueprint       *connect.Client[devbox.CreateFromBlueprintRequest, devbox.CreateResponse]
 	createFromDevbox          *connect.Client[devbox.CreateFromDevboxRequest, devbox.CreateResponse]
 	activate                  *connect.Client[devbox.ActivateRequest, devbox.ActivateResponse]
 	streamActivate            *connect.Client[devbox.ActivateRequest, devbox.ActivateResponseChunk]
@@ -475,6 +563,12 @@ type devBoxServiceClient struct {
 	fetchTemplate             *connect.Client[devbox.FetchTemplateRequest, devbox.FetchTemplateResponse]
 	listTemplates             *connect.Client[devbox.ListTemplatesRequest, devbox.ListTemplatesResponse]
 	expireTemplate            *connect.Client[devbox.ExpireTemplateRequest, devbox.ExpireTemplateResponse]
+	createBlueprint           *connect.Client[devbox.CreateBlueprintRequest, devbox.CreateBlueprintResponse]
+	ensureBlueprint           *connect.Client[devbox.EnsureBlueprintRequest, devbox.EnsureBlueprintResponse]
+	updateBlueprint           *connect.Client[devbox.UpdateBlueprintRequest, devbox.UpdateBlueprintResponse]
+	fetchBlueprint            *connect.Client[devbox.FetchBlueprintRequest, devbox.FetchBlueprintResponse]
+	listBlueprints            *connect.Client[devbox.ListBlueprintsRequest, devbox.ListBlueprintsResponse]
+	expireBlueprint           *connect.Client[devbox.ExpireBlueprintRequest, devbox.ExpireBlueprintResponse]
 	wireImage                 *connect.Client[devbox.WireImageRequest, devbox.WireImageResponse]
 	optimizeImage             *connect.Client[devbox.OptimizeImageRequest, devbox.OptimizeImageResponseChunk]
 	expireImage               *connect.Client[devbox.ExpireImageRequest, devbox.ExpireImageResponse]
@@ -503,6 +597,11 @@ func (c *devBoxServiceClient) Create(ctx context.Context, req *connect.Request[d
 // CreateFromTemplate calls namespace.private.devbox.v1beta.DevBoxService.CreateFromTemplate.
 func (c *devBoxServiceClient) CreateFromTemplate(ctx context.Context, req *connect.Request[devbox.CreateFromTemplateRequest]) (*connect.Response[devbox.CreateResponse], error) {
 	return c.createFromTemplate.CallUnary(ctx, req)
+}
+
+// CreateFromBlueprint calls namespace.private.devbox.v1beta.DevBoxService.CreateFromBlueprint.
+func (c *devBoxServiceClient) CreateFromBlueprint(ctx context.Context, req *connect.Request[devbox.CreateFromBlueprintRequest]) (*connect.Response[devbox.CreateResponse], error) {
+	return c.createFromBlueprint.CallUnary(ctx, req)
 }
 
 // CreateFromDevbox calls namespace.private.devbox.v1beta.DevBoxService.CreateFromDevbox.
@@ -588,6 +687,36 @@ func (c *devBoxServiceClient) ListTemplates(ctx context.Context, req *connect.Re
 // ExpireTemplate calls namespace.private.devbox.v1beta.DevBoxService.ExpireTemplate.
 func (c *devBoxServiceClient) ExpireTemplate(ctx context.Context, req *connect.Request[devbox.ExpireTemplateRequest]) (*connect.Response[devbox.ExpireTemplateResponse], error) {
 	return c.expireTemplate.CallUnary(ctx, req)
+}
+
+// CreateBlueprint calls namespace.private.devbox.v1beta.DevBoxService.CreateBlueprint.
+func (c *devBoxServiceClient) CreateBlueprint(ctx context.Context, req *connect.Request[devbox.CreateBlueprintRequest]) (*connect.Response[devbox.CreateBlueprintResponse], error) {
+	return c.createBlueprint.CallUnary(ctx, req)
+}
+
+// EnsureBlueprint calls namespace.private.devbox.v1beta.DevBoxService.EnsureBlueprint.
+func (c *devBoxServiceClient) EnsureBlueprint(ctx context.Context, req *connect.Request[devbox.EnsureBlueprintRequest]) (*connect.Response[devbox.EnsureBlueprintResponse], error) {
+	return c.ensureBlueprint.CallUnary(ctx, req)
+}
+
+// UpdateBlueprint calls namespace.private.devbox.v1beta.DevBoxService.UpdateBlueprint.
+func (c *devBoxServiceClient) UpdateBlueprint(ctx context.Context, req *connect.Request[devbox.UpdateBlueprintRequest]) (*connect.Response[devbox.UpdateBlueprintResponse], error) {
+	return c.updateBlueprint.CallUnary(ctx, req)
+}
+
+// FetchBlueprint calls namespace.private.devbox.v1beta.DevBoxService.FetchBlueprint.
+func (c *devBoxServiceClient) FetchBlueprint(ctx context.Context, req *connect.Request[devbox.FetchBlueprintRequest]) (*connect.Response[devbox.FetchBlueprintResponse], error) {
+	return c.fetchBlueprint.CallUnary(ctx, req)
+}
+
+// ListBlueprints calls namespace.private.devbox.v1beta.DevBoxService.ListBlueprints.
+func (c *devBoxServiceClient) ListBlueprints(ctx context.Context, req *connect.Request[devbox.ListBlueprintsRequest]) (*connect.Response[devbox.ListBlueprintsResponse], error) {
+	return c.listBlueprints.CallUnary(ctx, req)
+}
+
+// ExpireBlueprint calls namespace.private.devbox.v1beta.DevBoxService.ExpireBlueprint.
+func (c *devBoxServiceClient) ExpireBlueprint(ctx context.Context, req *connect.Request[devbox.ExpireBlueprintRequest]) (*connect.Response[devbox.ExpireBlueprintResponse], error) {
+	return c.expireBlueprint.CallUnary(ctx, req)
 }
 
 // WireImage calls namespace.private.devbox.v1beta.DevBoxService.WireImage.
@@ -688,7 +817,10 @@ func (c *devBoxServiceClient) Metadata(ctx context.Context, req *connect.Request
 // service.
 type DevBoxServiceHandler interface {
 	Create(context.Context, *connect.Request[devbox.CreateRequest]) (*connect.Response[devbox.CreateResponse], error)
+	// Retained for backwards compatibility; use CreateFromBlueprint instead.
 	CreateFromTemplate(context.Context, *connect.Request[devbox.CreateFromTemplateRequest]) (*connect.Response[devbox.CreateResponse], error)
+	CreateFromBlueprint(context.Context, *connect.Request[devbox.CreateFromBlueprintRequest]) (*connect.Response[devbox.CreateResponse], error)
+	// Experimental: this API is not stable and is not ready for production use.
 	CreateFromDevbox(context.Context, *connect.Request[devbox.CreateFromDevboxRequest]) (*connect.Response[devbox.CreateResponse], error)
 	Activate(context.Context, *connect.Request[devbox.ActivateRequest]) (*connect.Response[devbox.ActivateResponse], error)
 	StreamActivate(context.Context, *connect.Request[devbox.ActivateRequest], *connect.ServerStream[devbox.ActivateResponseChunk]) error
@@ -701,11 +833,24 @@ type DevBoxServiceHandler interface {
 	ListSnapshots(context.Context, *connect.Request[devbox.ListSnapshotsRequest]) (*connect.Response[devbox.ListSnapshotsResponse], error)
 	AcquireLease(context.Context, *connect.Request[devbox.AcquireLeaseRequest]) (*connect.Response[devbox.AcquireLeaseResponse], error)
 	ReleaseLease(context.Context, *connect.Request[devbox.ReleaseLeaseRequest]) (*connect.Response[devbox.ReleaseLeaseResponse], error)
+	// Retained for backwards compatibility; use CreateBlueprint instead.
 	CreateTemplate(context.Context, *connect.Request[devbox.CreateTemplateRequest]) (*connect.Response[devbox.CreateTemplateResponse], error)
+	// Retained for backwards compatibility; use UpdateBlueprint instead.
 	UpdateTemplate(context.Context, *connect.Request[devbox.UpdateTemplateRequest]) (*connect.Response[devbox.UpdateTemplateResponse], error)
+	// Retained for backwards compatibility; use FetchBlueprint instead.
 	FetchTemplate(context.Context, *connect.Request[devbox.FetchTemplateRequest]) (*connect.Response[devbox.FetchTemplateResponse], error)
+	// Retained for backwards compatibility; use ListBlueprints instead.
 	ListTemplates(context.Context, *connect.Request[devbox.ListTemplatesRequest]) (*connect.Response[devbox.ListTemplatesResponse], error)
+	// Retained for backwards compatibility; use ExpireBlueprint instead.
 	ExpireTemplate(context.Context, *connect.Request[devbox.ExpireTemplateRequest]) (*connect.Response[devbox.ExpireTemplateResponse], error)
+	CreateBlueprint(context.Context, *connect.Request[devbox.CreateBlueprintRequest]) (*connect.Response[devbox.CreateBlueprintResponse], error)
+	// Fetch by spec.name, or create with the supplied parameters if missing.
+	// Existing blueprints are returned unchanged.
+	EnsureBlueprint(context.Context, *connect.Request[devbox.EnsureBlueprintRequest]) (*connect.Response[devbox.EnsureBlueprintResponse], error)
+	UpdateBlueprint(context.Context, *connect.Request[devbox.UpdateBlueprintRequest]) (*connect.Response[devbox.UpdateBlueprintResponse], error)
+	FetchBlueprint(context.Context, *connect.Request[devbox.FetchBlueprintRequest]) (*connect.Response[devbox.FetchBlueprintResponse], error)
+	ListBlueprints(context.Context, *connect.Request[devbox.ListBlueprintsRequest]) (*connect.Response[devbox.ListBlueprintsResponse], error)
+	ExpireBlueprint(context.Context, *connect.Request[devbox.ExpireBlueprintRequest]) (*connect.Response[devbox.ExpireBlueprintResponse], error)
 	WireImage(context.Context, *connect.Request[devbox.WireImageRequest]) (*connect.Response[devbox.WireImageResponse], error)
 	OptimizeImage(context.Context, *connect.Request[devbox.OptimizeImageRequest], *connect.ServerStream[devbox.OptimizeImageResponseChunk]) error
 	ExpireImage(context.Context, *connect.Request[devbox.ExpireImageRequest]) (*connect.Response[devbox.ExpireImageResponse], error)
@@ -742,6 +887,12 @@ func NewDevBoxServiceHandler(svc DevBoxServiceHandler, opts ...connect.HandlerOp
 		DevBoxServiceCreateFromTemplateProcedure,
 		svc.CreateFromTemplate,
 		connect.WithSchema(devBoxServiceCreateFromTemplateMethodDescriptor),
+		connect.WithHandlerOptions(opts...),
+	)
+	devBoxServiceCreateFromBlueprintHandler := connect.NewUnaryHandler(
+		DevBoxServiceCreateFromBlueprintProcedure,
+		svc.CreateFromBlueprint,
+		connect.WithSchema(devBoxServiceCreateFromBlueprintMethodDescriptor),
 		connect.WithHandlerOptions(opts...),
 	)
 	devBoxServiceCreateFromDevboxHandler := connect.NewUnaryHandler(
@@ -844,6 +995,42 @@ func NewDevBoxServiceHandler(svc DevBoxServiceHandler, opts ...connect.HandlerOp
 		DevBoxServiceExpireTemplateProcedure,
 		svc.ExpireTemplate,
 		connect.WithSchema(devBoxServiceExpireTemplateMethodDescriptor),
+		connect.WithHandlerOptions(opts...),
+	)
+	devBoxServiceCreateBlueprintHandler := connect.NewUnaryHandler(
+		DevBoxServiceCreateBlueprintProcedure,
+		svc.CreateBlueprint,
+		connect.WithSchema(devBoxServiceCreateBlueprintMethodDescriptor),
+		connect.WithHandlerOptions(opts...),
+	)
+	devBoxServiceEnsureBlueprintHandler := connect.NewUnaryHandler(
+		DevBoxServiceEnsureBlueprintProcedure,
+		svc.EnsureBlueprint,
+		connect.WithSchema(devBoxServiceEnsureBlueprintMethodDescriptor),
+		connect.WithHandlerOptions(opts...),
+	)
+	devBoxServiceUpdateBlueprintHandler := connect.NewUnaryHandler(
+		DevBoxServiceUpdateBlueprintProcedure,
+		svc.UpdateBlueprint,
+		connect.WithSchema(devBoxServiceUpdateBlueprintMethodDescriptor),
+		connect.WithHandlerOptions(opts...),
+	)
+	devBoxServiceFetchBlueprintHandler := connect.NewUnaryHandler(
+		DevBoxServiceFetchBlueprintProcedure,
+		svc.FetchBlueprint,
+		connect.WithSchema(devBoxServiceFetchBlueprintMethodDescriptor),
+		connect.WithHandlerOptions(opts...),
+	)
+	devBoxServiceListBlueprintsHandler := connect.NewUnaryHandler(
+		DevBoxServiceListBlueprintsProcedure,
+		svc.ListBlueprints,
+		connect.WithSchema(devBoxServiceListBlueprintsMethodDescriptor),
+		connect.WithHandlerOptions(opts...),
+	)
+	devBoxServiceExpireBlueprintHandler := connect.NewUnaryHandler(
+		DevBoxServiceExpireBlueprintProcedure,
+		svc.ExpireBlueprint,
+		connect.WithSchema(devBoxServiceExpireBlueprintMethodDescriptor),
 		connect.WithHandlerOptions(opts...),
 	)
 	devBoxServiceWireImageHandler := connect.NewUnaryHandler(
@@ -960,6 +1147,8 @@ func NewDevBoxServiceHandler(svc DevBoxServiceHandler, opts ...connect.HandlerOp
 			devBoxServiceCreateHandler.ServeHTTP(w, r)
 		case DevBoxServiceCreateFromTemplateProcedure:
 			devBoxServiceCreateFromTemplateHandler.ServeHTTP(w, r)
+		case DevBoxServiceCreateFromBlueprintProcedure:
+			devBoxServiceCreateFromBlueprintHandler.ServeHTTP(w, r)
 		case DevBoxServiceCreateFromDevboxProcedure:
 			devBoxServiceCreateFromDevboxHandler.ServeHTTP(w, r)
 		case DevBoxServiceActivateProcedure:
@@ -994,6 +1183,18 @@ func NewDevBoxServiceHandler(svc DevBoxServiceHandler, opts ...connect.HandlerOp
 			devBoxServiceListTemplatesHandler.ServeHTTP(w, r)
 		case DevBoxServiceExpireTemplateProcedure:
 			devBoxServiceExpireTemplateHandler.ServeHTTP(w, r)
+		case DevBoxServiceCreateBlueprintProcedure:
+			devBoxServiceCreateBlueprintHandler.ServeHTTP(w, r)
+		case DevBoxServiceEnsureBlueprintProcedure:
+			devBoxServiceEnsureBlueprintHandler.ServeHTTP(w, r)
+		case DevBoxServiceUpdateBlueprintProcedure:
+			devBoxServiceUpdateBlueprintHandler.ServeHTTP(w, r)
+		case DevBoxServiceFetchBlueprintProcedure:
+			devBoxServiceFetchBlueprintHandler.ServeHTTP(w, r)
+		case DevBoxServiceListBlueprintsProcedure:
+			devBoxServiceListBlueprintsHandler.ServeHTTP(w, r)
+		case DevBoxServiceExpireBlueprintProcedure:
+			devBoxServiceExpireBlueprintHandler.ServeHTTP(w, r)
 		case DevBoxServiceWireImageProcedure:
 			devBoxServiceWireImageHandler.ServeHTTP(w, r)
 		case DevBoxServiceOptimizeImageProcedure:
@@ -1045,6 +1246,10 @@ func (UnimplementedDevBoxServiceHandler) Create(context.Context, *connect.Reques
 
 func (UnimplementedDevBoxServiceHandler) CreateFromTemplate(context.Context, *connect.Request[devbox.CreateFromTemplateRequest]) (*connect.Response[devbox.CreateResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("namespace.private.devbox.v1beta.DevBoxService.CreateFromTemplate is not implemented"))
+}
+
+func (UnimplementedDevBoxServiceHandler) CreateFromBlueprint(context.Context, *connect.Request[devbox.CreateFromBlueprintRequest]) (*connect.Response[devbox.CreateResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("namespace.private.devbox.v1beta.DevBoxService.CreateFromBlueprint is not implemented"))
 }
 
 func (UnimplementedDevBoxServiceHandler) CreateFromDevbox(context.Context, *connect.Request[devbox.CreateFromDevboxRequest]) (*connect.Response[devbox.CreateResponse], error) {
@@ -1113,6 +1318,30 @@ func (UnimplementedDevBoxServiceHandler) ListTemplates(context.Context, *connect
 
 func (UnimplementedDevBoxServiceHandler) ExpireTemplate(context.Context, *connect.Request[devbox.ExpireTemplateRequest]) (*connect.Response[devbox.ExpireTemplateResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("namespace.private.devbox.v1beta.DevBoxService.ExpireTemplate is not implemented"))
+}
+
+func (UnimplementedDevBoxServiceHandler) CreateBlueprint(context.Context, *connect.Request[devbox.CreateBlueprintRequest]) (*connect.Response[devbox.CreateBlueprintResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("namespace.private.devbox.v1beta.DevBoxService.CreateBlueprint is not implemented"))
+}
+
+func (UnimplementedDevBoxServiceHandler) EnsureBlueprint(context.Context, *connect.Request[devbox.EnsureBlueprintRequest]) (*connect.Response[devbox.EnsureBlueprintResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("namespace.private.devbox.v1beta.DevBoxService.EnsureBlueprint is not implemented"))
+}
+
+func (UnimplementedDevBoxServiceHandler) UpdateBlueprint(context.Context, *connect.Request[devbox.UpdateBlueprintRequest]) (*connect.Response[devbox.UpdateBlueprintResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("namespace.private.devbox.v1beta.DevBoxService.UpdateBlueprint is not implemented"))
+}
+
+func (UnimplementedDevBoxServiceHandler) FetchBlueprint(context.Context, *connect.Request[devbox.FetchBlueprintRequest]) (*connect.Response[devbox.FetchBlueprintResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("namespace.private.devbox.v1beta.DevBoxService.FetchBlueprint is not implemented"))
+}
+
+func (UnimplementedDevBoxServiceHandler) ListBlueprints(context.Context, *connect.Request[devbox.ListBlueprintsRequest]) (*connect.Response[devbox.ListBlueprintsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("namespace.private.devbox.v1beta.DevBoxService.ListBlueprints is not implemented"))
+}
+
+func (UnimplementedDevBoxServiceHandler) ExpireBlueprint(context.Context, *connect.Request[devbox.ExpireBlueprintRequest]) (*connect.Response[devbox.ExpireBlueprintResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("namespace.private.devbox.v1beta.DevBoxService.ExpireBlueprint is not implemented"))
 }
 
 func (UnimplementedDevBoxServiceHandler) WireImage(context.Context, *connect.Request[devbox.WireImageRequest]) (*connect.Response[devbox.WireImageResponse], error) {
