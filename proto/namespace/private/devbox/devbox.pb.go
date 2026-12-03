@@ -7,6 +7,10 @@
 package devboxv1beta
 
 import (
+	reflect "reflect"
+	sync "sync"
+	unsafe "unsafe"
+
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	durationpb "google.golang.org/protobuf/types/known/durationpb"
@@ -15,9 +19,6 @@ import (
 	wrapperspb "google.golang.org/protobuf/types/known/wrapperspb"
 	v1beta "namespacelabs.dev/integrations/proto/namespace/cloud/compute/v1beta"
 	stdlib "namespacelabs.dev/integrations/proto/namespace/stdlib"
-	reflect "reflect"
-	sync "sync"
-	unsafe "unsafe"
 )
 
 const (
@@ -76,6 +77,55 @@ func (AccessMode) EnumDescriptor() ([]byte, []int) {
 	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{0}
 }
 
+type PersistenceMode int32
+
+const (
+	PersistenceMode_PERSISTENCE_MODE_UNSPECIFIED  PersistenceMode = 0 // Inherit the image's persistence setting.
+	PersistenceMode_PERSISTENCE_MODE_WORKSPACE    PersistenceMode = 1
+	PersistenceMode_PERSISTENCE_MODE_WHOLE_SYSTEM PersistenceMode = 2
+)
+
+// Enum value maps for PersistenceMode.
+var (
+	PersistenceMode_name = map[int32]string{
+		0: "PERSISTENCE_MODE_UNSPECIFIED",
+		1: "PERSISTENCE_MODE_WORKSPACE",
+		2: "PERSISTENCE_MODE_WHOLE_SYSTEM",
+	}
+	PersistenceMode_value = map[string]int32{
+		"PERSISTENCE_MODE_UNSPECIFIED":  0,
+		"PERSISTENCE_MODE_WORKSPACE":    1,
+		"PERSISTENCE_MODE_WHOLE_SYSTEM": 2,
+	}
+)
+
+func (x PersistenceMode) Enum() *PersistenceMode {
+	p := new(PersistenceMode)
+	*p = x
+	return p
+}
+
+func (x PersistenceMode) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (PersistenceMode) Descriptor() protoreflect.EnumDescriptor {
+	return file_proto_namespace_private_devbox_devbox_proto_enumTypes[1].Descriptor()
+}
+
+func (PersistenceMode) Type() protoreflect.EnumType {
+	return &file_proto_namespace_private_devbox_devbox_proto_enumTypes[1]
+}
+
+func (x PersistenceMode) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use PersistenceMode.Descriptor instead.
+func (PersistenceMode) EnumDescriptor() ([]byte, []int) {
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{1}
+}
+
 type PortSpec_Kind int32
 
 const (
@@ -109,11 +159,11 @@ func (x PortSpec_Kind) String() string {
 }
 
 func (PortSpec_Kind) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_namespace_private_devbox_devbox_proto_enumTypes[1].Descriptor()
+	return file_proto_namespace_private_devbox_devbox_proto_enumTypes[2].Descriptor()
 }
 
 func (PortSpec_Kind) Type() protoreflect.EnumType {
-	return &file_proto_namespace_private_devbox_devbox_proto_enumTypes[1]
+	return &file_proto_namespace_private_devbox_devbox_proto_enumTypes[2]
 }
 
 func (x PortSpec_Kind) Number() protoreflect.EnumNumber {
@@ -164,11 +214,11 @@ func (x ActivateResponseChunk_Status) String() string {
 }
 
 func (ActivateResponseChunk_Status) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_namespace_private_devbox_devbox_proto_enumTypes[2].Descriptor()
+	return file_proto_namespace_private_devbox_devbox_proto_enumTypes[3].Descriptor()
 }
 
 func (ActivateResponseChunk_Status) Type() protoreflect.EnumType {
-	return &file_proto_namespace_private_devbox_devbox_proto_enumTypes[2]
+	return &file_proto_namespace_private_devbox_devbox_proto_enumTypes[3]
 }
 
 func (x ActivateResponseChunk_Status) Number() protoreflect.EnumNumber {
@@ -177,7 +227,7 @@ func (x ActivateResponseChunk_Status) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ActivateResponseChunk_Status.Descriptor instead.
 func (ActivateResponseChunk_Status) EnumDescriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{8, 0}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{10, 0}
 }
 
 type ListRequest_OrderBy int32
@@ -213,11 +263,11 @@ func (x ListRequest_OrderBy) String() string {
 }
 
 func (ListRequest_OrderBy) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_namespace_private_devbox_devbox_proto_enumTypes[3].Descriptor()
+	return file_proto_namespace_private_devbox_devbox_proto_enumTypes[4].Descriptor()
 }
 
 func (ListRequest_OrderBy) Type() protoreflect.EnumType {
-	return &file_proto_namespace_private_devbox_devbox_proto_enumTypes[3]
+	return &file_proto_namespace_private_devbox_devbox_proto_enumTypes[4]
 }
 
 func (x ListRequest_OrderBy) Number() protoreflect.EnumNumber {
@@ -226,7 +276,7 @@ func (x ListRequest_OrderBy) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ListRequest_OrderBy.Descriptor instead.
 func (ListRequest_OrderBy) EnumDescriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{13, 0}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{15, 0}
 }
 
 type ListRequest_EphemeralFilter int32
@@ -262,11 +312,11 @@ func (x ListRequest_EphemeralFilter) String() string {
 }
 
 func (ListRequest_EphemeralFilter) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_namespace_private_devbox_devbox_proto_enumTypes[4].Descriptor()
+	return file_proto_namespace_private_devbox_devbox_proto_enumTypes[5].Descriptor()
 }
 
 func (ListRequest_EphemeralFilter) Type() protoreflect.EnumType {
-	return &file_proto_namespace_private_devbox_devbox_proto_enumTypes[4]
+	return &file_proto_namespace_private_devbox_devbox_proto_enumTypes[5]
 }
 
 func (x ListRequest_EphemeralFilter) Number() protoreflect.EnumNumber {
@@ -275,7 +325,7 @@ func (x ListRequest_EphemeralFilter) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ListRequest_EphemeralFilter.Descriptor instead.
 func (ListRequest_EphemeralFilter) EnumDescriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{13, 1}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{15, 1}
 }
 
 type ListSnapshotsRequest_OrderBy int32
@@ -308,11 +358,11 @@ func (x ListSnapshotsRequest_OrderBy) String() string {
 }
 
 func (ListSnapshotsRequest_OrderBy) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_namespace_private_devbox_devbox_proto_enumTypes[5].Descriptor()
+	return file_proto_namespace_private_devbox_devbox_proto_enumTypes[6].Descriptor()
 }
 
 func (ListSnapshotsRequest_OrderBy) Type() protoreflect.EnumType {
-	return &file_proto_namespace_private_devbox_devbox_proto_enumTypes[5]
+	return &file_proto_namespace_private_devbox_devbox_proto_enumTypes[6]
 }
 
 func (x ListSnapshotsRequest_OrderBy) Number() protoreflect.EnumNumber {
@@ -321,7 +371,7 @@ func (x ListSnapshotsRequest_OrderBy) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ListSnapshotsRequest_OrderBy.Descriptor instead.
 func (ListSnapshotsRequest_OrderBy) EnumDescriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{19, 0}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{21, 0}
 }
 
 type AcquireLeaseResponse_LeaseOutcome int32
@@ -357,11 +407,11 @@ func (x AcquireLeaseResponse_LeaseOutcome) String() string {
 }
 
 func (AcquireLeaseResponse_LeaseOutcome) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_namespace_private_devbox_devbox_proto_enumTypes[6].Descriptor()
+	return file_proto_namespace_private_devbox_devbox_proto_enumTypes[7].Descriptor()
 }
 
 func (AcquireLeaseResponse_LeaseOutcome) Type() protoreflect.EnumType {
-	return &file_proto_namespace_private_devbox_devbox_proto_enumTypes[6]
+	return &file_proto_namespace_private_devbox_devbox_proto_enumTypes[7]
 }
 
 func (x AcquireLeaseResponse_LeaseOutcome) Number() protoreflect.EnumNumber {
@@ -370,7 +420,7 @@ func (x AcquireLeaseResponse_LeaseOutcome) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use AcquireLeaseResponse_LeaseOutcome.Descriptor instead.
 func (AcquireLeaseResponse_LeaseOutcome) EnumDescriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{22, 0}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{24, 0}
 }
 
 type DevboxTemplateSpec_Type int32
@@ -412,11 +462,11 @@ func (x DevboxTemplateSpec_Type) String() string {
 }
 
 func (DevboxTemplateSpec_Type) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_namespace_private_devbox_devbox_proto_enumTypes[7].Descriptor()
+	return file_proto_namespace_private_devbox_devbox_proto_enumTypes[8].Descriptor()
 }
 
 func (DevboxTemplateSpec_Type) Type() protoreflect.EnumType {
-	return &file_proto_namespace_private_devbox_devbox_proto_enumTypes[7]
+	return &file_proto_namespace_private_devbox_devbox_proto_enumTypes[8]
 }
 
 func (x DevboxTemplateSpec_Type) Number() protoreflect.EnumNumber {
@@ -425,7 +475,7 @@ func (x DevboxTemplateSpec_Type) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use DevboxTemplateSpec_Type.Descriptor instead.
 func (DevboxTemplateSpec_Type) EnumDescriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{31, 0}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{33, 0}
 }
 
 type ListTemplatesRequest_OrderBy int32
@@ -461,11 +511,11 @@ func (x ListTemplatesRequest_OrderBy) String() string {
 }
 
 func (ListTemplatesRequest_OrderBy) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_namespace_private_devbox_devbox_proto_enumTypes[8].Descriptor()
+	return file_proto_namespace_private_devbox_devbox_proto_enumTypes[9].Descriptor()
 }
 
 func (ListTemplatesRequest_OrderBy) Type() protoreflect.EnumType {
-	return &file_proto_namespace_private_devbox_devbox_proto_enumTypes[8]
+	return &file_proto_namespace_private_devbox_devbox_proto_enumTypes[9]
 }
 
 func (x ListTemplatesRequest_OrderBy) Number() protoreflect.EnumNumber {
@@ -474,7 +524,56 @@ func (x ListTemplatesRequest_OrderBy) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ListTemplatesRequest_OrderBy.Descriptor instead.
 func (ListTemplatesRequest_OrderBy) EnumDescriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{39, 0}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{41, 0}
+}
+
+type ListBlueprintsRequest_OrderBy int32
+
+const (
+	ListBlueprintsRequest_ORDER_BY_UNKNOWN    ListBlueprintsRequest_OrderBy = 0
+	ListBlueprintsRequest_ORDER_BY_CREATED_AT ListBlueprintsRequest_OrderBy = 1
+	ListBlueprintsRequest_ORDER_BY_UPDATED_AT ListBlueprintsRequest_OrderBy = 2
+)
+
+// Enum value maps for ListBlueprintsRequest_OrderBy.
+var (
+	ListBlueprintsRequest_OrderBy_name = map[int32]string{
+		0: "ORDER_BY_UNKNOWN",
+		1: "ORDER_BY_CREATED_AT",
+		2: "ORDER_BY_UPDATED_AT",
+	}
+	ListBlueprintsRequest_OrderBy_value = map[string]int32{
+		"ORDER_BY_UNKNOWN":    0,
+		"ORDER_BY_CREATED_AT": 1,
+		"ORDER_BY_UPDATED_AT": 2,
+	}
+)
+
+func (x ListBlueprintsRequest_OrderBy) Enum() *ListBlueprintsRequest_OrderBy {
+	p := new(ListBlueprintsRequest_OrderBy)
+	*p = x
+	return p
+}
+
+func (x ListBlueprintsRequest_OrderBy) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ListBlueprintsRequest_OrderBy) Descriptor() protoreflect.EnumDescriptor {
+	return file_proto_namespace_private_devbox_devbox_proto_enumTypes[10].Descriptor()
+}
+
+func (ListBlueprintsRequest_OrderBy) Type() protoreflect.EnumType {
+	return &file_proto_namespace_private_devbox_devbox_proto_enumTypes[10]
+}
+
+func (x ListBlueprintsRequest_OrderBy) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ListBlueprintsRequest_OrderBy.Descriptor instead.
+func (ListBlueprintsRequest_OrderBy) EnumDescriptor() ([]byte, []int) {
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{54, 0}
 }
 
 type VersionControlSpec_CheckoutMethod int32
@@ -510,11 +609,11 @@ func (x VersionControlSpec_CheckoutMethod) String() string {
 }
 
 func (VersionControlSpec_CheckoutMethod) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_namespace_private_devbox_devbox_proto_enumTypes[9].Descriptor()
+	return file_proto_namespace_private_devbox_devbox_proto_enumTypes[11].Descriptor()
 }
 
 func (VersionControlSpec_CheckoutMethod) Type() protoreflect.EnumType {
-	return &file_proto_namespace_private_devbox_devbox_proto_enumTypes[9]
+	return &file_proto_namespace_private_devbox_devbox_proto_enumTypes[11]
 }
 
 func (x VersionControlSpec_CheckoutMethod) Number() protoreflect.EnumNumber {
@@ -523,7 +622,53 @@ func (x VersionControlSpec_CheckoutMethod) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use VersionControlSpec_CheckoutMethod.Descriptor instead.
 func (VersionControlSpec_CheckoutMethod) EnumDescriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{46, 0}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{61, 0}
+}
+
+type BlueprintSpec_InitSystem int32
+
+const (
+	BlueprintSpec_INIT_SYSTEM_UNKNOWN BlueprintSpec_InitSystem = 0 // The agent runs under its bundled tini.
+	BlueprintSpec_SYSTEMD             BlueprintSpec_InitSystem = 1
+)
+
+// Enum value maps for BlueprintSpec_InitSystem.
+var (
+	BlueprintSpec_InitSystem_name = map[int32]string{
+		0: "INIT_SYSTEM_UNKNOWN",
+		1: "SYSTEMD",
+	}
+	BlueprintSpec_InitSystem_value = map[string]int32{
+		"INIT_SYSTEM_UNKNOWN": 0,
+		"SYSTEMD":             1,
+	}
+)
+
+func (x BlueprintSpec_InitSystem) Enum() *BlueprintSpec_InitSystem {
+	p := new(BlueprintSpec_InitSystem)
+	*p = x
+	return p
+}
+
+func (x BlueprintSpec_InitSystem) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (BlueprintSpec_InitSystem) Descriptor() protoreflect.EnumDescriptor {
+	return file_proto_namespace_private_devbox_devbox_proto_enumTypes[12].Descriptor()
+}
+
+func (BlueprintSpec_InitSystem) Type() protoreflect.EnumType {
+	return &file_proto_namespace_private_devbox_devbox_proto_enumTypes[12]
+}
+
+func (x BlueprintSpec_InitSystem) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use BlueprintSpec_InitSystem.Descriptor instead.
+func (BlueprintSpec_InitSystem) EnumDescriptor() ([]byte, []int) {
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{62, 0}
 }
 
 type Image_Flag int32
@@ -559,11 +704,11 @@ func (x Image_Flag) String() string {
 }
 
 func (Image_Flag) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_namespace_private_devbox_devbox_proto_enumTypes[10].Descriptor()
+	return file_proto_namespace_private_devbox_devbox_proto_enumTypes[13].Descriptor()
 }
 
 func (Image_Flag) Type() protoreflect.EnumType {
-	return &file_proto_namespace_private_devbox_devbox_proto_enumTypes[10]
+	return &file_proto_namespace_private_devbox_devbox_proto_enumTypes[13]
 }
 
 func (x Image_Flag) Number() protoreflect.EnumNumber {
@@ -572,7 +717,7 @@ func (x Image_Flag) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use Image_Flag.Descriptor instead.
 func (Image_Flag) EnumDescriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{53, 0}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{68, 0}
 }
 
 type OptimizeImageResponseChunk_Status int32
@@ -617,11 +762,11 @@ func (x OptimizeImageResponseChunk_Status) String() string {
 }
 
 func (OptimizeImageResponseChunk_Status) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_namespace_private_devbox_devbox_proto_enumTypes[11].Descriptor()
+	return file_proto_namespace_private_devbox_devbox_proto_enumTypes[14].Descriptor()
 }
 
 func (OptimizeImageResponseChunk_Status) Type() protoreflect.EnumType {
-	return &file_proto_namespace_private_devbox_devbox_proto_enumTypes[11]
+	return &file_proto_namespace_private_devbox_devbox_proto_enumTypes[14]
 }
 
 func (x OptimizeImageResponseChunk_Status) Number() protoreflect.EnumNumber {
@@ -630,7 +775,56 @@ func (x OptimizeImageResponseChunk_Status) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use OptimizeImageResponseChunk_Status.Descriptor instead.
 func (OptimizeImageResponseChunk_Status) EnumDescriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{55, 0}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{70, 0}
+}
+
+type WorkloadTokenSpec_AccessLevel int32
+
+const (
+	WorkloadTokenSpec_ACCESS_LEVEL_UNSPECIFIED WorkloadTokenSpec_AccessLevel = 0 // Use saved defaults at creation; otherwise follow tenant policy at launch, falling back to Permissive.
+	WorkloadTokenSpec_ACCESS_LEVEL_RESTRICTED  WorkloadTokenSpec_AccessLevel = 1
+	WorkloadTokenSpec_ACCESS_LEVEL_PERMISSIVE  WorkloadTokenSpec_AccessLevel = 2 // Default access using the workspace's standard Namespace permissions.
+)
+
+// Enum value maps for WorkloadTokenSpec_AccessLevel.
+var (
+	WorkloadTokenSpec_AccessLevel_name = map[int32]string{
+		0: "ACCESS_LEVEL_UNSPECIFIED",
+		1: "ACCESS_LEVEL_RESTRICTED",
+		2: "ACCESS_LEVEL_PERMISSIVE",
+	}
+	WorkloadTokenSpec_AccessLevel_value = map[string]int32{
+		"ACCESS_LEVEL_UNSPECIFIED": 0,
+		"ACCESS_LEVEL_RESTRICTED":  1,
+		"ACCESS_LEVEL_PERMISSIVE":  2,
+	}
+)
+
+func (x WorkloadTokenSpec_AccessLevel) Enum() *WorkloadTokenSpec_AccessLevel {
+	p := new(WorkloadTokenSpec_AccessLevel)
+	*p = x
+	return p
+}
+
+func (x WorkloadTokenSpec_AccessLevel) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (WorkloadTokenSpec_AccessLevel) Descriptor() protoreflect.EnumDescriptor {
+	return file_proto_namespace_private_devbox_devbox_proto_enumTypes[15].Descriptor()
+}
+
+func (WorkloadTokenSpec_AccessLevel) Type() protoreflect.EnumType {
+	return &file_proto_namespace_private_devbox_devbox_proto_enumTypes[15]
+}
+
+func (x WorkloadTokenSpec_AccessLevel) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use WorkloadTokenSpec_AccessLevel.Descriptor instead.
+func (WorkloadTokenSpec_AccessLevel) EnumDescriptor() ([]byte, []int) {
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{87, 0}
 }
 
 type HttpAccessMode struct {
@@ -755,6 +949,66 @@ func (x *PortSpec) GetKind() PortSpec_Kind {
 	return PortSpec_KIND_UNSPECIFIED
 }
 
+type ServiceSpec struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Command       *ServiceSpec_Command   `protobuf:"bytes,2,opt,name=command,proto3" json:"command,omitempty"`
+	Ports         []*PortSpec            `protobuf:"bytes,3,rep,name=ports,proto3" json:"ports,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ServiceSpec) Reset() {
+	*x = ServiceSpec{}
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ServiceSpec) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ServiceSpec) ProtoMessage() {}
+
+func (x *ServiceSpec) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ServiceSpec.ProtoReflect.Descriptor instead.
+func (*ServiceSpec) Descriptor() ([]byte, []int) {
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *ServiceSpec) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *ServiceSpec) GetCommand() *ServiceSpec_Command {
+	if x != nil {
+		return x.Command
+	}
+	return nil
+}
+
+func (x *ServiceSpec) GetPorts() []*PortSpec {
+	if x != nil {
+		return x.Ports
+	}
+	return nil
+}
+
 type CreateRequest struct {
 	state             protoimpl.MessageState `protogen:"open.v1"`
 	Name              string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
@@ -806,6 +1060,9 @@ type CreateRequest struct {
 	// Script to run once when the devbox is first initialized.
 	InitScript            string                        `protobuf:"bytes,28,opt,name=init_script,json=initScript,proto3" json:"init_script,omitempty"`
 	InstanceEventCallback *stdlib.HttpCallbackEndpoint  `protobuf:"bytes,29,opt,name=instance_event_callback,json=instanceEventCallback,proto3" json:"instance_event_callback,omitempty"` // Receives lifecycle events for every compute instance backing this devbox.
+	PersistenceMode       PersistenceMode               `protobuf:"varint,30,opt,name=persistence_mode,json=persistenceMode,proto3,enum=namespace.private.devbox.v1beta.PersistenceMode" json:"persistence_mode,omitempty"`
+	Services              []*ServiceSpec                `protobuf:"bytes,31,rep,name=services,proto3" json:"services,omitempty"`
+	WorkloadToken         *WorkloadTokenSpec            `protobuf:"bytes,32,opt,name=workload_token,json=workloadToken,proto3" json:"workload_token,omitempty"`
 	Activate              bool                          `protobuf:"varint,6,opt,name=activate,proto3" json:"activate,omitempty"`
 	ActivateExperimental  *ActivateRequest_Experimental `protobuf:"bytes,7,opt,name=activate_experimental,json=activateExperimental,proto3" json:"activate_experimental,omitempty"`
 	unknownFields         protoimpl.UnknownFields
@@ -814,7 +1071,7 @@ type CreateRequest struct {
 
 func (x *CreateRequest) Reset() {
 	*x = CreateRequest{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[2]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -826,7 +1083,7 @@ func (x *CreateRequest) String() string {
 func (*CreateRequest) ProtoMessage() {}
 
 func (x *CreateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[2]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -839,7 +1096,7 @@ func (x *CreateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateRequest.ProtoReflect.Descriptor instead.
 func (*CreateRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{2}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *CreateRequest) GetName() string {
@@ -1025,6 +1282,27 @@ func (x *CreateRequest) GetInstanceEventCallback() *stdlib.HttpCallbackEndpoint 
 	return nil
 }
 
+func (x *CreateRequest) GetPersistenceMode() PersistenceMode {
+	if x != nil {
+		return x.PersistenceMode
+	}
+	return PersistenceMode_PERSISTENCE_MODE_UNSPECIFIED
+}
+
+func (x *CreateRequest) GetServices() []*ServiceSpec {
+	if x != nil {
+		return x.Services
+	}
+	return nil
+}
+
+func (x *CreateRequest) GetWorkloadToken() *WorkloadTokenSpec {
+	if x != nil {
+		return x.WorkloadToken
+	}
+	return nil
+}
+
 func (x *CreateRequest) GetActivate() bool {
 	if x != nil {
 		return x.Activate
@@ -1054,7 +1332,7 @@ type CreateFromTemplateRequest struct {
 
 func (x *CreateFromTemplateRequest) Reset() {
 	*x = CreateFromTemplateRequest{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[3]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1066,7 +1344,7 @@ func (x *CreateFromTemplateRequest) String() string {
 func (*CreateFromTemplateRequest) ProtoMessage() {}
 
 func (x *CreateFromTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[3]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1079,7 +1357,7 @@ func (x *CreateFromTemplateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateFromTemplateRequest.ProtoReflect.Descriptor instead.
 func (*CreateFromTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{3}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *CreateFromTemplateRequest) GetName() string {
@@ -1131,6 +1409,98 @@ func (x *CreateFromTemplateRequest) GetLabels() []*stdlib.Label {
 	return nil
 }
 
+type CreateFromBlueprintRequest struct {
+	state                protoimpl.MessageState                `protogen:"open.v1"`
+	Name                 string                                `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	BlueprintId          string                                `protobuf:"bytes,2,opt,name=blueprint_id,json=blueprintId,proto3" json:"blueprint_id,omitempty"`
+	Activate             bool                                  `protobuf:"varint,3,opt,name=activate,proto3" json:"activate,omitempty"`
+	ActivateExperimental *ActivateRequest_Experimental         `protobuf:"bytes,4,opt,name=activate_experimental,json=activateExperimental,proto3" json:"activate_experimental,omitempty"`
+	DocumentedPurpose    string                                `protobuf:"bytes,5,opt,name=documented_purpose,json=documentedPurpose,proto3" json:"documented_purpose,omitempty"`
+	Overrides            *CreateFromBlueprintRequest_Overrides `protobuf:"bytes,6,opt,name=overrides,proto3" json:"overrides,omitempty"`
+	Labels               []*stdlib.Label                       `protobuf:"bytes,7,rep,name=labels,proto3" json:"labels,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
+}
+
+func (x *CreateFromBlueprintRequest) Reset() {
+	*x = CreateFromBlueprintRequest{}
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateFromBlueprintRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateFromBlueprintRequest) ProtoMessage() {}
+
+func (x *CreateFromBlueprintRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateFromBlueprintRequest.ProtoReflect.Descriptor instead.
+func (*CreateFromBlueprintRequest) Descriptor() ([]byte, []int) {
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *CreateFromBlueprintRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *CreateFromBlueprintRequest) GetBlueprintId() string {
+	if x != nil {
+		return x.BlueprintId
+	}
+	return ""
+}
+
+func (x *CreateFromBlueprintRequest) GetActivate() bool {
+	if x != nil {
+		return x.Activate
+	}
+	return false
+}
+
+func (x *CreateFromBlueprintRequest) GetActivateExperimental() *ActivateRequest_Experimental {
+	if x != nil {
+		return x.ActivateExperimental
+	}
+	return nil
+}
+
+func (x *CreateFromBlueprintRequest) GetDocumentedPurpose() string {
+	if x != nil {
+		return x.DocumentedPurpose
+	}
+	return ""
+}
+
+func (x *CreateFromBlueprintRequest) GetOverrides() *CreateFromBlueprintRequest_Overrides {
+	if x != nil {
+		return x.Overrides
+	}
+	return nil
+}
+
+func (x *CreateFromBlueprintRequest) GetLabels() []*stdlib.Label {
+	if x != nil {
+		return x.Labels
+	}
+	return nil
+}
+
 type CreateFromDevboxRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Name for the new devbox.
@@ -1152,7 +1522,7 @@ type CreateFromDevboxRequest struct {
 
 func (x *CreateFromDevboxRequest) Reset() {
 	*x = CreateFromDevboxRequest{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[4]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1164,7 +1534,7 @@ func (x *CreateFromDevboxRequest) String() string {
 func (*CreateFromDevboxRequest) ProtoMessage() {}
 
 func (x *CreateFromDevboxRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[4]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1177,7 +1547,7 @@ func (x *CreateFromDevboxRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateFromDevboxRequest.ProtoReflect.Descriptor instead.
 func (*CreateFromDevboxRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{4}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *CreateFromDevboxRequest) GetName() string {
@@ -1239,7 +1609,7 @@ type CreateResponse struct {
 
 func (x *CreateResponse) Reset() {
 	*x = CreateResponse{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[5]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1251,7 +1621,7 @@ func (x *CreateResponse) String() string {
 func (*CreateResponse) ProtoMessage() {}
 
 func (x *CreateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[5]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1264,7 +1634,7 @@ func (x *CreateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateResponse.ProtoReflect.Descriptor instead.
 func (*CreateResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{5}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *CreateResponse) GetDevbox() *DevBox {
@@ -1296,7 +1666,7 @@ type ActivateRequest struct {
 
 func (x *ActivateRequest) Reset() {
 	*x = ActivateRequest{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[6]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1308,7 +1678,7 @@ func (x *ActivateRequest) String() string {
 func (*ActivateRequest) ProtoMessage() {}
 
 func (x *ActivateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[6]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1321,7 +1691,7 @@ func (x *ActivateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActivateRequest.ProtoReflect.Descriptor instead.
 func (*ActivateRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{6}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *ActivateRequest) GetName() string {
@@ -1385,7 +1755,7 @@ type ActivateResponse struct {
 
 func (x *ActivateResponse) Reset() {
 	*x = ActivateResponse{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[7]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1397,7 +1767,7 @@ func (x *ActivateResponse) String() string {
 func (*ActivateResponse) ProtoMessage() {}
 
 func (x *ActivateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[7]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1410,7 +1780,7 @@ func (x *ActivateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActivateResponse.ProtoReflect.Descriptor instead.
 func (*ActivateResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{7}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *ActivateResponse) GetInstanceId() string {
@@ -1453,7 +1823,7 @@ type ActivateResponseChunk struct {
 
 func (x *ActivateResponseChunk) Reset() {
 	*x = ActivateResponseChunk{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[8]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1465,7 +1835,7 @@ func (x *ActivateResponseChunk) String() string {
 func (*ActivateResponseChunk) ProtoMessage() {}
 
 func (x *ActivateResponseChunk) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[8]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1478,7 +1848,7 @@ func (x *ActivateResponseChunk) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActivateResponseChunk.ProtoReflect.Descriptor instead.
 func (*ActivateResponseChunk) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{8}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *ActivateResponseChunk) GetActivation() *ActivateResponse {
@@ -1518,7 +1888,7 @@ type ExpireRequest struct {
 
 func (x *ExpireRequest) Reset() {
 	*x = ExpireRequest{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[9]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1530,7 +1900,7 @@ func (x *ExpireRequest) String() string {
 func (*ExpireRequest) ProtoMessage() {}
 
 func (x *ExpireRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[9]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1543,7 +1913,7 @@ func (x *ExpireRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExpireRequest.ProtoReflect.Descriptor instead.
 func (*ExpireRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{9}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ExpireRequest) GetName() string {
@@ -1562,7 +1932,7 @@ type ExpireResponse struct {
 
 func (x *ExpireResponse) Reset() {
 	*x = ExpireResponse{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[10]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1574,7 +1944,7 @@ func (x *ExpireResponse) String() string {
 func (*ExpireResponse) ProtoMessage() {}
 
 func (x *ExpireResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[10]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1587,7 +1957,7 @@ func (x *ExpireResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExpireResponse.ProtoReflect.Descriptor instead.
 func (*ExpireResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{10}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *ExpireResponse) GetDevboxes() []*DevBox {
@@ -1606,7 +1976,7 @@ type StopRequest struct {
 
 func (x *StopRequest) Reset() {
 	*x = StopRequest{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[11]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1618,7 +1988,7 @@ func (x *StopRequest) String() string {
 func (*StopRequest) ProtoMessage() {}
 
 func (x *StopRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[11]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1631,7 +2001,7 @@ func (x *StopRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StopRequest.ProtoReflect.Descriptor instead.
 func (*StopRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{11}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *StopRequest) GetName() string {
@@ -1651,7 +2021,7 @@ type StopResponse struct {
 
 func (x *StopResponse) Reset() {
 	*x = StopResponse{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[12]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1663,7 +2033,7 @@ func (x *StopResponse) String() string {
 func (*StopResponse) ProtoMessage() {}
 
 func (x *StopResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[12]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1676,7 +2046,7 @@ func (x *StopResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StopResponse.ProtoReflect.Descriptor instead.
 func (*StopResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{12}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *StopResponse) GetDevbox() *DevBox {
@@ -1725,7 +2095,7 @@ type ListRequest struct {
 
 func (x *ListRequest) Reset() {
 	*x = ListRequest{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[13]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1737,7 +2107,7 @@ func (x *ListRequest) String() string {
 func (*ListRequest) ProtoMessage() {}
 
 func (x *ListRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[13]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1750,7 +2120,7 @@ func (x *ListRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRequest.ProtoReflect.Descriptor instead.
 func (*ListRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{13}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *ListRequest) GetPaginationCursor() []byte {
@@ -1823,7 +2193,7 @@ type ListResponse struct {
 
 func (x *ListResponse) Reset() {
 	*x = ListResponse{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[14]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1835,7 +2205,7 @@ func (x *ListResponse) String() string {
 func (*ListResponse) ProtoMessage() {}
 
 func (x *ListResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[14]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1848,7 +2218,7 @@ func (x *ListResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListResponse.ProtoReflect.Descriptor instead.
 func (*ListResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{14}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *ListResponse) GetPaginationCursor() []byte {
@@ -1879,7 +2249,7 @@ type GetUsageRequest struct {
 
 func (x *GetUsageRequest) Reset() {
 	*x = GetUsageRequest{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[15]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1891,7 +2261,7 @@ func (x *GetUsageRequest) String() string {
 func (*GetUsageRequest) ProtoMessage() {}
 
 func (x *GetUsageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[15]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1904,7 +2274,7 @@ func (x *GetUsageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetUsageRequest.ProtoReflect.Descriptor instead.
 func (*GetUsageRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{15}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *GetUsageRequest) GetPeriodStart() *GetUsageRequest_Date {
@@ -1934,7 +2304,7 @@ type GetUsageResponse struct {
 
 func (x *GetUsageResponse) Reset() {
 	*x = GetUsageResponse{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[16]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1946,7 +2316,7 @@ func (x *GetUsageResponse) String() string {
 func (*GetUsageResponse) ProtoMessage() {}
 
 func (x *GetUsageResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[16]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1959,7 +2329,7 @@ func (x *GetUsageResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetUsageResponse.ProtoReflect.Descriptor instead.
 func (*GetUsageResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{16}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *GetUsageResponse) GetPerDay() []*GetUsageResponse_DataPoint {
@@ -1996,7 +2366,7 @@ type FetchRequest struct {
 
 func (x *FetchRequest) Reset() {
 	*x = FetchRequest{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[17]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2008,7 +2378,7 @@ func (x *FetchRequest) String() string {
 func (*FetchRequest) ProtoMessage() {}
 
 func (x *FetchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[17]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2021,7 +2391,7 @@ func (x *FetchRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FetchRequest.ProtoReflect.Descriptor instead.
 func (*FetchRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{17}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *FetchRequest) GetName() string {
@@ -2070,7 +2440,7 @@ type FetchResponse struct {
 
 func (x *FetchResponse) Reset() {
 	*x = FetchResponse{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[18]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2082,7 +2452,7 @@ func (x *FetchResponse) String() string {
 func (*FetchResponse) ProtoMessage() {}
 
 func (x *FetchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[18]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2095,7 +2465,7 @@ func (x *FetchResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FetchResponse.ProtoReflect.Descriptor instead.
 func (*FetchResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{18}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *FetchResponse) GetDevbox() *DevBox {
@@ -2129,7 +2499,7 @@ type ListSnapshotsRequest struct {
 
 func (x *ListSnapshotsRequest) Reset() {
 	*x = ListSnapshotsRequest{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[19]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2141,7 +2511,7 @@ func (x *ListSnapshotsRequest) String() string {
 func (*ListSnapshotsRequest) ProtoMessage() {}
 
 func (x *ListSnapshotsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[19]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2154,7 +2524,7 @@ func (x *ListSnapshotsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSnapshotsRequest.ProtoReflect.Descriptor instead.
 func (*ListSnapshotsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{19}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *ListSnapshotsRequest) GetIdOrName() string {
@@ -2180,7 +2550,7 @@ type ListSnapshotsResponse struct {
 
 func (x *ListSnapshotsResponse) Reset() {
 	*x = ListSnapshotsResponse{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[20]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2192,7 +2562,7 @@ func (x *ListSnapshotsResponse) String() string {
 func (*ListSnapshotsResponse) ProtoMessage() {}
 
 func (x *ListSnapshotsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[20]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2205,7 +2575,7 @@ func (x *ListSnapshotsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSnapshotsResponse.ProtoReflect.Descriptor instead.
 func (*ListSnapshotsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{20}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *ListSnapshotsResponse) GetSnapshots() []*v1beta.PersistentVolumeSnapshot {
@@ -2228,7 +2598,7 @@ type AcquireLeaseRequest struct {
 
 func (x *AcquireLeaseRequest) Reset() {
 	*x = AcquireLeaseRequest{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[21]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2240,7 +2610,7 @@ func (x *AcquireLeaseRequest) String() string {
 func (*AcquireLeaseRequest) ProtoMessage() {}
 
 func (x *AcquireLeaseRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[21]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2253,7 +2623,7 @@ func (x *AcquireLeaseRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AcquireLeaseRequest.ProtoReflect.Descriptor instead.
 func (*AcquireLeaseRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{21}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *AcquireLeaseRequest) GetTag() string {
@@ -2282,7 +2652,7 @@ type AcquireLeaseResponse struct {
 
 func (x *AcquireLeaseResponse) Reset() {
 	*x = AcquireLeaseResponse{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[22]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2294,7 +2664,7 @@ func (x *AcquireLeaseResponse) String() string {
 func (*AcquireLeaseResponse) ProtoMessage() {}
 
 func (x *AcquireLeaseResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[22]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2307,7 +2677,7 @@ func (x *AcquireLeaseResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AcquireLeaseResponse.ProtoReflect.Descriptor instead.
 func (*AcquireLeaseResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{22}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *AcquireLeaseResponse) GetDevbox() *DevBox {
@@ -2348,7 +2718,7 @@ type ReleaseLeaseRequest struct {
 
 func (x *ReleaseLeaseRequest) Reset() {
 	*x = ReleaseLeaseRequest{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[23]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2360,7 +2730,7 @@ func (x *ReleaseLeaseRequest) String() string {
 func (*ReleaseLeaseRequest) ProtoMessage() {}
 
 func (x *ReleaseLeaseRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[23]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2373,7 +2743,7 @@ func (x *ReleaseLeaseRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReleaseLeaseRequest.ProtoReflect.Descriptor instead.
 func (*ReleaseLeaseRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{23}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *ReleaseLeaseRequest) GetIdOrName() string {
@@ -2398,7 +2768,7 @@ type ReleaseLeaseResponse struct {
 
 func (x *ReleaseLeaseResponse) Reset() {
 	*x = ReleaseLeaseResponse{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[24]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2410,7 +2780,7 @@ func (x *ReleaseLeaseResponse) String() string {
 func (*ReleaseLeaseResponse) ProtoMessage() {}
 
 func (x *ReleaseLeaseResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[24]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2423,7 +2793,7 @@ func (x *ReleaseLeaseResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReleaseLeaseResponse.ProtoReflect.Descriptor instead.
 func (*ReleaseLeaseResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{24}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{26}
 }
 
 // PoolLease captures the latest AcquireLease/ReleaseLease state of a Devbox, as
@@ -2444,7 +2814,7 @@ type PoolLease struct {
 
 func (x *PoolLease) Reset() {
 	*x = PoolLease{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[25]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2456,7 +2826,7 @@ func (x *PoolLease) String() string {
 func (*PoolLease) ProtoMessage() {}
 
 func (x *PoolLease) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[25]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2469,7 +2839,7 @@ func (x *PoolLease) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PoolLease.ProtoReflect.Descriptor instead.
 func (*PoolLease) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{25}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *PoolLease) GetTag() string {
@@ -2542,13 +2912,16 @@ type DevBox struct {
 	NetworkPolicy  *NetworkPolicySpec  `protobuf:"bytes,30,opt,name=network_policy,json=networkPolicy,proto3" json:"network_policy,omitempty"`
 	Labels         []*stdlib.Label     `protobuf:"bytes,33,rep,name=labels,proto3" json:"labels,omitempty"`
 	VersionControl *VersionControlSpec `protobuf:"bytes,34,opt,name=version_control,json=versionControl,proto3" json:"version_control,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// Creation-time configuration, not an attestation of a running instance's token.
+	// Tenant restrictions apply at every launch, including when this is unset.
+	WorkloadToken *WorkloadTokenSpec `protobuf:"bytes,35,opt,name=workload_token,json=workloadToken,proto3" json:"workload_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *DevBox) Reset() {
 	*x = DevBox{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[26]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2560,7 +2933,7 @@ func (x *DevBox) String() string {
 func (*DevBox) ProtoMessage() {}
 
 func (x *DevBox) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[26]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2573,7 +2946,7 @@ func (x *DevBox) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DevBox.ProtoReflect.Descriptor instead.
 func (*DevBox) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{26}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *DevBox) GetId() string {
@@ -2809,6 +3182,13 @@ func (x *DevBox) GetVersionControl() *VersionControlSpec {
 	return nil
 }
 
+func (x *DevBox) GetWorkloadToken() *WorkloadTokenSpec {
+	if x != nil {
+		return x.WorkloadToken
+	}
+	return nil
+}
+
 type BlueprintRef struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	BlueprintName string                 `protobuf:"bytes,1,opt,name=blueprint_name,json=blueprintName,proto3" json:"blueprint_name,omitempty"`
@@ -2819,7 +3199,7 @@ type BlueprintRef struct {
 
 func (x *BlueprintRef) Reset() {
 	*x = BlueprintRef{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[27]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2831,7 +3211,7 @@ func (x *BlueprintRef) String() string {
 func (*BlueprintRef) ProtoMessage() {}
 
 func (x *BlueprintRef) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[27]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2844,7 +3224,7 @@ func (x *BlueprintRef) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BlueprintRef.ProtoReflect.Descriptor instead.
 func (*BlueprintRef) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{27}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *BlueprintRef) GetBlueprintName() string {
@@ -2872,7 +3252,7 @@ type ImageSource struct {
 
 func (x *ImageSource) Reset() {
 	*x = ImageSource{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[28]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2884,7 +3264,7 @@ func (x *ImageSource) String() string {
 func (*ImageSource) ProtoMessage() {}
 
 func (x *ImageSource) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[28]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2897,7 +3277,7 @@ func (x *ImageSource) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ImageSource.ProtoReflect.Descriptor instead.
 func (*ImageSource) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{28}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *ImageSource) GetDockerfile() string {
@@ -2927,7 +3307,7 @@ type WireImageRequest struct {
 
 func (x *WireImageRequest) Reset() {
 	*x = WireImageRequest{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[29]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2939,7 +3319,7 @@ func (x *WireImageRequest) String() string {
 func (*WireImageRequest) ProtoMessage() {}
 
 func (x *WireImageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[29]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2952,7 +3332,7 @@ func (x *WireImageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WireImageRequest.ProtoReflect.Descriptor instead.
 func (*WireImageRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{29}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *WireImageRequest) GetImageRef() string {
@@ -3008,7 +3388,7 @@ type EphemeralSpec struct {
 
 func (x *EphemeralSpec) Reset() {
 	*x = EphemeralSpec{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[30]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3020,7 +3400,7 @@ func (x *EphemeralSpec) String() string {
 func (*EphemeralSpec) ProtoMessage() {}
 
 func (x *EphemeralSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[30]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3033,7 +3413,7 @@ func (x *EphemeralSpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EphemeralSpec.ProtoReflect.Descriptor instead.
 func (*EphemeralSpec) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{30}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *EphemeralSpec) GetStoppedRetentionDuration() *durationpb.Duration {
@@ -3063,14 +3443,20 @@ type DevboxTemplateSpec struct {
 	Type                      DevboxTemplateSpec_Type          `protobuf:"varint,16,opt,name=type,proto3,enum=namespace.private.devbox.v1beta.DevboxTemplateSpec_Type" json:"type,omitempty"`
 	Sessions                  []*BlueprintSpec_SessionSpec     `protobuf:"bytes,17,rep,name=sessions,proto3" json:"sessions,omitempty"`
 	// Script to run once when a devbox created from this template is first initialized.
-	InitScript    string `protobuf:"bytes,18,opt,name=init_script,json=initScript,proto3" json:"init_script,omitempty"`
+	InitScript      string          `protobuf:"bytes,18,opt,name=init_script,json=initScript,proto3" json:"init_script,omitempty"`
+	PersistenceMode PersistenceMode `protobuf:"varint,19,opt,name=persistence_mode,json=persistenceMode,proto3,enum=namespace.private.devbox.v1beta.PersistenceMode" json:"persistence_mode,omitempty"`
+	Services        []*ServiceSpec  `protobuf:"bytes,20,rep,name=services,proto3" json:"services,omitempty"`
+	// Overrides the image's privileged setting. Unset uses the image default.
+	Privileged *wrapperspb.BoolValue `protobuf:"bytes,21,opt,name=privileged,proto3" json:"privileged,omitempty"`
+	// Uses saved defaults when unspecified on save. Tenant restrictions apply at every launch.
+	WorkloadToken *WorkloadTokenSpec `protobuf:"bytes,22,opt,name=workload_token,json=workloadToken,proto3" json:"workload_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *DevboxTemplateSpec) Reset() {
 	*x = DevboxTemplateSpec{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[31]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3082,7 +3468,7 @@ func (x *DevboxTemplateSpec) String() string {
 func (*DevboxTemplateSpec) ProtoMessage() {}
 
 func (x *DevboxTemplateSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[31]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3095,7 +3481,7 @@ func (x *DevboxTemplateSpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DevboxTemplateSpec.ProtoReflect.Descriptor instead.
 func (*DevboxTemplateSpec) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{31}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *DevboxTemplateSpec) GetName() string {
@@ -3224,6 +3610,34 @@ func (x *DevboxTemplateSpec) GetInitScript() string {
 	return ""
 }
 
+func (x *DevboxTemplateSpec) GetPersistenceMode() PersistenceMode {
+	if x != nil {
+		return x.PersistenceMode
+	}
+	return PersistenceMode_PERSISTENCE_MODE_UNSPECIFIED
+}
+
+func (x *DevboxTemplateSpec) GetServices() []*ServiceSpec {
+	if x != nil {
+		return x.Services
+	}
+	return nil
+}
+
+func (x *DevboxTemplateSpec) GetPrivileged() *wrapperspb.BoolValue {
+	if x != nil {
+		return x.Privileged
+	}
+	return nil
+}
+
+func (x *DevboxTemplateSpec) GetWorkloadToken() *WorkloadTokenSpec {
+	if x != nil {
+		return x.WorkloadToken
+	}
+	return nil
+}
+
 type DevboxTemplate struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -3237,7 +3651,7 @@ type DevboxTemplate struct {
 
 func (x *DevboxTemplate) Reset() {
 	*x = DevboxTemplate{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[32]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3249,7 +3663,7 @@ func (x *DevboxTemplate) String() string {
 func (*DevboxTemplate) ProtoMessage() {}
 
 func (x *DevboxTemplate) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[32]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3262,7 +3676,7 @@ func (x *DevboxTemplate) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DevboxTemplate.ProtoReflect.Descriptor instead.
 func (*DevboxTemplate) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{32}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *DevboxTemplate) GetId() string {
@@ -3310,7 +3724,7 @@ type CreateTemplateRequest struct {
 
 func (x *CreateTemplateRequest) Reset() {
 	*x = CreateTemplateRequest{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[33]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3322,7 +3736,7 @@ func (x *CreateTemplateRequest) String() string {
 func (*CreateTemplateRequest) ProtoMessage() {}
 
 func (x *CreateTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[33]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3335,7 +3749,7 @@ func (x *CreateTemplateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateTemplateRequest.ProtoReflect.Descriptor instead.
 func (*CreateTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{33}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *CreateTemplateRequest) GetSpec() *DevboxTemplateSpec {
@@ -3361,7 +3775,7 @@ type CreateTemplateResponse struct {
 
 func (x *CreateTemplateResponse) Reset() {
 	*x = CreateTemplateResponse{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[34]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3373,7 +3787,7 @@ func (x *CreateTemplateResponse) String() string {
 func (*CreateTemplateResponse) ProtoMessage() {}
 
 func (x *CreateTemplateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[34]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3386,7 +3800,7 @@ func (x *CreateTemplateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateTemplateResponse.ProtoReflect.Descriptor instead.
 func (*CreateTemplateResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{34}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *CreateTemplateResponse) GetTemplate() *DevboxTemplate {
@@ -3407,7 +3821,7 @@ type UpdateTemplateRequest struct {
 
 func (x *UpdateTemplateRequest) Reset() {
 	*x = UpdateTemplateRequest{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[35]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3419,7 +3833,7 @@ func (x *UpdateTemplateRequest) String() string {
 func (*UpdateTemplateRequest) ProtoMessage() {}
 
 func (x *UpdateTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[35]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3432,7 +3846,7 @@ func (x *UpdateTemplateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateTemplateRequest.ProtoReflect.Descriptor instead.
 func (*UpdateTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{35}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *UpdateTemplateRequest) GetId() string {
@@ -3465,7 +3879,7 @@ type UpdateTemplateResponse struct {
 
 func (x *UpdateTemplateResponse) Reset() {
 	*x = UpdateTemplateResponse{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[36]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3477,7 +3891,7 @@ func (x *UpdateTemplateResponse) String() string {
 func (*UpdateTemplateResponse) ProtoMessage() {}
 
 func (x *UpdateTemplateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[36]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3490,7 +3904,7 @@ func (x *UpdateTemplateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateTemplateResponse.ProtoReflect.Descriptor instead.
 func (*UpdateTemplateResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{36}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *UpdateTemplateResponse) GetTemplate() *DevboxTemplate {
@@ -3509,7 +3923,7 @@ type FetchTemplateRequest struct {
 
 func (x *FetchTemplateRequest) Reset() {
 	*x = FetchTemplateRequest{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[37]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3521,7 +3935,7 @@ func (x *FetchTemplateRequest) String() string {
 func (*FetchTemplateRequest) ProtoMessage() {}
 
 func (x *FetchTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[37]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3534,7 +3948,7 @@ func (x *FetchTemplateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FetchTemplateRequest.ProtoReflect.Descriptor instead.
 func (*FetchTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{37}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *FetchTemplateRequest) GetName() string {
@@ -3553,7 +3967,7 @@ type FetchTemplateResponse struct {
 
 func (x *FetchTemplateResponse) Reset() {
 	*x = FetchTemplateResponse{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[38]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3565,7 +3979,7 @@ func (x *FetchTemplateResponse) String() string {
 func (*FetchTemplateResponse) ProtoMessage() {}
 
 func (x *FetchTemplateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[38]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3578,7 +3992,7 @@ func (x *FetchTemplateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FetchTemplateResponse.ProtoReflect.Descriptor instead.
 func (*FetchTemplateResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{38}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *FetchTemplateResponse) GetTemplate() *DevboxTemplate {
@@ -3601,7 +4015,7 @@ type ListTemplatesRequest struct {
 
 func (x *ListTemplatesRequest) Reset() {
 	*x = ListTemplatesRequest{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[39]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3613,7 +4027,7 @@ func (x *ListTemplatesRequest) String() string {
 func (*ListTemplatesRequest) ProtoMessage() {}
 
 func (x *ListTemplatesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[39]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3626,7 +4040,7 @@ func (x *ListTemplatesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTemplatesRequest.ProtoReflect.Descriptor instead.
 func (*ListTemplatesRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{39}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *ListTemplatesRequest) GetPaginationCursor() []byte {
@@ -3661,7 +4075,7 @@ type ListTemplatesResponse struct {
 
 func (x *ListTemplatesResponse) Reset() {
 	*x = ListTemplatesResponse{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[40]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3673,7 +4087,7 @@ func (x *ListTemplatesResponse) String() string {
 func (*ListTemplatesResponse) ProtoMessage() {}
 
 func (x *ListTemplatesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[40]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3686,7 +4100,7 @@ func (x *ListTemplatesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTemplatesResponse.ProtoReflect.Descriptor instead.
 func (*ListTemplatesResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{40}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *ListTemplatesResponse) GetTemplates() []*DevboxTemplate {
@@ -3712,7 +4126,7 @@ type ExpireTemplateRequest struct {
 
 func (x *ExpireTemplateRequest) Reset() {
 	*x = ExpireTemplateRequest{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[41]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3724,7 +4138,7 @@ func (x *ExpireTemplateRequest) String() string {
 func (*ExpireTemplateRequest) ProtoMessage() {}
 
 func (x *ExpireTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[41]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3737,7 +4151,7 @@ func (x *ExpireTemplateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExpireTemplateRequest.ProtoReflect.Descriptor instead.
 func (*ExpireTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{41}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *ExpireTemplateRequest) GetId() string {
@@ -3755,7 +4169,7 @@ type ExpireTemplateResponse struct {
 
 func (x *ExpireTemplateResponse) Reset() {
 	*x = ExpireTemplateResponse{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[42]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3767,7 +4181,7 @@ func (x *ExpireTemplateResponse) String() string {
 func (*ExpireTemplateResponse) ProtoMessage() {}
 
 func (x *ExpireTemplateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[42]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3780,7 +4194,663 @@ func (x *ExpireTemplateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExpireTemplateResponse.ProtoReflect.Descriptor instead.
 func (*ExpireTemplateResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{42}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{44}
+}
+
+type DevboxBlueprint struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Version       int64                  `protobuf:"varint,2,opt,name=version,proto3" json:"version,omitempty"`
+	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	Spec          *DevboxTemplateSpec    `protobuf:"bytes,5,opt,name=spec,proto3" json:"spec,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DevboxBlueprint) Reset() {
+	*x = DevboxBlueprint{}
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[45]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DevboxBlueprint) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DevboxBlueprint) ProtoMessage() {}
+
+func (x *DevboxBlueprint) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[45]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DevboxBlueprint.ProtoReflect.Descriptor instead.
+func (*DevboxBlueprint) Descriptor() ([]byte, []int) {
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{45}
+}
+
+func (x *DevboxBlueprint) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *DevboxBlueprint) GetVersion() int64 {
+	if x != nil {
+		return x.Version
+	}
+	return 0
+}
+
+func (x *DevboxBlueprint) GetCreatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return nil
+}
+
+func (x *DevboxBlueprint) GetUpdatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdatedAt
+	}
+	return nil
+}
+
+func (x *DevboxBlueprint) GetSpec() *DevboxTemplateSpec {
+	if x != nil {
+		return x.Spec
+	}
+	return nil
+}
+
+type CreateBlueprintRequest struct {
+	state         protoimpl.MessageState               `protogen:"open.v1"`
+	Spec          *DevboxTemplateSpec                  `protobuf:"bytes,1,opt,name=spec,proto3" json:"spec,omitempty"`
+	Experimental  *CreateBlueprintRequest_Experimental `protobuf:"bytes,2,opt,name=experimental,proto3" json:"experimental,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateBlueprintRequest) Reset() {
+	*x = CreateBlueprintRequest{}
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[46]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateBlueprintRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateBlueprintRequest) ProtoMessage() {}
+
+func (x *CreateBlueprintRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[46]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateBlueprintRequest.ProtoReflect.Descriptor instead.
+func (*CreateBlueprintRequest) Descriptor() ([]byte, []int) {
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{46}
+}
+
+func (x *CreateBlueprintRequest) GetSpec() *DevboxTemplateSpec {
+	if x != nil {
+		return x.Spec
+	}
+	return nil
+}
+
+func (x *CreateBlueprintRequest) GetExperimental() *CreateBlueprintRequest_Experimental {
+	if x != nil {
+		return x.Experimental
+	}
+	return nil
+}
+
+type CreateBlueprintResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Blueprint     *DevboxBlueprint       `protobuf:"bytes,1,opt,name=blueprint,proto3" json:"blueprint,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateBlueprintResponse) Reset() {
+	*x = CreateBlueprintResponse{}
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[47]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateBlueprintResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateBlueprintResponse) ProtoMessage() {}
+
+func (x *CreateBlueprintResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[47]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateBlueprintResponse.ProtoReflect.Descriptor instead.
+func (*CreateBlueprintResponse) Descriptor() ([]byte, []int) {
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{47}
+}
+
+func (x *CreateBlueprintResponse) GetBlueprint() *DevboxBlueprint {
+	if x != nil {
+		return x.Blueprint
+	}
+	return nil
+}
+
+type EnsureBlueprintRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Only spec.name is used when the blueprint already exists.
+	Spec          *DevboxTemplateSpec                  `protobuf:"bytes,1,opt,name=spec,proto3" json:"spec,omitempty"`
+	Experimental  *CreateBlueprintRequest_Experimental `protobuf:"bytes,2,opt,name=experimental,proto3" json:"experimental,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EnsureBlueprintRequest) Reset() {
+	*x = EnsureBlueprintRequest{}
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[48]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EnsureBlueprintRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EnsureBlueprintRequest) ProtoMessage() {}
+
+func (x *EnsureBlueprintRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[48]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EnsureBlueprintRequest.ProtoReflect.Descriptor instead.
+func (*EnsureBlueprintRequest) Descriptor() ([]byte, []int) {
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{48}
+}
+
+func (x *EnsureBlueprintRequest) GetSpec() *DevboxTemplateSpec {
+	if x != nil {
+		return x.Spec
+	}
+	return nil
+}
+
+func (x *EnsureBlueprintRequest) GetExperimental() *CreateBlueprintRequest_Experimental {
+	if x != nil {
+		return x.Experimental
+	}
+	return nil
+}
+
+type EnsureBlueprintResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Blueprint     *DevboxBlueprint       `protobuf:"bytes,1,opt,name=blueprint,proto3" json:"blueprint,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EnsureBlueprintResponse) Reset() {
+	*x = EnsureBlueprintResponse{}
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[49]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EnsureBlueprintResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EnsureBlueprintResponse) ProtoMessage() {}
+
+func (x *EnsureBlueprintResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[49]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EnsureBlueprintResponse.ProtoReflect.Descriptor instead.
+func (*EnsureBlueprintResponse) Descriptor() ([]byte, []int) {
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{49}
+}
+
+func (x *EnsureBlueprintResponse) GetBlueprint() *DevboxBlueprint {
+	if x != nil {
+		return x.Blueprint
+	}
+	return nil
+}
+
+type UpdateBlueprintRequest struct {
+	state         protoimpl.MessageState               `protogen:"open.v1"`
+	Id            string                               `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Spec          *DevboxTemplateSpec                  `protobuf:"bytes,2,opt,name=spec,proto3" json:"spec,omitempty"`
+	Experimental  *CreateBlueprintRequest_Experimental `protobuf:"bytes,3,opt,name=experimental,proto3" json:"experimental,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateBlueprintRequest) Reset() {
+	*x = UpdateBlueprintRequest{}
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[50]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateBlueprintRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateBlueprintRequest) ProtoMessage() {}
+
+func (x *UpdateBlueprintRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[50]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateBlueprintRequest.ProtoReflect.Descriptor instead.
+func (*UpdateBlueprintRequest) Descriptor() ([]byte, []int) {
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{50}
+}
+
+func (x *UpdateBlueprintRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *UpdateBlueprintRequest) GetSpec() *DevboxTemplateSpec {
+	if x != nil {
+		return x.Spec
+	}
+	return nil
+}
+
+func (x *UpdateBlueprintRequest) GetExperimental() *CreateBlueprintRequest_Experimental {
+	if x != nil {
+		return x.Experimental
+	}
+	return nil
+}
+
+type UpdateBlueprintResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Blueprint     *DevboxBlueprint       `protobuf:"bytes,1,opt,name=blueprint,proto3" json:"blueprint,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateBlueprintResponse) Reset() {
+	*x = UpdateBlueprintResponse{}
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[51]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateBlueprintResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateBlueprintResponse) ProtoMessage() {}
+
+func (x *UpdateBlueprintResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[51]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateBlueprintResponse.ProtoReflect.Descriptor instead.
+func (*UpdateBlueprintResponse) Descriptor() ([]byte, []int) {
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{51}
+}
+
+func (x *UpdateBlueprintResponse) GetBlueprint() *DevboxBlueprint {
+	if x != nil {
+		return x.Blueprint
+	}
+	return nil
+}
+
+type FetchBlueprintRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FetchBlueprintRequest) Reset() {
+	*x = FetchBlueprintRequest{}
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[52]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FetchBlueprintRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FetchBlueprintRequest) ProtoMessage() {}
+
+func (x *FetchBlueprintRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[52]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FetchBlueprintRequest.ProtoReflect.Descriptor instead.
+func (*FetchBlueprintRequest) Descriptor() ([]byte, []int) {
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{52}
+}
+
+func (x *FetchBlueprintRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+type FetchBlueprintResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Blueprint     *DevboxBlueprint       `protobuf:"bytes,1,opt,name=blueprint,proto3" json:"blueprint,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FetchBlueprintResponse) Reset() {
+	*x = FetchBlueprintResponse{}
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[53]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FetchBlueprintResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FetchBlueprintResponse) ProtoMessage() {}
+
+func (x *FetchBlueprintResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[53]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FetchBlueprintResponse.ProtoReflect.Descriptor instead.
+func (*FetchBlueprintResponse) Descriptor() ([]byte, []int) {
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{53}
+}
+
+func (x *FetchBlueprintResponse) GetBlueprint() *DevboxBlueprint {
+	if x != nil {
+		return x.Blueprint
+	}
+	return nil
+}
+
+type ListBlueprintsRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Cursor from a previous response, to continue reading results.
+	PaginationCursor []byte                        `protobuf:"bytes,1,opt,name=pagination_cursor,json=paginationCursor,proto3" json:"pagination_cursor,omitempty"`
+	OrderBy          ListBlueprintsRequest_OrderBy `protobuf:"varint,2,opt,name=order_by,json=orderBy,proto3,enum=namespace.private.devbox.v1beta.ListBlueprintsRequest_OrderBy" json:"order_by,omitempty"`
+	// Maximum entries to return. Defaults to 100 if unset (0).
+	MaxEntries    int64 `protobuf:"varint,3,opt,name=max_entries,json=maxEntries,proto3" json:"max_entries,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListBlueprintsRequest) Reset() {
+	*x = ListBlueprintsRequest{}
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[54]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListBlueprintsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListBlueprintsRequest) ProtoMessage() {}
+
+func (x *ListBlueprintsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[54]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListBlueprintsRequest.ProtoReflect.Descriptor instead.
+func (*ListBlueprintsRequest) Descriptor() ([]byte, []int) {
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{54}
+}
+
+func (x *ListBlueprintsRequest) GetPaginationCursor() []byte {
+	if x != nil {
+		return x.PaginationCursor
+	}
+	return nil
+}
+
+func (x *ListBlueprintsRequest) GetOrderBy() ListBlueprintsRequest_OrderBy {
+	if x != nil {
+		return x.OrderBy
+	}
+	return ListBlueprintsRequest_ORDER_BY_UNKNOWN
+}
+
+func (x *ListBlueprintsRequest) GetMaxEntries() int64 {
+	if x != nil {
+		return x.MaxEntries
+	}
+	return 0
+}
+
+type ListBlueprintsResponse struct {
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	Blueprints []*DevboxBlueprint     `protobuf:"bytes,1,rep,name=blueprints,proto3" json:"blueprints,omitempty"`
+	// Set when more results exist; pass it back to fetch the next page.
+	PaginationCursor []byte `protobuf:"bytes,2,opt,name=pagination_cursor,json=paginationCursor,proto3" json:"pagination_cursor,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ListBlueprintsResponse) Reset() {
+	*x = ListBlueprintsResponse{}
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[55]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListBlueprintsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListBlueprintsResponse) ProtoMessage() {}
+
+func (x *ListBlueprintsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[55]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListBlueprintsResponse.ProtoReflect.Descriptor instead.
+func (*ListBlueprintsResponse) Descriptor() ([]byte, []int) {
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{55}
+}
+
+func (x *ListBlueprintsResponse) GetBlueprints() []*DevboxBlueprint {
+	if x != nil {
+		return x.Blueprints
+	}
+	return nil
+}
+
+func (x *ListBlueprintsResponse) GetPaginationCursor() []byte {
+	if x != nil {
+		return x.PaginationCursor
+	}
+	return nil
+}
+
+type ExpireBlueprintRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ExpireBlueprintRequest) Reset() {
+	*x = ExpireBlueprintRequest{}
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[56]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ExpireBlueprintRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ExpireBlueprintRequest) ProtoMessage() {}
+
+func (x *ExpireBlueprintRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[56]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ExpireBlueprintRequest.ProtoReflect.Descriptor instead.
+func (*ExpireBlueprintRequest) Descriptor() ([]byte, []int) {
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{56}
+}
+
+func (x *ExpireBlueprintRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type ExpireBlueprintResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ExpireBlueprintResponse) Reset() {
+	*x = ExpireBlueprintResponse{}
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[57]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ExpireBlueprintResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ExpireBlueprintResponse) ProtoMessage() {}
+
+func (x *ExpireBlueprintResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[57]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ExpireBlueprintResponse.ProtoReflect.Descriptor instead.
+func (*ExpireBlueprintResponse) Descriptor() ([]byte, []int) {
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{57}
 }
 
 type BeginDevinOutpostConnectRequest struct {
@@ -3793,7 +4863,7 @@ type BeginDevinOutpostConnectRequest struct {
 
 func (x *BeginDevinOutpostConnectRequest) Reset() {
 	*x = BeginDevinOutpostConnectRequest{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[43]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3805,7 +4875,7 @@ func (x *BeginDevinOutpostConnectRequest) String() string {
 func (*BeginDevinOutpostConnectRequest) ProtoMessage() {}
 
 func (x *BeginDevinOutpostConnectRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[43]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3818,7 +4888,7 @@ func (x *BeginDevinOutpostConnectRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BeginDevinOutpostConnectRequest.ProtoReflect.Descriptor instead.
 func (*BeginDevinOutpostConnectRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{43}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *BeginDevinOutpostConnectRequest) GetOutpostName() string {
@@ -3845,7 +4915,7 @@ type BeginDevinOutpostConnectResponse struct {
 
 func (x *BeginDevinOutpostConnectResponse) Reset() {
 	*x = BeginDevinOutpostConnectResponse{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[44]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3857,7 +4927,7 @@ func (x *BeginDevinOutpostConnectResponse) String() string {
 func (*BeginDevinOutpostConnectResponse) ProtoMessage() {}
 
 func (x *BeginDevinOutpostConnectResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[44]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3870,7 +4940,7 @@ func (x *BeginDevinOutpostConnectResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BeginDevinOutpostConnectResponse.ProtoReflect.Descriptor instead.
 func (*BeginDevinOutpostConnectResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{44}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *BeginDevinOutpostConnectResponse) GetConnectUrl() string {
@@ -3897,7 +4967,7 @@ type VersionControlAuthor struct {
 
 func (x *VersionControlAuthor) Reset() {
 	*x = VersionControlAuthor{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[45]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3909,7 +4979,7 @@ func (x *VersionControlAuthor) String() string {
 func (*VersionControlAuthor) ProtoMessage() {}
 
 func (x *VersionControlAuthor) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[45]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3922,7 +4992,7 @@ func (x *VersionControlAuthor) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VersionControlAuthor.ProtoReflect.Descriptor instead.
 func (*VersionControlAuthor) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{45}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *VersionControlAuthor) GetName() string {
@@ -3952,7 +5022,7 @@ type VersionControlSpec struct {
 
 func (x *VersionControlSpec) Reset() {
 	*x = VersionControlSpec{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[46]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3964,7 +5034,7 @@ func (x *VersionControlSpec) String() string {
 func (*VersionControlSpec) ProtoMessage() {}
 
 func (x *VersionControlSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[46]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3977,7 +5047,7 @@ func (x *VersionControlSpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VersionControlSpec.ProtoReflect.Descriptor instead.
 func (*VersionControlSpec) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{46}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *VersionControlSpec) GetGitRepository() string {
@@ -4028,14 +5098,17 @@ type BlueprintSpec struct {
 	SetupDockerClient      bool                         `protobuf:"varint,12,opt,name=setup_docker_client,json=setupDockerClient,proto3" json:"setup_docker_client,omitempty"`
 	WorkspaceDir           string                       `protobuf:"bytes,17,opt,name=workspace_dir,json=workspaceDir,proto3" json:"workspace_dir,omitempty"`
 	// Terminal sessions to create at startup.
-	Sessions      []*BlueprintSpec_SessionSpec `protobuf:"bytes,18,rep,name=sessions,proto3" json:"sessions,omitempty"`
+	Sessions []*BlueprintSpec_SessionSpec `protobuf:"bytes,18,rep,name=sessions,proto3" json:"sessions,omitempty"`
+	// The init system the image runs as PID 1. Honored only for tenants in the
+	// devbox.accept_image_init_system experiment.
+	InitSystem    BlueprintSpec_InitSystem `protobuf:"varint,19,opt,name=init_system,json=initSystem,proto3,enum=namespace.private.devbox.v1beta.BlueprintSpec_InitSystem" json:"init_system,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *BlueprintSpec) Reset() {
 	*x = BlueprintSpec{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[47]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4047,7 +5120,7 @@ func (x *BlueprintSpec) String() string {
 func (*BlueprintSpec) ProtoMessage() {}
 
 func (x *BlueprintSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[47]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4060,7 +5133,7 @@ func (x *BlueprintSpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BlueprintSpec.ProtoReflect.Descriptor instead.
 func (*BlueprintSpec) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{47}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *BlueprintSpec) GetRemoteUser() string {
@@ -4189,6 +5262,13 @@ func (x *BlueprintSpec) GetSessions() []*BlueprintSpec_SessionSpec {
 	return nil
 }
 
+func (x *BlueprintSpec) GetInitSystem() BlueprintSpec_InitSystem {
+	if x != nil {
+		return x.InitSystem
+	}
+	return BlueprintSpec_INIT_SYSTEM_UNKNOWN
+}
+
 type WireImageResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Image         *Image                 `protobuf:"bytes,1,opt,name=image,proto3" json:"image,omitempty"`
@@ -4198,7 +5278,7 @@ type WireImageResponse struct {
 
 func (x *WireImageResponse) Reset() {
 	*x = WireImageResponse{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[48]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4210,7 +5290,7 @@ func (x *WireImageResponse) String() string {
 func (*WireImageResponse) ProtoMessage() {}
 
 func (x *WireImageResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[48]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4223,7 +5303,7 @@ func (x *WireImageResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WireImageResponse.ProtoReflect.Descriptor instead.
 func (*WireImageResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{48}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *WireImageResponse) GetImage() *Image {
@@ -4245,7 +5325,7 @@ type ExpireImageRequest struct {
 
 func (x *ExpireImageRequest) Reset() {
 	*x = ExpireImageRequest{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[49]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4257,7 +5337,7 @@ func (x *ExpireImageRequest) String() string {
 func (*ExpireImageRequest) ProtoMessage() {}
 
 func (x *ExpireImageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[49]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4270,7 +5350,7 @@ func (x *ExpireImageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExpireImageRequest.ProtoReflect.Descriptor instead.
 func (*ExpireImageRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{49}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *ExpireImageRequest) GetRepository() string {
@@ -4309,7 +5389,7 @@ type ExpireImageResponse struct {
 
 func (x *ExpireImageResponse) Reset() {
 	*x = ExpireImageResponse{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[50]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4321,7 +5401,7 @@ func (x *ExpireImageResponse) String() string {
 func (*ExpireImageResponse) ProtoMessage() {}
 
 func (x *ExpireImageResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[50]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4334,7 +5414,7 @@ func (x *ExpireImageResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExpireImageResponse.ProtoReflect.Descriptor instead.
 func (*ExpireImageResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{50}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{65}
 }
 
 type ListImagesRequest struct {
@@ -4347,7 +5427,7 @@ type ListImagesRequest struct {
 
 func (x *ListImagesRequest) Reset() {
 	*x = ListImagesRequest{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[51]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4359,7 +5439,7 @@ func (x *ListImagesRequest) String() string {
 func (*ListImagesRequest) ProtoMessage() {}
 
 func (x *ListImagesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[51]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4372,7 +5452,7 @@ func (x *ListImagesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListImagesRequest.ProtoReflect.Descriptor instead.
 func (*ListImagesRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{51}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *ListImagesRequest) GetIncludeBuiltin() bool {
@@ -4399,7 +5479,7 @@ type ListImagesResponse struct {
 
 func (x *ListImagesResponse) Reset() {
 	*x = ListImagesResponse{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[52]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4411,7 +5491,7 @@ func (x *ListImagesResponse) String() string {
 func (*ListImagesResponse) ProtoMessage() {}
 
 func (x *ListImagesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[52]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4424,7 +5504,7 @@ func (x *ListImagesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListImagesResponse.ProtoReflect.Descriptor instead.
 func (*ListImagesResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{52}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *ListImagesResponse) GetPaginationCursor() []byte {
@@ -4461,7 +5541,7 @@ type Image struct {
 
 func (x *Image) Reset() {
 	*x = Image{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[53]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4473,7 +5553,7 @@ func (x *Image) String() string {
 func (*Image) ProtoMessage() {}
 
 func (x *Image) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[53]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4486,7 +5566,7 @@ func (x *Image) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Image.ProtoReflect.Descriptor instead.
 func (*Image) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{53}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *Image) GetRepository() string {
@@ -4584,7 +5664,7 @@ type OptimizeImageRequest struct {
 
 func (x *OptimizeImageRequest) Reset() {
 	*x = OptimizeImageRequest{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[54]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4596,7 +5676,7 @@ func (x *OptimizeImageRequest) String() string {
 func (*OptimizeImageRequest) ProtoMessage() {}
 
 func (x *OptimizeImageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[54]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4609,7 +5689,7 @@ func (x *OptimizeImageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OptimizeImageRequest.ProtoReflect.Descriptor instead.
 func (*OptimizeImageRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{54}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *OptimizeImageRequest) GetRepository() string {
@@ -4644,7 +5724,7 @@ type OptimizeImageResponseChunk struct {
 
 func (x *OptimizeImageResponseChunk) Reset() {
 	*x = OptimizeImageResponseChunk{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[55]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4656,7 +5736,7 @@ func (x *OptimizeImageResponseChunk) String() string {
 func (*OptimizeImageResponseChunk) ProtoMessage() {}
 
 func (x *OptimizeImageResponseChunk) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[55]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4669,7 +5749,7 @@ func (x *OptimizeImageResponseChunk) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OptimizeImageResponseChunk.ProtoReflect.Descriptor instead.
 func (*OptimizeImageResponseChunk) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{55}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *OptimizeImageResponseChunk) GetStatus() OptimizeImageResponseChunk_Status {
@@ -4702,7 +5782,7 @@ type InspectImageRequest struct {
 
 func (x *InspectImageRequest) Reset() {
 	*x = InspectImageRequest{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[56]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4714,7 +5794,7 @@ func (x *InspectImageRequest) String() string {
 func (*InspectImageRequest) ProtoMessage() {}
 
 func (x *InspectImageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[56]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4727,7 +5807,7 @@ func (x *InspectImageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InspectImageRequest.ProtoReflect.Descriptor instead.
 func (*InspectImageRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{56}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *InspectImageRequest) GetImageRef() string {
@@ -4753,7 +5833,7 @@ type InspectImageResponse struct {
 
 func (x *InspectImageResponse) Reset() {
 	*x = InspectImageResponse{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[57]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4765,7 +5845,7 @@ func (x *InspectImageResponse) String() string {
 func (*InspectImageResponse) ProtoMessage() {}
 
 func (x *InspectImageResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[57]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4778,7 +5858,7 @@ func (x *InspectImageResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InspectImageResponse.ProtoReflect.Descriptor instead.
 func (*InspectImageResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{57}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *InspectImageResponse) GetOptimizedKinds() []string {
@@ -4842,7 +5922,7 @@ type DescribeImageRequest struct {
 
 func (x *DescribeImageRequest) Reset() {
 	*x = DescribeImageRequest{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[58]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4854,7 +5934,7 @@ func (x *DescribeImageRequest) String() string {
 func (*DescribeImageRequest) ProtoMessage() {}
 
 func (x *DescribeImageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[58]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4867,7 +5947,7 @@ func (x *DescribeImageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DescribeImageRequest.ProtoReflect.Descriptor instead.
 func (*DescribeImageRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{58}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *DescribeImageRequest) GetDigest() string {
@@ -4907,7 +5987,7 @@ type DescribeImageResponse struct {
 
 func (x *DescribeImageResponse) Reset() {
 	*x = DescribeImageResponse{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[59]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4919,7 +5999,7 @@ func (x *DescribeImageResponse) String() string {
 func (*DescribeImageResponse) ProtoMessage() {}
 
 func (x *DescribeImageResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[59]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4932,7 +6012,7 @@ func (x *DescribeImageResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DescribeImageResponse.ProtoReflect.Descriptor instead.
 func (*DescribeImageResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{59}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *DescribeImageResponse) GetImage() *Image {
@@ -4950,7 +6030,7 @@ type ListComposableFeaturesRequest struct {
 
 func (x *ListComposableFeaturesRequest) Reset() {
 	*x = ListComposableFeaturesRequest{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[60]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4962,7 +6042,7 @@ func (x *ListComposableFeaturesRequest) String() string {
 func (*ListComposableFeaturesRequest) ProtoMessage() {}
 
 func (x *ListComposableFeaturesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[60]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4975,7 +6055,7 @@ func (x *ListComposableFeaturesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListComposableFeaturesRequest.ProtoReflect.Descriptor instead.
 func (*ListComposableFeaturesRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{60}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{75}
 }
 
 type ListComposableFeaturesResponse struct {
@@ -4987,7 +6067,7 @@ type ListComposableFeaturesResponse struct {
 
 func (x *ListComposableFeaturesResponse) Reset() {
 	*x = ListComposableFeaturesResponse{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[61]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4999,7 +6079,7 @@ func (x *ListComposableFeaturesResponse) String() string {
 func (*ListComposableFeaturesResponse) ProtoMessage() {}
 
 func (x *ListComposableFeaturesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[61]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5012,7 +6092,7 @@ func (x *ListComposableFeaturesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListComposableFeaturesResponse.ProtoReflect.Descriptor instead.
 func (*ListComposableFeaturesResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{61}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *ListComposableFeaturesResponse) GetFeatures() []*ComposableFeature {
@@ -5034,7 +6114,7 @@ type ComposableFeature struct {
 
 func (x *ComposableFeature) Reset() {
 	*x = ComposableFeature{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[62]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5046,7 +6126,7 @@ func (x *ComposableFeature) String() string {
 func (*ComposableFeature) ProtoMessage() {}
 
 func (x *ComposableFeature) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[62]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5059,7 +6139,7 @@ func (x *ComposableFeature) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ComposableFeature.ProtoReflect.Descriptor instead.
 func (*ComposableFeature) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{62}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *ComposableFeature) GetId() string {
@@ -5100,7 +6180,7 @@ type RegisterComposableFeatureRequest struct {
 
 func (x *RegisterComposableFeatureRequest) Reset() {
 	*x = RegisterComposableFeatureRequest{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[63]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5112,7 +6192,7 @@ func (x *RegisterComposableFeatureRequest) String() string {
 func (*RegisterComposableFeatureRequest) ProtoMessage() {}
 
 func (x *RegisterComposableFeatureRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[63]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5125,7 +6205,7 @@ func (x *RegisterComposableFeatureRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegisterComposableFeatureRequest.ProtoReflect.Descriptor instead.
 func (*RegisterComposableFeatureRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{63}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *RegisterComposableFeatureRequest) GetFeature() *ComposableFeature {
@@ -5150,7 +6230,7 @@ type RegisterComposableFeatureResponse struct {
 
 func (x *RegisterComposableFeatureResponse) Reset() {
 	*x = RegisterComposableFeatureResponse{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[64]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5162,7 +6242,7 @@ func (x *RegisterComposableFeatureResponse) String() string {
 func (*RegisterComposableFeatureResponse) ProtoMessage() {}
 
 func (x *RegisterComposableFeatureResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[64]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5175,7 +6255,7 @@ func (x *RegisterComposableFeatureResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use RegisterComposableFeatureResponse.ProtoReflect.Descriptor instead.
 func (*RegisterComposableFeatureResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{64}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{79}
 }
 
 type RemoveComposableFeatureRequest struct {
@@ -5187,7 +6267,7 @@ type RemoveComposableFeatureRequest struct {
 
 func (x *RemoveComposableFeatureRequest) Reset() {
 	*x = RemoveComposableFeatureRequest{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[65]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5199,7 +6279,7 @@ func (x *RemoveComposableFeatureRequest) String() string {
 func (*RemoveComposableFeatureRequest) ProtoMessage() {}
 
 func (x *RemoveComposableFeatureRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[65]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5212,7 +6292,7 @@ func (x *RemoveComposableFeatureRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveComposableFeatureRequest.ProtoReflect.Descriptor instead.
 func (*RemoveComposableFeatureRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{65}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *RemoveComposableFeatureRequest) GetId() string {
@@ -5230,7 +6310,7 @@ type RemoveComposableFeatureResponse struct {
 
 func (x *RemoveComposableFeatureResponse) Reset() {
 	*x = RemoveComposableFeatureResponse{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[66]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5242,7 +6322,7 @@ func (x *RemoveComposableFeatureResponse) String() string {
 func (*RemoveComposableFeatureResponse) ProtoMessage() {}
 
 func (x *RemoveComposableFeatureResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[66]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5255,7 +6335,7 @@ func (x *RemoveComposableFeatureResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveComposableFeatureResponse.ProtoReflect.Descriptor instead.
 func (*RemoveComposableFeatureResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{66}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{81}
 }
 
 type MetadataRequest struct {
@@ -5266,7 +6346,7 @@ type MetadataRequest struct {
 
 func (x *MetadataRequest) Reset() {
 	*x = MetadataRequest{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[67]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5278,7 +6358,7 @@ func (x *MetadataRequest) String() string {
 func (*MetadataRequest) ProtoMessage() {}
 
 func (x *MetadataRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[67]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5291,7 +6371,7 @@ func (x *MetadataRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MetadataRequest.ProtoReflect.Descriptor instead.
 func (*MetadataRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{67}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{82}
 }
 
 type MetadataResponse struct {
@@ -5303,7 +6383,7 @@ type MetadataResponse struct {
 
 func (x *MetadataResponse) Reset() {
 	*x = MetadataResponse{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[68]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5315,7 +6395,7 @@ func (x *MetadataResponse) String() string {
 func (*MetadataResponse) ProtoMessage() {}
 
 func (x *MetadataResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[68]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5328,7 +6408,7 @@ func (x *MetadataResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MetadataResponse.ProtoReflect.Descriptor instead.
 func (*MetadataResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{68}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *MetadataResponse) GetSites() []*MetadataResponse_Site {
@@ -5357,7 +6437,7 @@ type FeatureSpec struct {
 
 func (x *FeatureSpec) Reset() {
 	*x = FeatureSpec{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[69]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5369,7 +6449,7 @@ func (x *FeatureSpec) String() string {
 func (*FeatureSpec) ProtoMessage() {}
 
 func (x *FeatureSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[69]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5382,7 +6462,7 @@ func (x *FeatureSpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FeatureSpec.ProtoReflect.Descriptor instead.
 func (*FeatureSpec) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{69}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *FeatureSpec) GetOnCreate() []*FeatureSpec_RunScript {
@@ -5445,7 +6525,7 @@ type UpdateRequest struct {
 
 func (x *UpdateRequest) Reset() {
 	*x = UpdateRequest{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[70]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5457,7 +6537,7 @@ func (x *UpdateRequest) String() string {
 func (*UpdateRequest) ProtoMessage() {}
 
 func (x *UpdateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[70]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5470,7 +6550,7 @@ func (x *UpdateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateRequest.ProtoReflect.Descriptor instead.
 func (*UpdateRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{70}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *UpdateRequest) GetName() string {
@@ -5538,7 +6618,7 @@ type UpdateResponse struct {
 
 func (x *UpdateResponse) Reset() {
 	*x = UpdateResponse{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[71]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5550,7 +6630,7 @@ func (x *UpdateResponse) String() string {
 func (*UpdateResponse) ProtoMessage() {}
 
 func (x *UpdateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[71]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5563,7 +6643,7 @@ func (x *UpdateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateResponse.ProtoReflect.Descriptor instead.
 func (*UpdateResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{71}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *UpdateResponse) GetDevbox() *DevBox {
@@ -5571,6 +6651,51 @@ func (x *UpdateResponse) GetDevbox() *DevBox {
 		return x.Devbox
 	}
 	return nil
+}
+
+type WorkloadTokenSpec struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Tenant policy may restrict this selection at launch.
+	AccessLevel   WorkloadTokenSpec_AccessLevel `protobuf:"varint,1,opt,name=access_level,json=accessLevel,proto3,enum=namespace.private.devbox.v1beta.WorkloadTokenSpec_AccessLevel" json:"access_level,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WorkloadTokenSpec) Reset() {
+	*x = WorkloadTokenSpec{}
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[87]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WorkloadTokenSpec) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WorkloadTokenSpec) ProtoMessage() {}
+
+func (x *WorkloadTokenSpec) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[87]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WorkloadTokenSpec.ProtoReflect.Descriptor instead.
+func (*WorkloadTokenSpec) Descriptor() ([]byte, []int) {
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{87}
+}
+
+func (x *WorkloadTokenSpec) GetAccessLevel() WorkloadTokenSpec_AccessLevel {
+	if x != nil {
+		return x.AccessLevel
+	}
+	return WorkloadTokenSpec_ACCESS_LEVEL_UNSPECIFIED
 }
 
 type DevboxDefaults struct {
@@ -5587,13 +6712,14 @@ type DevboxDefaults struct {
 	// maximum_volume_size_gb. 0 means use the system default.
 	VolumeSizeGb  int64              `protobuf:"varint,8,opt,name=volume_size_gb,json=volumeSizeGb,proto3" json:"volume_size_gb,omitempty"`
 	NetworkPolicy *NetworkPolicySpec `protobuf:"bytes,9,opt,name=network_policy,json=networkPolicy,proto3" json:"network_policy,omitempty"`
+	WorkloadToken *WorkloadTokenSpec `protobuf:"bytes,10,opt,name=workload_token,json=workloadToken,proto3" json:"workload_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *DevboxDefaults) Reset() {
 	*x = DevboxDefaults{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[72]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5605,7 +6731,7 @@ func (x *DevboxDefaults) String() string {
 func (*DevboxDefaults) ProtoMessage() {}
 
 func (x *DevboxDefaults) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[72]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5618,7 +6744,7 @@ func (x *DevboxDefaults) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DevboxDefaults.ProtoReflect.Descriptor instead.
 func (*DevboxDefaults) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{72}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *DevboxDefaults) GetInstanceShape() *v1beta.InstanceShape {
@@ -5684,6 +6810,13 @@ func (x *DevboxDefaults) GetNetworkPolicy() *NetworkPolicySpec {
 	return nil
 }
 
+func (x *DevboxDefaults) GetWorkloadToken() *WorkloadTokenSpec {
+	if x != nil {
+		return x.WorkloadToken
+	}
+	return nil
+}
+
 type UpdateDefaultsRequest struct {
 	state                protoimpl.MessageState `protogen:"open.v1"`
 	Defaults             *DevboxDefaults        `protobuf:"bytes,1,opt,name=defaults,proto3" json:"defaults,omitempty"`
@@ -5694,7 +6827,7 @@ type UpdateDefaultsRequest struct {
 
 func (x *UpdateDefaultsRequest) Reset() {
 	*x = UpdateDefaultsRequest{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[73]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5706,7 +6839,7 @@ func (x *UpdateDefaultsRequest) String() string {
 func (*UpdateDefaultsRequest) ProtoMessage() {}
 
 func (x *UpdateDefaultsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[73]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5719,7 +6852,7 @@ func (x *UpdateDefaultsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateDefaultsRequest.ProtoReflect.Descriptor instead.
 func (*UpdateDefaultsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{73}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *UpdateDefaultsRequest) GetDefaults() *DevboxDefaults {
@@ -5745,7 +6878,7 @@ type UpdateDefaultsResponse struct {
 
 func (x *UpdateDefaultsResponse) Reset() {
 	*x = UpdateDefaultsResponse{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[74]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5757,7 +6890,7 @@ func (x *UpdateDefaultsResponse) String() string {
 func (*UpdateDefaultsResponse) ProtoMessage() {}
 
 func (x *UpdateDefaultsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[74]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5770,7 +6903,7 @@ func (x *UpdateDefaultsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateDefaultsResponse.ProtoReflect.Descriptor instead.
 func (*UpdateDefaultsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{74}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *UpdateDefaultsResponse) GetDefaults() *DevboxDefaults {
@@ -5788,7 +6921,7 @@ type FetchDefaultsRequest struct {
 
 func (x *FetchDefaultsRequest) Reset() {
 	*x = FetchDefaultsRequest{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[75]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5800,7 +6933,7 @@ func (x *FetchDefaultsRequest) String() string {
 func (*FetchDefaultsRequest) ProtoMessage() {}
 
 func (x *FetchDefaultsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[75]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5813,7 +6946,7 @@ func (x *FetchDefaultsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FetchDefaultsRequest.ProtoReflect.Descriptor instead.
 func (*FetchDefaultsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{75}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{91}
 }
 
 type FetchDefaultsResponse struct {
@@ -5828,7 +6961,7 @@ type FetchDefaultsResponse struct {
 
 func (x *FetchDefaultsResponse) Reset() {
 	*x = FetchDefaultsResponse{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[76]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5840,7 +6973,7 @@ func (x *FetchDefaultsResponse) String() string {
 func (*FetchDefaultsResponse) ProtoMessage() {}
 
 func (x *FetchDefaultsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[76]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5853,7 +6986,7 @@ func (x *FetchDefaultsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FetchDefaultsResponse.ProtoReflect.Descriptor instead.
 func (*FetchDefaultsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{76}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *FetchDefaultsResponse) GetDefaults() *DevboxDefaults {
@@ -5886,7 +7019,7 @@ type CreateRepositoryRequest struct {
 
 func (x *CreateRepositoryRequest) Reset() {
 	*x = CreateRepositoryRequest{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[77]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5898,7 +7031,7 @@ func (x *CreateRepositoryRequest) String() string {
 func (*CreateRepositoryRequest) ProtoMessage() {}
 
 func (x *CreateRepositoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[77]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5911,7 +7044,7 @@ func (x *CreateRepositoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateRepositoryRequest.ProtoReflect.Descriptor instead.
 func (*CreateRepositoryRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{77}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *CreateRepositoryRequest) GetRepository() string {
@@ -5929,7 +7062,7 @@ type CreateRepositoryResponse struct {
 
 func (x *CreateRepositoryResponse) Reset() {
 	*x = CreateRepositoryResponse{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[78]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5941,7 +7074,7 @@ func (x *CreateRepositoryResponse) String() string {
 func (*CreateRepositoryResponse) ProtoMessage() {}
 
 func (x *CreateRepositoryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[78]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5954,7 +7087,7 @@ func (x *CreateRepositoryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateRepositoryResponse.ProtoReflect.Descriptor instead.
 func (*CreateRepositoryResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{78}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{94}
 }
 
 type Features struct {
@@ -5966,7 +7099,7 @@ type Features struct {
 
 func (x *Features) Reset() {
 	*x = Features{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[79]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5978,7 +7111,7 @@ func (x *Features) String() string {
 func (*Features) ProtoMessage() {}
 
 func (x *Features) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[79]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5991,7 +7124,7 @@ func (x *Features) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Features.ProtoReflect.Descriptor instead.
 func (*Features) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{79}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *Features) GetEnabled() []string {
@@ -6015,7 +7148,7 @@ type NetworkPolicySpec struct {
 
 func (x *NetworkPolicySpec) Reset() {
 	*x = NetworkPolicySpec{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[80]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6027,7 +7160,7 @@ func (x *NetworkPolicySpec) String() string {
 func (*NetworkPolicySpec) ProtoMessage() {}
 
 func (x *NetworkPolicySpec) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[80]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6040,7 +7173,7 @@ func (x *NetworkPolicySpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NetworkPolicySpec.ProtoReflect.Descriptor instead.
 func (*NetworkPolicySpec) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{80}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *NetworkPolicySpec) GetEgressDomains() *NetworkPolicySpec_EgressDomains {
@@ -6067,7 +7200,7 @@ type Integrations struct {
 
 func (x *Integrations) Reset() {
 	*x = Integrations{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[81]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6079,7 +7212,7 @@ func (x *Integrations) String() string {
 func (*Integrations) ProtoMessage() {}
 
 func (x *Integrations) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[81]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6092,7 +7225,7 @@ func (x *Integrations) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Integrations.ProtoReflect.Descriptor instead.
 func (*Integrations) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{81}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *Integrations) GetTailscale() *Integrations_TailscaleIntegration {
@@ -6118,7 +7251,7 @@ type CreateIntegrationRequest struct {
 
 func (x *CreateIntegrationRequest) Reset() {
 	*x = CreateIntegrationRequest{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[82]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6130,7 +7263,7 @@ func (x *CreateIntegrationRequest) String() string {
 func (*CreateIntegrationRequest) ProtoMessage() {}
 
 func (x *CreateIntegrationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[82]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6143,7 +7276,7 @@ func (x *CreateIntegrationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateIntegrationRequest.ProtoReflect.Descriptor instead.
 func (*CreateIntegrationRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{82}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *CreateIntegrationRequest) GetClaude() *ClaudeIntegrationSpec {
@@ -6162,7 +7295,7 @@ type CreateIntegrationResponse struct {
 
 func (x *CreateIntegrationResponse) Reset() {
 	*x = CreateIntegrationResponse{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[83]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6174,7 +7307,7 @@ func (x *CreateIntegrationResponse) String() string {
 func (*CreateIntegrationResponse) ProtoMessage() {}
 
 func (x *CreateIntegrationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[83]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6187,7 +7320,7 @@ func (x *CreateIntegrationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateIntegrationResponse.ProtoReflect.Descriptor instead.
 func (*CreateIntegrationResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{83}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *CreateIntegrationResponse) GetId() string {
@@ -6205,7 +7338,7 @@ type ListIntegrationsRequest struct {
 
 func (x *ListIntegrationsRequest) Reset() {
 	*x = ListIntegrationsRequest{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[84]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6217,7 +7350,7 @@ func (x *ListIntegrationsRequest) String() string {
 func (*ListIntegrationsRequest) ProtoMessage() {}
 
 func (x *ListIntegrationsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[84]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6230,7 +7363,7 @@ func (x *ListIntegrationsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListIntegrationsRequest.ProtoReflect.Descriptor instead.
 func (*ListIntegrationsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{84}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{100}
 }
 
 type ListIntegrationsResponse struct {
@@ -6242,7 +7375,7 @@ type ListIntegrationsResponse struct {
 
 func (x *ListIntegrationsResponse) Reset() {
 	*x = ListIntegrationsResponse{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[85]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6254,7 +7387,7 @@ func (x *ListIntegrationsResponse) String() string {
 func (*ListIntegrationsResponse) ProtoMessage() {}
 
 func (x *ListIntegrationsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[85]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6267,7 +7400,7 @@ func (x *ListIntegrationsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListIntegrationsResponse.ProtoReflect.Descriptor instead.
 func (*ListIntegrationsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{85}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *ListIntegrationsResponse) GetIntegrations() []*Integration {
@@ -6286,7 +7419,7 @@ type DeleteIntegrationRequest struct {
 
 func (x *DeleteIntegrationRequest) Reset() {
 	*x = DeleteIntegrationRequest{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[86]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6298,7 +7431,7 @@ func (x *DeleteIntegrationRequest) String() string {
 func (*DeleteIntegrationRequest) ProtoMessage() {}
 
 func (x *DeleteIntegrationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[86]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6311,7 +7444,7 @@ func (x *DeleteIntegrationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteIntegrationRequest.ProtoReflect.Descriptor instead.
 func (*DeleteIntegrationRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{86}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *DeleteIntegrationRequest) GetId() string {
@@ -6329,7 +7462,7 @@ type DeleteIntegrationResponse struct {
 
 func (x *DeleteIntegrationResponse) Reset() {
 	*x = DeleteIntegrationResponse{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[87]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6341,7 +7474,7 @@ func (x *DeleteIntegrationResponse) String() string {
 func (*DeleteIntegrationResponse) ProtoMessage() {}
 
 func (x *DeleteIntegrationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[87]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6354,7 +7487,7 @@ func (x *DeleteIntegrationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteIntegrationResponse.ProtoReflect.Descriptor instead.
 func (*DeleteIntegrationResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{87}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{103}
 }
 
 // Stored view of an integration. Exactly one spec field is populated.
@@ -6370,7 +7503,7 @@ type Integration struct {
 
 func (x *Integration) Reset() {
 	*x = Integration{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[88]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6382,7 +7515,7 @@ func (x *Integration) String() string {
 func (*Integration) ProtoMessage() {}
 
 func (x *Integration) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[88]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6395,7 +7528,7 @@ func (x *Integration) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Integration.ProtoReflect.Descriptor instead.
 func (*Integration) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{88}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{104}
 }
 
 func (x *Integration) GetId() string {
@@ -6440,7 +7573,7 @@ type ClaudeIntegrationSpec struct {
 
 func (x *ClaudeIntegrationSpec) Reset() {
 	*x = ClaudeIntegrationSpec{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[89]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6452,7 +7585,7 @@ func (x *ClaudeIntegrationSpec) String() string {
 func (*ClaudeIntegrationSpec) ProtoMessage() {}
 
 func (x *ClaudeIntegrationSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[89]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6465,7 +7598,7 @@ func (x *ClaudeIntegrationSpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClaudeIntegrationSpec.ProtoReflect.Descriptor instead.
 func (*ClaudeIntegrationSpec) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{89}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{105}
 }
 
 func (x *ClaudeIntegrationSpec) GetClaudeApiKey() string {
@@ -6511,7 +7644,7 @@ type HttpAccessMode_OwnerAccess struct {
 
 func (x *HttpAccessMode_OwnerAccess) Reset() {
 	*x = HttpAccessMode_OwnerAccess{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[90]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6523,7 +7656,7 @@ func (x *HttpAccessMode_OwnerAccess) String() string {
 func (*HttpAccessMode_OwnerAccess) ProtoMessage() {}
 
 func (x *HttpAccessMode_OwnerAccess) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[90]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6547,7 +7680,7 @@ type HttpAccessMode_TenantAccess struct {
 
 func (x *HttpAccessMode_TenantAccess) Reset() {
 	*x = HttpAccessMode_TenantAccess{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[91]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6559,7 +7692,7 @@ func (x *HttpAccessMode_TenantAccess) String() string {
 func (*HttpAccessMode_TenantAccess) ProtoMessage() {}
 
 func (x *HttpAccessMode_TenantAccess) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[91]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6583,7 +7716,7 @@ type HttpAccessMode_PublicAccess struct {
 
 func (x *HttpAccessMode_PublicAccess) Reset() {
 	*x = HttpAccessMode_PublicAccess{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[92]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6595,7 +7728,7 @@ func (x *HttpAccessMode_PublicAccess) String() string {
 func (*HttpAccessMode_PublicAccess) ProtoMessage() {}
 
 func (x *HttpAccessMode_PublicAccess) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[92]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6611,6 +7744,118 @@ func (*HttpAccessMode_PublicAccess) Descriptor() ([]byte, []int) {
 	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{0, 2}
 }
 
+type ServiceSpec_Command struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Executable    string                 `protobuf:"bytes,1,opt,name=executable,proto3" json:"executable,omitempty"`
+	Args          []string               `protobuf:"bytes,2,rep,name=args,proto3" json:"args,omitempty"`
+	Cwd           *ServiceSpec_Cwd       `protobuf:"bytes,3,opt,name=cwd,proto3" json:"cwd,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ServiceSpec_Command) Reset() {
+	*x = ServiceSpec_Command{}
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[109]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ServiceSpec_Command) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ServiceSpec_Command) ProtoMessage() {}
+
+func (x *ServiceSpec_Command) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[109]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ServiceSpec_Command.ProtoReflect.Descriptor instead.
+func (*ServiceSpec_Command) Descriptor() ([]byte, []int) {
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{2, 0}
+}
+
+func (x *ServiceSpec_Command) GetExecutable() string {
+	if x != nil {
+		return x.Executable
+	}
+	return ""
+}
+
+func (x *ServiceSpec_Command) GetArgs() []string {
+	if x != nil {
+		return x.Args
+	}
+	return nil
+}
+
+func (x *ServiceSpec_Command) GetCwd() *ServiceSpec_Cwd {
+	if x != nil {
+		return x.Cwd
+	}
+	return nil
+}
+
+type ServiceSpec_Cwd struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	Absolute          string                 `protobuf:"bytes,1,opt,name=absolute,proto3" json:"absolute,omitempty"`
+	WorkspaceRelative string                 `protobuf:"bytes,2,opt,name=workspace_relative,json=workspaceRelative,proto3" json:"workspace_relative,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *ServiceSpec_Cwd) Reset() {
+	*x = ServiceSpec_Cwd{}
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[110]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ServiceSpec_Cwd) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ServiceSpec_Cwd) ProtoMessage() {}
+
+func (x *ServiceSpec_Cwd) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[110]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ServiceSpec_Cwd.ProtoReflect.Descriptor instead.
+func (*ServiceSpec_Cwd) Descriptor() ([]byte, []int) {
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{2, 1}
+}
+
+func (x *ServiceSpec_Cwd) GetAbsolute() string {
+	if x != nil {
+		return x.Absolute
+	}
+	return ""
+}
+
+func (x *ServiceSpec_Cwd) GetWorkspaceRelative() string {
+	if x != nil {
+		return x.WorkspaceRelative
+	}
+	return ""
+}
+
 type CreateFromTemplateRequest_Overrides struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Site          string                 `protobuf:"bytes,1,opt,name=site,proto3" json:"site,omitempty"`
@@ -6621,7 +7866,7 @@ type CreateFromTemplateRequest_Overrides struct {
 
 func (x *CreateFromTemplateRequest_Overrides) Reset() {
 	*x = CreateFromTemplateRequest_Overrides{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[93]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6633,7 +7878,7 @@ func (x *CreateFromTemplateRequest_Overrides) String() string {
 func (*CreateFromTemplateRequest_Overrides) ProtoMessage() {}
 
 func (x *CreateFromTemplateRequest_Overrides) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[93]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6646,7 +7891,7 @@ func (x *CreateFromTemplateRequest_Overrides) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use CreateFromTemplateRequest_Overrides.ProtoReflect.Descriptor instead.
 func (*CreateFromTemplateRequest_Overrides) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{3, 0}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{4, 0}
 }
 
 func (x *CreateFromTemplateRequest_Overrides) GetSite() string {
@@ -6657,6 +7902,58 @@ func (x *CreateFromTemplateRequest_Overrides) GetSite() string {
 }
 
 func (x *CreateFromTemplateRequest_Overrides) GetAccessMode() AccessMode {
+	if x != nil {
+		return x.AccessMode
+	}
+	return AccessMode_ACCESS_MODE_UNSPECIFIED
+}
+
+type CreateFromBlueprintRequest_Overrides struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Site          string                 `protobuf:"bytes,1,opt,name=site,proto3" json:"site,omitempty"`
+	AccessMode    AccessMode             `protobuf:"varint,2,opt,name=access_mode,json=accessMode,proto3,enum=namespace.private.devbox.v1beta.AccessMode" json:"access_mode,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateFromBlueprintRequest_Overrides) Reset() {
+	*x = CreateFromBlueprintRequest_Overrides{}
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[112]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateFromBlueprintRequest_Overrides) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateFromBlueprintRequest_Overrides) ProtoMessage() {}
+
+func (x *CreateFromBlueprintRequest_Overrides) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[112]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateFromBlueprintRequest_Overrides.ProtoReflect.Descriptor instead.
+func (*CreateFromBlueprintRequest_Overrides) Descriptor() ([]byte, []int) {
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{5, 0}
+}
+
+func (x *CreateFromBlueprintRequest_Overrides) GetSite() string {
+	if x != nil {
+		return x.Site
+	}
+	return ""
+}
+
+func (x *CreateFromBlueprintRequest_Overrides) GetAccessMode() AccessMode {
 	if x != nil {
 		return x.AccessMode
 	}
@@ -6678,7 +7975,7 @@ type ActivateRequest_Experimental struct {
 
 func (x *ActivateRequest_Experimental) Reset() {
 	*x = ActivateRequest_Experimental{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[94]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6690,7 +7987,7 @@ func (x *ActivateRequest_Experimental) String() string {
 func (*ActivateRequest_Experimental) ProtoMessage() {}
 
 func (x *ActivateRequest_Experimental) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[94]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6703,7 +8000,7 @@ func (x *ActivateRequest_Experimental) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActivateRequest_Experimental.ProtoReflect.Descriptor instead.
 func (*ActivateRequest_Experimental) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{6, 0}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{8, 0}
 }
 
 func (x *ActivateRequest_Experimental) GetAgentImageref() string {
@@ -6767,7 +8064,7 @@ type ActivateRequest_Experimental_DevinOutposts struct {
 
 func (x *ActivateRequest_Experimental_DevinOutposts) Reset() {
 	*x = ActivateRequest_Experimental_DevinOutposts{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[95]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6779,7 +8076,7 @@ func (x *ActivateRequest_Experimental_DevinOutposts) String() string {
 func (*ActivateRequest_Experimental_DevinOutposts) ProtoMessage() {}
 
 func (x *ActivateRequest_Experimental_DevinOutposts) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[95]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6792,7 +8089,7 @@ func (x *ActivateRequest_Experimental_DevinOutposts) ProtoReflect() protoreflect
 
 // Deprecated: Use ActivateRequest_Experimental_DevinOutposts.ProtoReflect.Descriptor instead.
 func (*ActivateRequest_Experimental_DevinOutposts) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{6, 0, 0}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{8, 0, 0}
 }
 
 func (x *ActivateRequest_Experimental_DevinOutposts) GetConnectToken() string {
@@ -6835,7 +8132,7 @@ type ActivateRequest_Experimental_CursorWorker struct {
 
 func (x *ActivateRequest_Experimental_CursorWorker) Reset() {
 	*x = ActivateRequest_Experimental_CursorWorker{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[96]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6847,7 +8144,7 @@ func (x *ActivateRequest_Experimental_CursorWorker) String() string {
 func (*ActivateRequest_Experimental_CursorWorker) ProtoMessage() {}
 
 func (x *ActivateRequest_Experimental_CursorWorker) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[96]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6860,7 +8157,7 @@ func (x *ActivateRequest_Experimental_CursorWorker) ProtoReflect() protoreflect.
 
 // Deprecated: Use ActivateRequest_Experimental_CursorWorker.ProtoReflect.Descriptor instead.
 func (*ActivateRequest_Experimental_CursorWorker) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{6, 0, 1}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{8, 0, 1}
 }
 
 func (x *ActivateRequest_Experimental_CursorWorker) GetAccessToken() string {
@@ -6899,7 +8196,7 @@ type ActivateRequest_Experimental_ClaudeAgent struct {
 
 func (x *ActivateRequest_Experimental_ClaudeAgent) Reset() {
 	*x = ActivateRequest_Experimental_ClaudeAgent{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[97]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6911,7 +8208,7 @@ func (x *ActivateRequest_Experimental_ClaudeAgent) String() string {
 func (*ActivateRequest_Experimental_ClaudeAgent) ProtoMessage() {}
 
 func (x *ActivateRequest_Experimental_ClaudeAgent) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[97]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6924,7 +8221,7 @@ func (x *ActivateRequest_Experimental_ClaudeAgent) ProtoReflect() protoreflect.M
 
 // Deprecated: Use ActivateRequest_Experimental_ClaudeAgent.ProtoReflect.Descriptor instead.
 func (*ActivateRequest_Experimental_ClaudeAgent) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{6, 0, 2}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{8, 0, 2}
 }
 
 type ActivateResponse_InstanceMetadataSummary struct {
@@ -6936,7 +8233,7 @@ type ActivateResponse_InstanceMetadataSummary struct {
 
 func (x *ActivateResponse_InstanceMetadataSummary) Reset() {
 	*x = ActivateResponse_InstanceMetadataSummary{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[98]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6948,7 +8245,7 @@ func (x *ActivateResponse_InstanceMetadataSummary) String() string {
 func (*ActivateResponse_InstanceMetadataSummary) ProtoMessage() {}
 
 func (x *ActivateResponse_InstanceMetadataSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[98]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6961,7 +8258,7 @@ func (x *ActivateResponse_InstanceMetadataSummary) ProtoReflect() protoreflect.M
 
 // Deprecated: Use ActivateResponse_InstanceMetadataSummary.ProtoReflect.Descriptor instead.
 func (*ActivateResponse_InstanceMetadataSummary) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{7, 0}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{9, 0}
 }
 
 func (x *ActivateResponse_InstanceMetadataSummary) GetIngressDomain() string {
@@ -6980,7 +8277,7 @@ type ListRequest_LabelFilter struct {
 
 func (x *ListRequest_LabelFilter) Reset() {
 	*x = ListRequest_LabelFilter{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[99]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6992,7 +8289,7 @@ func (x *ListRequest_LabelFilter) String() string {
 func (*ListRequest_LabelFilter) ProtoMessage() {}
 
 func (x *ListRequest_LabelFilter) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[99]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7005,7 +8302,7 @@ func (x *ListRequest_LabelFilter) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRequest_LabelFilter.ProtoReflect.Descriptor instead.
 func (*ListRequest_LabelFilter) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{13, 0}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{15, 0}
 }
 
 func (x *ListRequest_LabelFilter) GetAnyOf() []*stdlib.LabelFilterEntry {
@@ -7026,7 +8323,7 @@ type GetUsageRequest_Date struct {
 
 func (x *GetUsageRequest_Date) Reset() {
 	*x = GetUsageRequest_Date{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[100]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7038,7 +8335,7 @@ func (x *GetUsageRequest_Date) String() string {
 func (*GetUsageRequest_Date) ProtoMessage() {}
 
 func (x *GetUsageRequest_Date) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[100]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7051,7 +8348,7 @@ func (x *GetUsageRequest_Date) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetUsageRequest_Date.ProtoReflect.Descriptor instead.
 func (*GetUsageRequest_Date) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{15, 0}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{17, 0}
 }
 
 func (x *GetUsageRequest_Date) GetYear() int32 {
@@ -7093,7 +8390,7 @@ type GetUsageResponse_DataPoint struct {
 
 func (x *GetUsageResponse_DataPoint) Reset() {
 	*x = GetUsageResponse_DataPoint{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[101]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[120]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7105,7 +8402,7 @@ func (x *GetUsageResponse_DataPoint) String() string {
 func (*GetUsageResponse_DataPoint) ProtoMessage() {}
 
 func (x *GetUsageResponse_DataPoint) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[101]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[120]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7118,7 +8415,7 @@ func (x *GetUsageResponse_DataPoint) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetUsageResponse_DataPoint.ProtoReflect.Descriptor instead.
 func (*GetUsageResponse_DataPoint) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{16, 0}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{18, 0}
 }
 
 func (x *GetUsageResponse_DataPoint) GetYear() int32 {
@@ -7167,7 +8464,7 @@ type DevBox_ResolvedImage struct {
 
 func (x *DevBox_ResolvedImage) Reset() {
 	*x = DevBox_ResolvedImage{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[102]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[121]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7179,7 +8476,7 @@ func (x *DevBox_ResolvedImage) String() string {
 func (*DevBox_ResolvedImage) ProtoMessage() {}
 
 func (x *DevBox_ResolvedImage) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[102]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[121]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7192,7 +8489,7 @@ func (x *DevBox_ResolvedImage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DevBox_ResolvedImage.ProtoReflect.Descriptor instead.
 func (*DevBox_ResolvedImage) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{26, 0}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{28, 0}
 }
 
 func (x *DevBox_ResolvedImage) GetId() string {
@@ -7226,7 +8523,7 @@ type DevboxTemplateSpec_InstanceSpec struct {
 
 func (x *DevboxTemplateSpec_InstanceSpec) Reset() {
 	*x = DevboxTemplateSpec_InstanceSpec{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[103]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[122]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7238,7 +8535,7 @@ func (x *DevboxTemplateSpec_InstanceSpec) String() string {
 func (*DevboxTemplateSpec_InstanceSpec) ProtoMessage() {}
 
 func (x *DevboxTemplateSpec_InstanceSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[103]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[122]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7251,7 +8548,7 @@ func (x *DevboxTemplateSpec_InstanceSpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DevboxTemplateSpec_InstanceSpec.ProtoReflect.Descriptor instead.
 func (*DevboxTemplateSpec_InstanceSpec) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{31, 0}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{33, 0}
 }
 
 func (x *DevboxTemplateSpec_InstanceSpec) GetShape() *v1beta.InstanceShape {
@@ -7279,7 +8576,7 @@ type DevboxTemplateSpec_Experimental struct {
 
 func (x *DevboxTemplateSpec_Experimental) Reset() {
 	*x = DevboxTemplateSpec_Experimental{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[104]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[123]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7291,7 +8588,7 @@ func (x *DevboxTemplateSpec_Experimental) String() string {
 func (*DevboxTemplateSpec_Experimental) ProtoMessage() {}
 
 func (x *DevboxTemplateSpec_Experimental) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[104]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[123]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7304,7 +8601,7 @@ func (x *DevboxTemplateSpec_Experimental) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DevboxTemplateSpec_Experimental.ProtoReflect.Descriptor instead.
 func (*DevboxTemplateSpec_Experimental) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{31, 1}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{33, 1}
 }
 
 func (x *DevboxTemplateSpec_Experimental) GetDevinOutpost() *DevboxTemplateSpec_Experimental_DevinOutpostSpec {
@@ -7338,7 +8635,7 @@ type DevboxTemplateSpec_InstanceSpec_LinuxInstanceSpec struct {
 
 func (x *DevboxTemplateSpec_InstanceSpec_LinuxInstanceSpec) Reset() {
 	*x = DevboxTemplateSpec_InstanceSpec_LinuxInstanceSpec{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[105]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[124]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7350,7 +8647,7 @@ func (x *DevboxTemplateSpec_InstanceSpec_LinuxInstanceSpec) String() string {
 func (*DevboxTemplateSpec_InstanceSpec_LinuxInstanceSpec) ProtoMessage() {}
 
 func (x *DevboxTemplateSpec_InstanceSpec_LinuxInstanceSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[105]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[124]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7363,7 +8660,7 @@ func (x *DevboxTemplateSpec_InstanceSpec_LinuxInstanceSpec) ProtoReflect() proto
 
 // Deprecated: Use DevboxTemplateSpec_InstanceSpec_LinuxInstanceSpec.ProtoReflect.Descriptor instead.
 func (*DevboxTemplateSpec_InstanceSpec_LinuxInstanceSpec) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{31, 0, 0}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{33, 0, 0}
 }
 
 func (x *DevboxTemplateSpec_InstanceSpec_LinuxInstanceSpec) GetImageRef() string {
@@ -7390,7 +8687,7 @@ type DevboxTemplateSpec_Experimental_DevinOutpostSpec struct {
 
 func (x *DevboxTemplateSpec_Experimental_DevinOutpostSpec) Reset() {
 	*x = DevboxTemplateSpec_Experimental_DevinOutpostSpec{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[106]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[125]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7402,7 +8699,7 @@ func (x *DevboxTemplateSpec_Experimental_DevinOutpostSpec) String() string {
 func (*DevboxTemplateSpec_Experimental_DevinOutpostSpec) ProtoMessage() {}
 
 func (x *DevboxTemplateSpec_Experimental_DevinOutpostSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[106]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[125]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7415,7 +8712,7 @@ func (x *DevboxTemplateSpec_Experimental_DevinOutpostSpec) ProtoReflect() protor
 
 // Deprecated: Use DevboxTemplateSpec_Experimental_DevinOutpostSpec.ProtoReflect.Descriptor instead.
 func (*DevboxTemplateSpec_Experimental_DevinOutpostSpec) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{31, 1, 0}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{33, 1, 0}
 }
 
 func (x *DevboxTemplateSpec_Experimental_DevinOutpostSpec) GetEndpoint() string {
@@ -7441,7 +8738,7 @@ type DevboxTemplateSpec_Experimental_CursorWorkerSpec struct {
 
 func (x *DevboxTemplateSpec_Experimental_CursorWorkerSpec) Reset() {
 	*x = DevboxTemplateSpec_Experimental_CursorWorkerSpec{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[107]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[126]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7453,7 +8750,7 @@ func (x *DevboxTemplateSpec_Experimental_CursorWorkerSpec) String() string {
 func (*DevboxTemplateSpec_Experimental_CursorWorkerSpec) ProtoMessage() {}
 
 func (x *DevboxTemplateSpec_Experimental_CursorWorkerSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[107]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[126]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7466,7 +8763,7 @@ func (x *DevboxTemplateSpec_Experimental_CursorWorkerSpec) ProtoReflect() protor
 
 // Deprecated: Use DevboxTemplateSpec_Experimental_CursorWorkerSpec.ProtoReflect.Descriptor instead.
 func (*DevboxTemplateSpec_Experimental_CursorWorkerSpec) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{31, 1, 1}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{33, 1, 1}
 }
 
 func (x *DevboxTemplateSpec_Experimental_CursorWorkerSpec) GetPoolName() string {
@@ -7486,7 +8783,7 @@ type DevboxTemplateSpec_Experimental_ClaudeEnvironmentSpec struct {
 
 func (x *DevboxTemplateSpec_Experimental_ClaudeEnvironmentSpec) Reset() {
 	*x = DevboxTemplateSpec_Experimental_ClaudeEnvironmentSpec{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[108]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[127]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7498,7 +8795,7 @@ func (x *DevboxTemplateSpec_Experimental_ClaudeEnvironmentSpec) String() string 
 func (*DevboxTemplateSpec_Experimental_ClaudeEnvironmentSpec) ProtoMessage() {}
 
 func (x *DevboxTemplateSpec_Experimental_ClaudeEnvironmentSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[108]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[127]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7511,7 +8808,7 @@ func (x *DevboxTemplateSpec_Experimental_ClaudeEnvironmentSpec) ProtoReflect() p
 
 // Deprecated: Use DevboxTemplateSpec_Experimental_ClaudeEnvironmentSpec.ProtoReflect.Descriptor instead.
 func (*DevboxTemplateSpec_Experimental_ClaudeEnvironmentSpec) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{31, 1, 2}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{33, 1, 2}
 }
 
 func (x *DevboxTemplateSpec_Experimental_ClaudeEnvironmentSpec) GetEnvironmentId() string {
@@ -7544,7 +8841,7 @@ type CreateTemplateRequest_Experimental struct {
 
 func (x *CreateTemplateRequest_Experimental) Reset() {
 	*x = CreateTemplateRequest_Experimental{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[109]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[128]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7556,7 +8853,7 @@ func (x *CreateTemplateRequest_Experimental) String() string {
 func (*CreateTemplateRequest_Experimental) ProtoMessage() {}
 
 func (x *CreateTemplateRequest_Experimental) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[109]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[128]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7569,7 +8866,7 @@ func (x *CreateTemplateRequest_Experimental) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use CreateTemplateRequest_Experimental.ProtoReflect.Descriptor instead.
 func (*CreateTemplateRequest_Experimental) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{33, 0}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{35, 0}
 }
 
 func (x *CreateTemplateRequest_Experimental) GetDevinConnectCode() string {
@@ -7630,7 +8927,7 @@ type UpdateTemplateRequest_Experimental struct {
 
 func (x *UpdateTemplateRequest_Experimental) Reset() {
 	*x = UpdateTemplateRequest_Experimental{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[110]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[129]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7642,7 +8939,7 @@ func (x *UpdateTemplateRequest_Experimental) String() string {
 func (*UpdateTemplateRequest_Experimental) ProtoMessage() {}
 
 func (x *UpdateTemplateRequest_Experimental) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[110]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[129]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7655,7 +8952,7 @@ func (x *UpdateTemplateRequest_Experimental) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use UpdateTemplateRequest_Experimental.ProtoReflect.Descriptor instead.
 func (*UpdateTemplateRequest_Experimental) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{35, 0}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{37, 0}
 }
 
 func (x *UpdateTemplateRequest_Experimental) GetDevinConnectCode() string {
@@ -7700,6 +8997,91 @@ func (x *UpdateTemplateRequest_Experimental) GetClaudeWebhookSigningKey() string
 	return ""
 }
 
+// Transient integration setup values; credentials are never returned.
+type CreateBlueprintRequest_Experimental struct {
+	state                   protoimpl.MessageState `protogen:"open.v1"`
+	DevinConnectCode        string                 `protobuf:"bytes,1,opt,name=devin_connect_code,json=devinConnectCode,proto3" json:"devin_connect_code,omitempty"`
+	DevinConnectState       string                 `protobuf:"bytes,2,opt,name=devin_connect_state,json=devinConnectState,proto3" json:"devin_connect_state,omitempty"`
+	CursorApiKey            string                 `protobuf:"bytes,3,opt,name=cursor_api_key,json=cursorApiKey,proto3" json:"cursor_api_key,omitempty"`
+	ClaudeApiKey            string                 `protobuf:"bytes,4,opt,name=claude_api_key,json=claudeApiKey,proto3" json:"claude_api_key,omitempty"`
+	ClaudeEnvironmentKey    string                 `protobuf:"bytes,5,opt,name=claude_environment_key,json=claudeEnvironmentKey,proto3" json:"claude_environment_key,omitempty"`
+	ClaudeWebhookSigningKey string                 `protobuf:"bytes,6,opt,name=claude_webhook_signing_key,json=claudeWebhookSigningKey,proto3" json:"claude_webhook_signing_key,omitempty"`
+	unknownFields           protoimpl.UnknownFields
+	sizeCache               protoimpl.SizeCache
+}
+
+func (x *CreateBlueprintRequest_Experimental) Reset() {
+	*x = CreateBlueprintRequest_Experimental{}
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[130]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateBlueprintRequest_Experimental) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateBlueprintRequest_Experimental) ProtoMessage() {}
+
+func (x *CreateBlueprintRequest_Experimental) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[130]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateBlueprintRequest_Experimental.ProtoReflect.Descriptor instead.
+func (*CreateBlueprintRequest_Experimental) Descriptor() ([]byte, []int) {
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{46, 0}
+}
+
+func (x *CreateBlueprintRequest_Experimental) GetDevinConnectCode() string {
+	if x != nil {
+		return x.DevinConnectCode
+	}
+	return ""
+}
+
+func (x *CreateBlueprintRequest_Experimental) GetDevinConnectState() string {
+	if x != nil {
+		return x.DevinConnectState
+	}
+	return ""
+}
+
+func (x *CreateBlueprintRequest_Experimental) GetCursorApiKey() string {
+	if x != nil {
+		return x.CursorApiKey
+	}
+	return ""
+}
+
+func (x *CreateBlueprintRequest_Experimental) GetClaudeApiKey() string {
+	if x != nil {
+		return x.ClaudeApiKey
+	}
+	return ""
+}
+
+func (x *CreateBlueprintRequest_Experimental) GetClaudeEnvironmentKey() string {
+	if x != nil {
+		return x.ClaudeEnvironmentKey
+	}
+	return ""
+}
+
+func (x *CreateBlueprintRequest_Experimental) GetClaudeWebhookSigningKey() string {
+	if x != nil {
+		return x.ClaudeWebhookSigningKey
+	}
+	return ""
+}
+
 type VersionControlSpec_GitRepositorySpec struct {
 	state          protoimpl.MessageState            `protogen:"open.v1"`
 	Repository     string                            `protobuf:"bytes,1,opt,name=repository,proto3" json:"repository,omitempty"`
@@ -7711,7 +9093,7 @@ type VersionControlSpec_GitRepositorySpec struct {
 
 func (x *VersionControlSpec_GitRepositorySpec) Reset() {
 	*x = VersionControlSpec_GitRepositorySpec{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[111]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[131]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7723,7 +9105,7 @@ func (x *VersionControlSpec_GitRepositorySpec) String() string {
 func (*VersionControlSpec_GitRepositorySpec) ProtoMessage() {}
 
 func (x *VersionControlSpec_GitRepositorySpec) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[111]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[131]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7736,7 +9118,7 @@ func (x *VersionControlSpec_GitRepositorySpec) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use VersionControlSpec_GitRepositorySpec.ProtoReflect.Descriptor instead.
 func (*VersionControlSpec_GitRepositorySpec) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{46, 0}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{61, 0}
 }
 
 func (x *VersionControlSpec_GitRepositorySpec) GetRepository() string {
@@ -7770,7 +9152,7 @@ type BlueprintSpec_PortForward struct {
 
 func (x *BlueprintSpec_PortForward) Reset() {
 	*x = BlueprintSpec_PortForward{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[112]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[132]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7782,7 +9164,7 @@ func (x *BlueprintSpec_PortForward) String() string {
 func (*BlueprintSpec_PortForward) ProtoMessage() {}
 
 func (x *BlueprintSpec_PortForward) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[112]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[132]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7795,7 +9177,7 @@ func (x *BlueprintSpec_PortForward) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BlueprintSpec_PortForward.ProtoReflect.Descriptor instead.
 func (*BlueprintSpec_PortForward) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{47, 0}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{62, 0}
 }
 
 func (x *BlueprintSpec_PortForward) GetPort() int32 {
@@ -7823,7 +9205,7 @@ type BlueprintSpec_EnvVar struct {
 
 func (x *BlueprintSpec_EnvVar) Reset() {
 	*x = BlueprintSpec_EnvVar{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[113]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[133]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7835,7 +9217,7 @@ func (x *BlueprintSpec_EnvVar) String() string {
 func (*BlueprintSpec_EnvVar) ProtoMessage() {}
 
 func (x *BlueprintSpec_EnvVar) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[113]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[133]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7848,7 +9230,7 @@ func (x *BlueprintSpec_EnvVar) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BlueprintSpec_EnvVar.ProtoReflect.Descriptor instead.
 func (*BlueprintSpec_EnvVar) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{47, 1}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{62, 1}
 }
 
 func (x *BlueprintSpec_EnvVar) GetName() string {
@@ -7882,7 +9264,7 @@ type BlueprintSpec_Op struct {
 
 func (x *BlueprintSpec_Op) Reset() {
 	*x = BlueprintSpec_Op{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[114]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[134]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7894,7 +9276,7 @@ func (x *BlueprintSpec_Op) String() string {
 func (*BlueprintSpec_Op) ProtoMessage() {}
 
 func (x *BlueprintSpec_Op) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[114]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[134]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7907,7 +9289,7 @@ func (x *BlueprintSpec_Op) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BlueprintSpec_Op.ProtoReflect.Descriptor instead.
 func (*BlueprintSpec_Op) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{47, 2}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{62, 2}
 }
 
 func (x *BlueprintSpec_Op) GetRunCommand() *BlueprintSpec_Op_RunCommand {
@@ -7934,7 +9316,7 @@ type BlueprintSpec_UserOrUid struct {
 
 func (x *BlueprintSpec_UserOrUid) Reset() {
 	*x = BlueprintSpec_UserOrUid{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[115]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[135]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7946,7 +9328,7 @@ func (x *BlueprintSpec_UserOrUid) String() string {
 func (*BlueprintSpec_UserOrUid) ProtoMessage() {}
 
 func (x *BlueprintSpec_UserOrUid) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[115]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[135]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7959,7 +9341,7 @@ func (x *BlueprintSpec_UserOrUid) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BlueprintSpec_UserOrUid.ProtoReflect.Descriptor instead.
 func (*BlueprintSpec_UserOrUid) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{47, 3}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{62, 3}
 }
 
 func (x *BlueprintSpec_UserOrUid) GetUid() int32 {
@@ -7986,7 +9368,7 @@ type BlueprintSpec_Volume struct {
 
 func (x *BlueprintSpec_Volume) Reset() {
 	*x = BlueprintSpec_Volume{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[116]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[136]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7998,7 +9380,7 @@ func (x *BlueprintSpec_Volume) String() string {
 func (*BlueprintSpec_Volume) ProtoMessage() {}
 
 func (x *BlueprintSpec_Volume) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[116]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[136]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8011,7 +9393,7 @@ func (x *BlueprintSpec_Volume) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BlueprintSpec_Volume.ProtoReflect.Descriptor instead.
 func (*BlueprintSpec_Volume) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{47, 4}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{62, 4}
 }
 
 func (x *BlueprintSpec_Volume) GetMountPath() string {
@@ -8039,7 +9421,7 @@ type BlueprintSpec_SessionSpec struct {
 
 func (x *BlueprintSpec_SessionSpec) Reset() {
 	*x = BlueprintSpec_SessionSpec{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[117]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[137]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8051,7 +9433,7 @@ func (x *BlueprintSpec_SessionSpec) String() string {
 func (*BlueprintSpec_SessionSpec) ProtoMessage() {}
 
 func (x *BlueprintSpec_SessionSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[117]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[137]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8064,7 +9446,7 @@ func (x *BlueprintSpec_SessionSpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BlueprintSpec_SessionSpec.ProtoReflect.Descriptor instead.
 func (*BlueprintSpec_SessionSpec) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{47, 5}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{62, 5}
 }
 
 func (x *BlueprintSpec_SessionSpec) GetName() string {
@@ -8098,7 +9480,7 @@ type BlueprintSpec_Op_RunCommand struct {
 
 func (x *BlueprintSpec_Op_RunCommand) Reset() {
 	*x = BlueprintSpec_Op_RunCommand{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[118]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[138]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8110,7 +9492,7 @@ func (x *BlueprintSpec_Op_RunCommand) String() string {
 func (*BlueprintSpec_Op_RunCommand) ProtoMessage() {}
 
 func (x *BlueprintSpec_Op_RunCommand) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[118]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[138]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8123,7 +9505,7 @@ func (x *BlueprintSpec_Op_RunCommand) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BlueprintSpec_Op_RunCommand.ProtoReflect.Descriptor instead.
 func (*BlueprintSpec_Op_RunCommand) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{47, 2, 0}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{62, 2, 0}
 }
 
 func (x *BlueprintSpec_Op_RunCommand) GetCommand() string {
@@ -8149,7 +9531,7 @@ type BlueprintSpec_Op_RunScript struct {
 
 func (x *BlueprintSpec_Op_RunScript) Reset() {
 	*x = BlueprintSpec_Op_RunScript{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[119]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[139]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8161,7 +9543,7 @@ func (x *BlueprintSpec_Op_RunScript) String() string {
 func (*BlueprintSpec_Op_RunScript) ProtoMessage() {}
 
 func (x *BlueprintSpec_Op_RunScript) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[119]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[139]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8174,7 +9556,7 @@ func (x *BlueprintSpec_Op_RunScript) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BlueprintSpec_Op_RunScript.ProtoReflect.Descriptor instead.
 func (*BlueprintSpec_Op_RunScript) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{47, 2, 1}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{62, 2, 1}
 }
 
 func (x *BlueprintSpec_Op_RunScript) GetScript() string {
@@ -8195,7 +9577,7 @@ type MetadataResponse_Site struct {
 
 func (x *MetadataResponse_Site) Reset() {
 	*x = MetadataResponse_Site{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[121]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[141]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8207,7 +9589,7 @@ func (x *MetadataResponse_Site) String() string {
 func (*MetadataResponse_Site) ProtoMessage() {}
 
 func (x *MetadataResponse_Site) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[121]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[141]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8220,7 +9602,7 @@ func (x *MetadataResponse_Site) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MetadataResponse_Site.ProtoReflect.Descriptor instead.
 func (*MetadataResponse_Site) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{68, 0}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{83, 0}
 }
 
 func (x *MetadataResponse_Site) GetSite() string {
@@ -8252,7 +9634,7 @@ type FeatureSpec_RunScript struct {
 	// This replaces patterns like "curl -fsSL https://example.com/install.sh | bash".
 	ScriptSource string `protobuf:"bytes,3,opt,name=script_source,json=scriptSource,proto3" json:"script_source,omitempty"`
 	// The interpreter to use when running the script (e.g., "bash", "sh", "python3").
-	// If not set, defaults to "/bin/sh".
+	// If not set, defaults to "/bin/sh" on Unix or Windows PowerShell with -File on Windows.
 	Interpreter   string `protobuf:"bytes,4,opt,name=interpreter,proto3" json:"interpreter,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -8260,7 +9642,7 @@ type FeatureSpec_RunScript struct {
 
 func (x *FeatureSpec_RunScript) Reset() {
 	*x = FeatureSpec_RunScript{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[122]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[142]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8272,7 +9654,7 @@ func (x *FeatureSpec_RunScript) String() string {
 func (*FeatureSpec_RunScript) ProtoMessage() {}
 
 func (x *FeatureSpec_RunScript) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[122]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[142]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8285,7 +9667,7 @@ func (x *FeatureSpec_RunScript) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FeatureSpec_RunScript.ProtoReflect.Descriptor instead.
 func (*FeatureSpec_RunScript) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{69, 0}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{84, 0}
 }
 
 func (x *FeatureSpec_RunScript) GetName() string {
@@ -8327,7 +9709,7 @@ type FeatureSpec_SessionSpec struct {
 
 func (x *FeatureSpec_SessionSpec) Reset() {
 	*x = FeatureSpec_SessionSpec{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[123]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[143]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8339,7 +9721,7 @@ func (x *FeatureSpec_SessionSpec) String() string {
 func (*FeatureSpec_SessionSpec) ProtoMessage() {}
 
 func (x *FeatureSpec_SessionSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[123]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[143]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8352,7 +9734,7 @@ func (x *FeatureSpec_SessionSpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FeatureSpec_SessionSpec.ProtoReflect.Descriptor instead.
 func (*FeatureSpec_SessionSpec) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{69, 1}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{84, 1}
 }
 
 func (x *FeatureSpec_SessionSpec) GetName() string {
@@ -8386,7 +9768,7 @@ type FeatureSpec_ExportedPort struct {
 
 func (x *FeatureSpec_ExportedPort) Reset() {
 	*x = FeatureSpec_ExportedPort{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[124]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[144]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8398,7 +9780,7 @@ func (x *FeatureSpec_ExportedPort) String() string {
 func (*FeatureSpec_ExportedPort) ProtoMessage() {}
 
 func (x *FeatureSpec_ExportedPort) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[124]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[144]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8411,7 +9793,7 @@ func (x *FeatureSpec_ExportedPort) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FeatureSpec_ExportedPort.ProtoReflect.Descriptor instead.
 func (*FeatureSpec_ExportedPort) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{69, 2}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{84, 2}
 }
 
 func (x *FeatureSpec_ExportedPort) GetName() string {
@@ -8440,7 +9822,7 @@ type NetworkPolicySpec_EgressDomains struct {
 
 func (x *NetworkPolicySpec_EgressDomains) Reset() {
 	*x = NetworkPolicySpec_EgressDomains{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[125]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[145]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8452,7 +9834,7 @@ func (x *NetworkPolicySpec_EgressDomains) String() string {
 func (*NetworkPolicySpec_EgressDomains) ProtoMessage() {}
 
 func (x *NetworkPolicySpec_EgressDomains) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[125]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[145]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8465,7 +9847,7 @@ func (x *NetworkPolicySpec_EgressDomains) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NetworkPolicySpec_EgressDomains.ProtoReflect.Descriptor instead.
 func (*NetworkPolicySpec_EgressDomains) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{80, 0}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{96, 0}
 }
 
 func (x *NetworkPolicySpec_EgressDomains) GetAllowed() []string {
@@ -8491,7 +9873,7 @@ type NetworkPolicySpec_EgressPolicy struct {
 
 func (x *NetworkPolicySpec_EgressPolicy) Reset() {
 	*x = NetworkPolicySpec_EgressPolicy{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[126]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[146]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8503,7 +9885,7 @@ func (x *NetworkPolicySpec_EgressPolicy) String() string {
 func (*NetworkPolicySpec_EgressPolicy) ProtoMessage() {}
 
 func (x *NetworkPolicySpec_EgressPolicy) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[126]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[146]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8516,7 +9898,7 @@ func (x *NetworkPolicySpec_EgressPolicy) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NetworkPolicySpec_EgressPolicy.ProtoReflect.Descriptor instead.
 func (*NetworkPolicySpec_EgressPolicy) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{80, 1}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{96, 1}
 }
 
 func (x *NetworkPolicySpec_EgressPolicy) GetTag() string {
@@ -8538,7 +9920,7 @@ type Integrations_TailscaleIntegration struct {
 
 func (x *Integrations_TailscaleIntegration) Reset() {
 	*x = Integrations_TailscaleIntegration{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[127]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[147]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8550,7 +9932,7 @@ func (x *Integrations_TailscaleIntegration) String() string {
 func (*Integrations_TailscaleIntegration) ProtoMessage() {}
 
 func (x *Integrations_TailscaleIntegration) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[127]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[147]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8563,7 +9945,7 @@ func (x *Integrations_TailscaleIntegration) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use Integrations_TailscaleIntegration.ProtoReflect.Descriptor instead.
 func (*Integrations_TailscaleIntegration) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{81, 0}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{97, 0}
 }
 
 func (x *Integrations_TailscaleIntegration) GetFromSpec() string {
@@ -8583,7 +9965,7 @@ type Integrations_ClaudeIntegration struct {
 
 func (x *Integrations_ClaudeIntegration) Reset() {
 	*x = Integrations_ClaudeIntegration{}
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[128]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[148]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8595,7 +9977,7 @@ func (x *Integrations_ClaudeIntegration) String() string {
 func (*Integrations_ClaudeIntegration) ProtoMessage() {}
 
 func (x *Integrations_ClaudeIntegration) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[128]
+	mi := &file_proto_namespace_private_devbox_devbox_proto_msgTypes[148]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8608,7 +9990,7 @@ func (x *Integrations_ClaudeIntegration) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Integrations_ClaudeIntegration.ProtoReflect.Descriptor instead.
 func (*Integrations_ClaudeIntegration) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{81, 1}
+	return file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP(), []int{97, 1}
 }
 
 func (x *Integrations_ClaudeIntegration) GetIntegrationId() string {
@@ -8644,7 +10026,20 @@ const file_proto_namespace_private_devbox_devbox_proto_rawDesc = "" +
 	"\x04Kind\x12\x14\n" +
 	"\x10KIND_UNSPECIFIED\x10\x00\x12\x15\n" +
 	"\x11KIND_PORT_FORWARD\x10\x01\x12\x15\n" +
-	"\x11KIND_HTTP_INGRESS\x10\x02\"\xba\r\n" +
+	"\x11KIND_HTTP_INGRESS\x10\x02\"\x88\x03\n" +
+	"\vServiceSpec\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12N\n" +
+	"\acommand\x18\x02 \x01(\v24.namespace.private.devbox.v1beta.ServiceSpec.CommandR\acommand\x12?\n" +
+	"\x05ports\x18\x03 \x03(\v2).namespace.private.devbox.v1beta.PortSpecR\x05ports\x1a\x81\x01\n" +
+	"\aCommand\x12\x1e\n" +
+	"\n" +
+	"executable\x18\x01 \x01(\tR\n" +
+	"executable\x12\x12\n" +
+	"\x04args\x18\x02 \x03(\tR\x04args\x12B\n" +
+	"\x03cwd\x18\x03 \x01(\v20.namespace.private.devbox.v1beta.ServiceSpec.CwdR\x03cwd\x1aP\n" +
+	"\x03Cwd\x12\x1a\n" +
+	"\babsolute\x18\x01 \x01(\tR\babsolute\x12-\n" +
+	"\x12workspace_relative\x18\x02 \x01(\tR\x11workspaceRelative\"\xbc\x0f\n" +
 	"\rCreateRequest\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x1b\n" +
 	"\timage_ref\x18\x02 \x01(\tR\bimageRef\x12T\n" +
@@ -8680,7 +10075,10 @@ const file_proto_namespace_private_devbox_devbox_proto_rawDesc = "" +
 	"\x06labels\x18\x1b \x03(\v2\x17.namespace.stdlib.LabelR\x06labels\x12\x1f\n" +
 	"\vinit_script\x18\x1c \x01(\tR\n" +
 	"initScript\x12^\n" +
-	"\x17instance_event_callback\x18\x1d \x01(\v2&.namespace.stdlib.HttpCallbackEndpointR\x15instanceEventCallback\x12\x1a\n" +
+	"\x17instance_event_callback\x18\x1d \x01(\v2&.namespace.stdlib.HttpCallbackEndpointR\x15instanceEventCallback\x12[\n" +
+	"\x10persistence_mode\x18\x1e \x01(\x0e20.namespace.private.devbox.v1beta.PersistenceModeR\x0fpersistenceMode\x12H\n" +
+	"\bservices\x18\x1f \x03(\v2,.namespace.private.devbox.v1beta.ServiceSpecR\bservices\x12Y\n" +
+	"\x0eworkload_token\x18  \x01(\v22.namespace.private.devbox.v1beta.WorkloadTokenSpecR\rworkloadToken\x12\x1a\n" +
 	"\bactivate\x18\x06 \x01(\bR\bactivate\x12r\n" +
 	"\x15activate_experimental\x18\a \x01(\v2=.namespace.private.devbox.v1beta.ActivateRequest.ExperimentalR\x14activateExperimentalJ\x04\b\x04\x10\x05R\rstartup_bytes\"\x93\x04\n" +
 	"\x19CreateFromTemplateRequest\x12\x12\n" +
@@ -8691,6 +10089,18 @@ const file_proto_namespace_private_devbox_devbox_proto_rawDesc = "" +
 	"\x15activate_experimental\x18\x04 \x01(\v2=.namespace.private.devbox.v1beta.ActivateRequest.ExperimentalR\x14activateExperimental\x12-\n" +
 	"\x12documented_purpose\x18\x05 \x01(\tR\x11documentedPurpose\x12b\n" +
 	"\toverrides\x18\x06 \x01(\v2D.namespace.private.devbox.v1beta.CreateFromTemplateRequest.OverridesR\toverrides\x12/\n" +
+	"\x06labels\x18\a \x03(\v2\x17.namespace.stdlib.LabelR\x06labels\x1am\n" +
+	"\tOverrides\x12\x12\n" +
+	"\x04site\x18\x01 \x01(\tR\x04site\x12L\n" +
+	"\vaccess_mode\x18\x02 \x01(\x0e2+.namespace.private.devbox.v1beta.AccessModeR\n" +
+	"accessMode\"\x97\x04\n" +
+	"\x1aCreateFromBlueprintRequest\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12!\n" +
+	"\fblueprint_id\x18\x02 \x01(\tR\vblueprintId\x12\x1a\n" +
+	"\bactivate\x18\x03 \x01(\bR\bactivate\x12r\n" +
+	"\x15activate_experimental\x18\x04 \x01(\v2=.namespace.private.devbox.v1beta.ActivateRequest.ExperimentalR\x14activateExperimental\x12-\n" +
+	"\x12documented_purpose\x18\x05 \x01(\tR\x11documentedPurpose\x12c\n" +
+	"\toverrides\x18\x06 \x01(\v2E.namespace.private.devbox.v1beta.CreateFromBlueprintRequest.OverridesR\toverrides\x12/\n" +
 	"\x06labels\x18\a \x03(\v2\x17.namespace.stdlib.LabelR\x06labels\x1am\n" +
 	"\tOverrides\x12\x12\n" +
 	"\x04site\x18\x01 \x01(\tR\x04site\x12L\n" +
@@ -8859,7 +10269,7 @@ const file_proto_namespace_private_devbox_devbox_proto_rawDesc = "" +
 	"\vacquired_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"acquiredAt\x12;\n" +
 	"\vreleased_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"releasedAt\"\x8e\x10\n" +
+	"releasedAt\"\xe9\x10\n" +
 	"\x06DevBox\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x129\n" +
@@ -8902,7 +10312,8 @@ const file_proto_namespace_private_devbox_devbox_proto_rawDesc = "" +
 	"pool_lease\x18\x1d \x01(\v2*.namespace.private.devbox.v1beta.PoolLeaseR\tpoolLease\x12Y\n" +
 	"\x0enetwork_policy\x18\x1e \x01(\v22.namespace.private.devbox.v1beta.NetworkPolicySpecR\rnetworkPolicy\x12/\n" +
 	"\x06labels\x18! \x03(\v2\x17.namespace.stdlib.LabelR\x06labels\x12\\\n" +
-	"\x0fversion_control\x18\" \x01(\v23.namespace.private.devbox.v1beta.VersionControlSpecR\x0eversionControl\x1aM\n" +
+	"\x0fversion_control\x18\" \x01(\v23.namespace.private.devbox.v1beta.VersionControlSpecR\x0eversionControl\x12Y\n" +
+	"\x0eworkload_token\x18# \x01(\v22.namespace.private.devbox.v1beta.WorkloadTokenSpecR\rworkloadToken\x1aM\n" +
 	"\rResolvedImage\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x18\n" +
@@ -8922,7 +10333,7 @@ const file_proto_namespace_private_devbox_devbox_proto_rawDesc = "" +
 	"\x04name\x18\x04 \x01(\tR\x04name\x12D\n" +
 	"\x06source\x18\x05 \x01(\v2,.namespace.private.devbox.v1beta.ImageSourceR\x06source\"h\n" +
 	"\rEphemeralSpec\x12W\n" +
-	"\x1astopped_retention_duration\x18\x01 \x01(\v2\x19.google.protobuf.DurationR\x18stoppedRetentionDuration\"\x8f\x12\n" +
+	"\x1astopped_retention_duration\x18\x01 \x01(\v2\x19.google.protobuf.DurationR\x18stoppedRetentionDuration\"\xcd\x14\n" +
 	"\x12DevboxTemplateSpec\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\\\n" +
 	"\binstance\x18\x02 \x01(\v2@.namespace.private.devbox.v1beta.DevboxTemplateSpec.InstanceSpecR\binstance\x120\n" +
@@ -8944,7 +10355,13 @@ const file_proto_namespace_private_devbox_devbox_proto_rawDesc = "" +
 	"\x04type\x18\x10 \x01(\x0e28.namespace.private.devbox.v1beta.DevboxTemplateSpec.TypeR\x04type\x12V\n" +
 	"\bsessions\x18\x11 \x03(\v2:.namespace.private.devbox.v1beta.BlueprintSpec.SessionSpecR\bsessions\x12\x1f\n" +
 	"\vinit_script\x18\x12 \x01(\tR\n" +
-	"initScript\x1a\x8e\x02\n" +
+	"initScript\x12[\n" +
+	"\x10persistence_mode\x18\x13 \x01(\x0e20.namespace.private.devbox.v1beta.PersistenceModeR\x0fpersistenceMode\x12H\n" +
+	"\bservices\x18\x14 \x03(\v2,.namespace.private.devbox.v1beta.ServiceSpecR\bservices\x12:\n" +
+	"\n" +
+	"privileged\x18\x15 \x01(\v2\x1a.google.protobuf.BoolValueR\n" +
+	"privileged\x12Y\n" +
+	"\x0eworkload_token\x18\x16 \x01(\v22.namespace.private.devbox.v1beta.WorkloadTokenSpecR\rworkloadToken\x1a\x8e\x02\n" +
 	"\fInstanceSpec\x12C\n" +
 	"\x05shape\x18\x01 \x01(\v2-.namespace.cloud.compute.v1beta.InstanceShapeR\x05shape\x12h\n" +
 	"\x05linux\x18\x02 \x01(\v2R.namespace.private.devbox.v1beta.DevboxTemplateSpec.InstanceSpec.LinuxInstanceSpecR\x05linux\x1aO\n" +
@@ -9023,7 +10440,59 @@ const file_proto_namespace_private_devbox_devbox_proto_rawDesc = "" +
 	"\x11pagination_cursor\x18\x02 \x01(\fR\x10paginationCursor\"'\n" +
 	"\x15ExpireTemplateRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\"\x18\n" +
-	"\x16ExpireTemplateResponse\"`\n" +
+	"\x16ExpireTemplateResponse\"\xfa\x01\n" +
+	"\x0fDevboxBlueprint\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x18\n" +
+	"\aversion\x18\x02 \x01(\x03R\aversion\x129\n" +
+	"\n" +
+	"created_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
+	"\n" +
+	"updated_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12G\n" +
+	"\x04spec\x18\x05 \x01(\v23.namespace.private.devbox.v1beta.DevboxTemplateSpecR\x04spec\"\xf9\x03\n" +
+	"\x16CreateBlueprintRequest\x12G\n" +
+	"\x04spec\x18\x01 \x01(\v23.namespace.private.devbox.v1beta.DevboxTemplateSpecR\x04spec\x12h\n" +
+	"\fexperimental\x18\x02 \x01(\v2D.namespace.private.devbox.v1beta.CreateBlueprintRequest.ExperimentalR\fexperimental\x1a\xab\x02\n" +
+	"\fExperimental\x12,\n" +
+	"\x12devin_connect_code\x18\x01 \x01(\tR\x10devinConnectCode\x12.\n" +
+	"\x13devin_connect_state\x18\x02 \x01(\tR\x11devinConnectState\x12$\n" +
+	"\x0ecursor_api_key\x18\x03 \x01(\tR\fcursorApiKey\x12$\n" +
+	"\x0eclaude_api_key\x18\x04 \x01(\tR\fclaudeApiKey\x124\n" +
+	"\x16claude_environment_key\x18\x05 \x01(\tR\x14claudeEnvironmentKey\x12;\n" +
+	"\x1aclaude_webhook_signing_key\x18\x06 \x01(\tR\x17claudeWebhookSigningKey\"i\n" +
+	"\x17CreateBlueprintResponse\x12N\n" +
+	"\tblueprint\x18\x01 \x01(\v20.namespace.private.devbox.v1beta.DevboxBlueprintR\tblueprint\"\xcb\x01\n" +
+	"\x16EnsureBlueprintRequest\x12G\n" +
+	"\x04spec\x18\x01 \x01(\v23.namespace.private.devbox.v1beta.DevboxTemplateSpecR\x04spec\x12h\n" +
+	"\fexperimental\x18\x02 \x01(\v2D.namespace.private.devbox.v1beta.CreateBlueprintRequest.ExperimentalR\fexperimental\"i\n" +
+	"\x17EnsureBlueprintResponse\x12N\n" +
+	"\tblueprint\x18\x01 \x01(\v20.namespace.private.devbox.v1beta.DevboxBlueprintR\tblueprint\"\xdb\x01\n" +
+	"\x16UpdateBlueprintRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12G\n" +
+	"\x04spec\x18\x02 \x01(\v23.namespace.private.devbox.v1beta.DevboxTemplateSpecR\x04spec\x12h\n" +
+	"\fexperimental\x18\x03 \x01(\v2D.namespace.private.devbox.v1beta.CreateBlueprintRequest.ExperimentalR\fexperimental\"i\n" +
+	"\x17UpdateBlueprintResponse\x12N\n" +
+	"\tblueprint\x18\x01 \x01(\v20.namespace.private.devbox.v1beta.DevboxBlueprintR\tblueprint\"+\n" +
+	"\x15FetchBlueprintRequest\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\"h\n" +
+	"\x16FetchBlueprintResponse\x12N\n" +
+	"\tblueprint\x18\x01 \x01(\v20.namespace.private.devbox.v1beta.DevboxBlueprintR\tblueprint\"\x93\x02\n" +
+	"\x15ListBlueprintsRequest\x12+\n" +
+	"\x11pagination_cursor\x18\x01 \x01(\fR\x10paginationCursor\x12Y\n" +
+	"\border_by\x18\x02 \x01(\x0e2>.namespace.private.devbox.v1beta.ListBlueprintsRequest.OrderByR\aorderBy\x12\x1f\n" +
+	"\vmax_entries\x18\x03 \x01(\x03R\n" +
+	"maxEntries\"Q\n" +
+	"\aOrderBy\x12\x14\n" +
+	"\x10ORDER_BY_UNKNOWN\x10\x00\x12\x17\n" +
+	"\x13ORDER_BY_CREATED_AT\x10\x01\x12\x17\n" +
+	"\x13ORDER_BY_UPDATED_AT\x10\x02\"\x97\x01\n" +
+	"\x16ListBlueprintsResponse\x12P\n" +
+	"\n" +
+	"blueprints\x18\x01 \x03(\v20.namespace.private.devbox.v1beta.DevboxBlueprintR\n" +
+	"blueprints\x12+\n" +
+	"\x11pagination_cursor\x18\x02 \x01(\fR\x10paginationCursor\"(\n" +
+	"\x16ExpireBlueprintRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"\x19\n" +
+	"\x17ExpireBlueprintResponse\"`\n" +
 	"\x1fBeginDevinOutpostConnectRequest\x12!\n" +
 	"\foutpost_name\x18\x01 \x01(\tR\voutpostName\x12\x1a\n" +
 	"\bplatform\x18\x02 \x01(\tR\bplatform\"Y\n" +
@@ -9048,7 +10517,7 @@ const file_proto_namespace_private_devbox_devbox_proto_rawDesc = "" +
 	"\x0eCheckoutMethod\x12\x1f\n" +
 	"\x1bCHECKOUT_METHOD_UNSPECIFIED\x10\x00\x12\x1d\n" +
 	"\x19CHECKOUT_METHOD_GIT_CLONE\x10\x01\x12'\n" +
-	"#CHECKOUT_METHOD_GIT_SNAPSHOT_UNPACK\x10\x02\"\xa3\r\n" +
+	"#CHECKOUT_METHOD_GIT_SNAPSHOT_UNPACK\x10\x02\"\xb3\x0e\n" +
 	"\rBlueprintSpec\x12\x1f\n" +
 	"\vremote_user\x18\x01 \x01(\tR\n" +
 	"remoteUser\x12\x14\n" +
@@ -9072,7 +10541,9 @@ const file_proto_namespace_private_devbox_devbox_proto_rawDesc = "" +
 	"\x10docker_sock_user\x18\v \x01(\v28.namespace.private.devbox.v1beta.BlueprintSpec.UserOrUidR\x0edockerSockUser\x12.\n" +
 	"\x13setup_docker_client\x18\f \x01(\bR\x11setupDockerClient\x12#\n" +
 	"\rworkspace_dir\x18\x11 \x01(\tR\fworkspaceDir\x12V\n" +
-	"\bsessions\x18\x12 \x03(\v2:.namespace.private.devbox.v1beta.BlueprintSpec.SessionSpecR\bsessions\x1a7\n" +
+	"\bsessions\x18\x12 \x03(\v2:.namespace.private.devbox.v1beta.BlueprintSpec.SessionSpecR\bsessions\x12Z\n" +
+	"\vinit_system\x18\x13 \x01(\x0e29.namespace.private.devbox.v1beta.BlueprintSpec.InitSystemR\n" +
+	"initSystem\x1a7\n" +
 	"\vPortForward\x12\x12\n" +
 	"\x04port\x18\x01 \x01(\x05R\x04port\x12\x14\n" +
 	"\x05label\x18\x02 \x01(\tR\x05label\x1aX\n" +
@@ -9102,7 +10573,11 @@ const file_proto_namespace_private_devbox_devbox_proto_rawDesc = "" +
 	"\vSessionSpec\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x14\n" +
 	"\x05emoji\x18\x02 \x01(\tR\x05emoji\x12\x18\n" +
-	"\acommand\x18\x03 \x01(\tR\acommand\"Q\n" +
+	"\acommand\x18\x03 \x01(\tR\acommand\"2\n" +
+	"\n" +
+	"InitSystem\x12\x17\n" +
+	"\x13INIT_SYSTEM_UNKNOWN\x10\x00\x12\v\n" +
+	"\aSYSTEMD\x10\x01\"Q\n" +
 	"\x11WireImageResponse\x12<\n" +
 	"\x05image\x18\x01 \x01(\v2&.namespace.private.devbox.v1beta.ImageR\x05image\"z\n" +
 	"\x12ExpireImageRequest\x12\x1e\n" +
@@ -9233,7 +10708,13 @@ const file_proto_namespace_private_devbox_devbox_proto_rawDesc = "" +
 	"\x0enetwork_policy\x18\a \x01(\v22.namespace.private.devbox.v1beta.NetworkPolicySpecR\rnetworkPolicy\x12Y\n" +
 	"\x10http_access_mode\x18\b \x01(\v2/.namespace.private.devbox.v1beta.HttpAccessModeR\x0ehttpAccessMode\"Q\n" +
 	"\x0eUpdateResponse\x12?\n" +
-	"\x06devbox\x18\x01 \x01(\v2'.namespace.private.devbox.v1beta.DevBoxR\x06devbox\"\x8c\x05\n" +
+	"\x06devbox\x18\x01 \x01(\v2'.namespace.private.devbox.v1beta.DevBoxR\x06devbox\"\xdd\x01\n" +
+	"\x11WorkloadTokenSpec\x12a\n" +
+	"\faccess_level\x18\x01 \x01(\x0e2>.namespace.private.devbox.v1beta.WorkloadTokenSpec.AccessLevelR\vaccessLevel\"e\n" +
+	"\vAccessLevel\x12\x1c\n" +
+	"\x18ACCESS_LEVEL_UNSPECIFIED\x10\x00\x12\x1b\n" +
+	"\x17ACCESS_LEVEL_RESTRICTED\x10\x01\x12\x1b\n" +
+	"\x17ACCESS_LEVEL_PERMISSIVE\x10\x02\"\xe7\x05\n" +
 	"\x0eDevboxDefaults\x12T\n" +
 	"\x0einstance_shape\x18\x01 \x01(\v2-.namespace.cloud.compute.v1beta.InstanceShapeR\rinstanceShape\x12\x1d\n" +
 	"\n" +
@@ -9245,7 +10726,9 @@ const file_proto_namespace_private_devbox_devbox_proto_rawDesc = "" +
 	"\fintegrations\x18\x06 \x01(\v2-.namespace.private.devbox.v1beta.IntegrationsR\fintegrations\x12)\n" +
 	"\x10enabled_features\x18\a \x03(\tR\x0fenabledFeatures\x12$\n" +
 	"\x0evolume_size_gb\x18\b \x01(\x03R\fvolumeSizeGb\x12Y\n" +
-	"\x0enetwork_policy\x18\t \x01(\v22.namespace.private.devbox.v1beta.NetworkPolicySpecR\rnetworkPolicy\"\x9a\x01\n" +
+	"\x0enetwork_policy\x18\t \x01(\v22.namespace.private.devbox.v1beta.NetworkPolicySpecR\rnetworkPolicy\x12Y\n" +
+	"\x0eworkload_token\x18\n" +
+	" \x01(\v22.namespace.private.devbox.v1beta.WorkloadTokenSpecR\rworkloadToken\"\x9a\x01\n" +
 	"\x15UpdateDefaultsRequest\x12K\n" +
 	"\bdefaults\x18\x01 \x01(\v2/.namespace.private.devbox.v1beta.DevboxDefaultsR\bdefaults\x124\n" +
 	"\x16match_metadata_version\x18\x02 \x01(\x03R\x14matchMetadataVersion\"e\n" +
@@ -9306,10 +10789,15 @@ const file_proto_namespace_private_devbox_devbox_proto_rawDesc = "" +
 	"AccessMode\x12\x1b\n" +
 	"\x17ACCESS_MODE_UNSPECIFIED\x10\x00\x12\x10\n" +
 	"\fUSER_PRIVATE\x10\x01\x12\x0f\n" +
-	"\vTENANT_WIDE\x10\x022\xb2$\n" +
+	"\vTENANT_WIDE\x10\x02*v\n" +
+	"\x0fPersistenceMode\x12 \n" +
+	"\x1cPERSISTENCE_MODE_UNSPECIFIED\x10\x00\x12\x1e\n" +
+	"\x1aPERSISTENCE_MODE_WORKSPACE\x10\x01\x12!\n" +
+	"\x1dPERSISTENCE_MODE_WHOLE_SYSTEM\x10\x022\xdc+\n" +
 	"\rDevBoxService\x12i\n" +
 	"\x06Create\x12..namespace.private.devbox.v1beta.CreateRequest\x1a/.namespace.private.devbox.v1beta.CreateResponse\x12\x81\x01\n" +
-	"\x12CreateFromTemplate\x12:.namespace.private.devbox.v1beta.CreateFromTemplateRequest\x1a/.namespace.private.devbox.v1beta.CreateResponse\x12}\n" +
+	"\x12CreateFromTemplate\x12:.namespace.private.devbox.v1beta.CreateFromTemplateRequest\x1a/.namespace.private.devbox.v1beta.CreateResponse\x12\x83\x01\n" +
+	"\x13CreateFromBlueprint\x12;.namespace.private.devbox.v1beta.CreateFromBlueprintRequest\x1a/.namespace.private.devbox.v1beta.CreateResponse\x12}\n" +
 	"\x10CreateFromDevbox\x128.namespace.private.devbox.v1beta.CreateFromDevboxRequest\x1a/.namespace.private.devbox.v1beta.CreateResponse\x12o\n" +
 	"\bActivate\x120.namespace.private.devbox.v1beta.ActivateRequest\x1a1.namespace.private.devbox.v1beta.ActivateResponse\x12|\n" +
 	"\x0eStreamActivate\x120.namespace.private.devbox.v1beta.ActivateRequest\x1a6.namespace.private.devbox.v1beta.ActivateResponseChunk0\x01\x12i\n" +
@@ -9326,7 +10814,13 @@ const file_proto_namespace_private_devbox_devbox_proto_rawDesc = "" +
 	"\x0eUpdateTemplate\x126.namespace.private.devbox.v1beta.UpdateTemplateRequest\x1a7.namespace.private.devbox.v1beta.UpdateTemplateResponse\x12~\n" +
 	"\rFetchTemplate\x125.namespace.private.devbox.v1beta.FetchTemplateRequest\x1a6.namespace.private.devbox.v1beta.FetchTemplateResponse\x12~\n" +
 	"\rListTemplates\x125.namespace.private.devbox.v1beta.ListTemplatesRequest\x1a6.namespace.private.devbox.v1beta.ListTemplatesResponse\x12\x81\x01\n" +
-	"\x0eExpireTemplate\x126.namespace.private.devbox.v1beta.ExpireTemplateRequest\x1a7.namespace.private.devbox.v1beta.ExpireTemplateResponse\x12r\n" +
+	"\x0eExpireTemplate\x126.namespace.private.devbox.v1beta.ExpireTemplateRequest\x1a7.namespace.private.devbox.v1beta.ExpireTemplateResponse\x12\x84\x01\n" +
+	"\x0fCreateBlueprint\x127.namespace.private.devbox.v1beta.CreateBlueprintRequest\x1a8.namespace.private.devbox.v1beta.CreateBlueprintResponse\x12\x84\x01\n" +
+	"\x0fEnsureBlueprint\x127.namespace.private.devbox.v1beta.EnsureBlueprintRequest\x1a8.namespace.private.devbox.v1beta.EnsureBlueprintResponse\x12\x84\x01\n" +
+	"\x0fUpdateBlueprint\x127.namespace.private.devbox.v1beta.UpdateBlueprintRequest\x1a8.namespace.private.devbox.v1beta.UpdateBlueprintResponse\x12\x81\x01\n" +
+	"\x0eFetchBlueprint\x126.namespace.private.devbox.v1beta.FetchBlueprintRequest\x1a7.namespace.private.devbox.v1beta.FetchBlueprintResponse\x12\x81\x01\n" +
+	"\x0eListBlueprints\x126.namespace.private.devbox.v1beta.ListBlueprintsRequest\x1a7.namespace.private.devbox.v1beta.ListBlueprintsResponse\x12\x84\x01\n" +
+	"\x0fExpireBlueprint\x127.namespace.private.devbox.v1beta.ExpireBlueprintRequest\x1a8.namespace.private.devbox.v1beta.ExpireBlueprintResponse\x12r\n" +
 	"\tWireImage\x121.namespace.private.devbox.v1beta.WireImageRequest\x1a2.namespace.private.devbox.v1beta.WireImageResponse\x12\x85\x01\n" +
 	"\rOptimizeImage\x125.namespace.private.devbox.v1beta.OptimizeImageRequest\x1a;.namespace.private.devbox.v1beta.OptimizeImageResponseChunk0\x01\x12x\n" +
 	"\vExpireImage\x123.namespace.private.devbox.v1beta.ExpireImageRequest\x1a4.namespace.private.devbox.v1beta.ExpireImageResponse\x12u\n" +
@@ -9360,410 +10854,481 @@ func file_proto_namespace_private_devbox_devbox_proto_rawDescGZIP() []byte {
 	return file_proto_namespace_private_devbox_devbox_proto_rawDescData
 }
 
-var file_proto_namespace_private_devbox_devbox_proto_enumTypes = make([]protoimpl.EnumInfo, 12)
-var file_proto_namespace_private_devbox_devbox_proto_msgTypes = make([]protoimpl.MessageInfo, 129)
+var file_proto_namespace_private_devbox_devbox_proto_enumTypes = make([]protoimpl.EnumInfo, 16)
+var file_proto_namespace_private_devbox_devbox_proto_msgTypes = make([]protoimpl.MessageInfo, 149)
 var file_proto_namespace_private_devbox_devbox_proto_goTypes = []any{
 	(AccessMode)(0),                                               // 0: namespace.private.devbox.v1beta.AccessMode
-	(PortSpec_Kind)(0),                                            // 1: namespace.private.devbox.v1beta.PortSpec.Kind
-	(ActivateResponseChunk_Status)(0),                             // 2: namespace.private.devbox.v1beta.ActivateResponseChunk.Status
-	(ListRequest_OrderBy)(0),                                      // 3: namespace.private.devbox.v1beta.ListRequest.OrderBy
-	(ListRequest_EphemeralFilter)(0),                              // 4: namespace.private.devbox.v1beta.ListRequest.EphemeralFilter
-	(ListSnapshotsRequest_OrderBy)(0),                             // 5: namespace.private.devbox.v1beta.ListSnapshotsRequest.OrderBy
-	(AcquireLeaseResponse_LeaseOutcome)(0),                        // 6: namespace.private.devbox.v1beta.AcquireLeaseResponse.LeaseOutcome
-	(DevboxTemplateSpec_Type)(0),                                  // 7: namespace.private.devbox.v1beta.DevboxTemplateSpec.Type
-	(ListTemplatesRequest_OrderBy)(0),                             // 8: namespace.private.devbox.v1beta.ListTemplatesRequest.OrderBy
-	(VersionControlSpec_CheckoutMethod)(0),                        // 9: namespace.private.devbox.v1beta.VersionControlSpec.CheckoutMethod
-	(Image_Flag)(0),                                               // 10: namespace.private.devbox.v1beta.Image.Flag
-	(OptimizeImageResponseChunk_Status)(0),                        // 11: namespace.private.devbox.v1beta.OptimizeImageResponseChunk.Status
-	(*HttpAccessMode)(nil),                                        // 12: namespace.private.devbox.v1beta.HttpAccessMode
-	(*PortSpec)(nil),                                              // 13: namespace.private.devbox.v1beta.PortSpec
-	(*CreateRequest)(nil),                                         // 14: namespace.private.devbox.v1beta.CreateRequest
-	(*CreateFromTemplateRequest)(nil),                             // 15: namespace.private.devbox.v1beta.CreateFromTemplateRequest
-	(*CreateFromDevboxRequest)(nil),                               // 16: namespace.private.devbox.v1beta.CreateFromDevboxRequest
-	(*CreateResponse)(nil),                                        // 17: namespace.private.devbox.v1beta.CreateResponse
-	(*ActivateRequest)(nil),                                       // 18: namespace.private.devbox.v1beta.ActivateRequest
-	(*ActivateResponse)(nil),                                      // 19: namespace.private.devbox.v1beta.ActivateResponse
-	(*ActivateResponseChunk)(nil),                                 // 20: namespace.private.devbox.v1beta.ActivateResponseChunk
-	(*ExpireRequest)(nil),                                         // 21: namespace.private.devbox.v1beta.ExpireRequest
-	(*ExpireResponse)(nil),                                        // 22: namespace.private.devbox.v1beta.ExpireResponse
-	(*StopRequest)(nil),                                           // 23: namespace.private.devbox.v1beta.StopRequest
-	(*StopResponse)(nil),                                          // 24: namespace.private.devbox.v1beta.StopResponse
-	(*ListRequest)(nil),                                           // 25: namespace.private.devbox.v1beta.ListRequest
-	(*ListResponse)(nil),                                          // 26: namespace.private.devbox.v1beta.ListResponse
-	(*GetUsageRequest)(nil),                                       // 27: namespace.private.devbox.v1beta.GetUsageRequest
-	(*GetUsageResponse)(nil),                                      // 28: namespace.private.devbox.v1beta.GetUsageResponse
-	(*FetchRequest)(nil),                                          // 29: namespace.private.devbox.v1beta.FetchRequest
-	(*FetchResponse)(nil),                                         // 30: namespace.private.devbox.v1beta.FetchResponse
-	(*ListSnapshotsRequest)(nil),                                  // 31: namespace.private.devbox.v1beta.ListSnapshotsRequest
-	(*ListSnapshotsResponse)(nil),                                 // 32: namespace.private.devbox.v1beta.ListSnapshotsResponse
-	(*AcquireLeaseRequest)(nil),                                   // 33: namespace.private.devbox.v1beta.AcquireLeaseRequest
-	(*AcquireLeaseResponse)(nil),                                  // 34: namespace.private.devbox.v1beta.AcquireLeaseResponse
-	(*ReleaseLeaseRequest)(nil),                                   // 35: namespace.private.devbox.v1beta.ReleaseLeaseRequest
-	(*ReleaseLeaseResponse)(nil),                                  // 36: namespace.private.devbox.v1beta.ReleaseLeaseResponse
-	(*PoolLease)(nil),                                             // 37: namespace.private.devbox.v1beta.PoolLease
-	(*DevBox)(nil),                                                // 38: namespace.private.devbox.v1beta.DevBox
-	(*BlueprintRef)(nil),                                          // 39: namespace.private.devbox.v1beta.BlueprintRef
-	(*ImageSource)(nil),                                           // 40: namespace.private.devbox.v1beta.ImageSource
-	(*WireImageRequest)(nil),                                      // 41: namespace.private.devbox.v1beta.WireImageRequest
-	(*EphemeralSpec)(nil),                                         // 42: namespace.private.devbox.v1beta.EphemeralSpec
-	(*DevboxTemplateSpec)(nil),                                    // 43: namespace.private.devbox.v1beta.DevboxTemplateSpec
-	(*DevboxTemplate)(nil),                                        // 44: namespace.private.devbox.v1beta.DevboxTemplate
-	(*CreateTemplateRequest)(nil),                                 // 45: namespace.private.devbox.v1beta.CreateTemplateRequest
-	(*CreateTemplateResponse)(nil),                                // 46: namespace.private.devbox.v1beta.CreateTemplateResponse
-	(*UpdateTemplateRequest)(nil),                                 // 47: namespace.private.devbox.v1beta.UpdateTemplateRequest
-	(*UpdateTemplateResponse)(nil),                                // 48: namespace.private.devbox.v1beta.UpdateTemplateResponse
-	(*FetchTemplateRequest)(nil),                                  // 49: namespace.private.devbox.v1beta.FetchTemplateRequest
-	(*FetchTemplateResponse)(nil),                                 // 50: namespace.private.devbox.v1beta.FetchTemplateResponse
-	(*ListTemplatesRequest)(nil),                                  // 51: namespace.private.devbox.v1beta.ListTemplatesRequest
-	(*ListTemplatesResponse)(nil),                                 // 52: namespace.private.devbox.v1beta.ListTemplatesResponse
-	(*ExpireTemplateRequest)(nil),                                 // 53: namespace.private.devbox.v1beta.ExpireTemplateRequest
-	(*ExpireTemplateResponse)(nil),                                // 54: namespace.private.devbox.v1beta.ExpireTemplateResponse
-	(*BeginDevinOutpostConnectRequest)(nil),                       // 55: namespace.private.devbox.v1beta.BeginDevinOutpostConnectRequest
-	(*BeginDevinOutpostConnectResponse)(nil),                      // 56: namespace.private.devbox.v1beta.BeginDevinOutpostConnectResponse
-	(*VersionControlAuthor)(nil),                                  // 57: namespace.private.devbox.v1beta.VersionControlAuthor
-	(*VersionControlSpec)(nil),                                    // 58: namespace.private.devbox.v1beta.VersionControlSpec
-	(*BlueprintSpec)(nil),                                         // 59: namespace.private.devbox.v1beta.BlueprintSpec
-	(*WireImageResponse)(nil),                                     // 60: namespace.private.devbox.v1beta.WireImageResponse
-	(*ExpireImageRequest)(nil),                                    // 61: namespace.private.devbox.v1beta.ExpireImageRequest
-	(*ExpireImageResponse)(nil),                                   // 62: namespace.private.devbox.v1beta.ExpireImageResponse
-	(*ListImagesRequest)(nil),                                     // 63: namespace.private.devbox.v1beta.ListImagesRequest
-	(*ListImagesResponse)(nil),                                    // 64: namespace.private.devbox.v1beta.ListImagesResponse
-	(*Image)(nil),                                                 // 65: namespace.private.devbox.v1beta.Image
-	(*OptimizeImageRequest)(nil),                                  // 66: namespace.private.devbox.v1beta.OptimizeImageRequest
-	(*OptimizeImageResponseChunk)(nil),                            // 67: namespace.private.devbox.v1beta.OptimizeImageResponseChunk
-	(*InspectImageRequest)(nil),                                   // 68: namespace.private.devbox.v1beta.InspectImageRequest
-	(*InspectImageResponse)(nil),                                  // 69: namespace.private.devbox.v1beta.InspectImageResponse
-	(*DescribeImageRequest)(nil),                                  // 70: namespace.private.devbox.v1beta.DescribeImageRequest
-	(*DescribeImageResponse)(nil),                                 // 71: namespace.private.devbox.v1beta.DescribeImageResponse
-	(*ListComposableFeaturesRequest)(nil),                         // 72: namespace.private.devbox.v1beta.ListComposableFeaturesRequest
-	(*ListComposableFeaturesResponse)(nil),                        // 73: namespace.private.devbox.v1beta.ListComposableFeaturesResponse
-	(*ComposableFeature)(nil),                                     // 74: namespace.private.devbox.v1beta.ComposableFeature
-	(*RegisterComposableFeatureRequest)(nil),                      // 75: namespace.private.devbox.v1beta.RegisterComposableFeatureRequest
-	(*RegisterComposableFeatureResponse)(nil),                     // 76: namespace.private.devbox.v1beta.RegisterComposableFeatureResponse
-	(*RemoveComposableFeatureRequest)(nil),                        // 77: namespace.private.devbox.v1beta.RemoveComposableFeatureRequest
-	(*RemoveComposableFeatureResponse)(nil),                       // 78: namespace.private.devbox.v1beta.RemoveComposableFeatureResponse
-	(*MetadataRequest)(nil),                                       // 79: namespace.private.devbox.v1beta.MetadataRequest
-	(*MetadataResponse)(nil),                                      // 80: namespace.private.devbox.v1beta.MetadataResponse
-	(*FeatureSpec)(nil),                                           // 81: namespace.private.devbox.v1beta.FeatureSpec
-	(*UpdateRequest)(nil),                                         // 82: namespace.private.devbox.v1beta.UpdateRequest
-	(*UpdateResponse)(nil),                                        // 83: namespace.private.devbox.v1beta.UpdateResponse
-	(*DevboxDefaults)(nil),                                        // 84: namespace.private.devbox.v1beta.DevboxDefaults
-	(*UpdateDefaultsRequest)(nil),                                 // 85: namespace.private.devbox.v1beta.UpdateDefaultsRequest
-	(*UpdateDefaultsResponse)(nil),                                // 86: namespace.private.devbox.v1beta.UpdateDefaultsResponse
-	(*FetchDefaultsRequest)(nil),                                  // 87: namespace.private.devbox.v1beta.FetchDefaultsRequest
-	(*FetchDefaultsResponse)(nil),                                 // 88: namespace.private.devbox.v1beta.FetchDefaultsResponse
-	(*CreateRepositoryRequest)(nil),                               // 89: namespace.private.devbox.v1beta.CreateRepositoryRequest
-	(*CreateRepositoryResponse)(nil),                              // 90: namespace.private.devbox.v1beta.CreateRepositoryResponse
-	(*Features)(nil),                                              // 91: namespace.private.devbox.v1beta.Features
-	(*NetworkPolicySpec)(nil),                                     // 92: namespace.private.devbox.v1beta.NetworkPolicySpec
-	(*Integrations)(nil),                                          // 93: namespace.private.devbox.v1beta.Integrations
-	(*CreateIntegrationRequest)(nil),                              // 94: namespace.private.devbox.v1beta.CreateIntegrationRequest
-	(*CreateIntegrationResponse)(nil),                             // 95: namespace.private.devbox.v1beta.CreateIntegrationResponse
-	(*ListIntegrationsRequest)(nil),                               // 96: namespace.private.devbox.v1beta.ListIntegrationsRequest
-	(*ListIntegrationsResponse)(nil),                              // 97: namespace.private.devbox.v1beta.ListIntegrationsResponse
-	(*DeleteIntegrationRequest)(nil),                              // 98: namespace.private.devbox.v1beta.DeleteIntegrationRequest
-	(*DeleteIntegrationResponse)(nil),                             // 99: namespace.private.devbox.v1beta.DeleteIntegrationResponse
-	(*Integration)(nil),                                           // 100: namespace.private.devbox.v1beta.Integration
-	(*ClaudeIntegrationSpec)(nil),                                 // 101: namespace.private.devbox.v1beta.ClaudeIntegrationSpec
-	(*HttpAccessMode_OwnerAccess)(nil),                            // 102: namespace.private.devbox.v1beta.HttpAccessMode.OwnerAccess
-	(*HttpAccessMode_TenantAccess)(nil),                           // 103: namespace.private.devbox.v1beta.HttpAccessMode.TenantAccess
-	(*HttpAccessMode_PublicAccess)(nil),                           // 104: namespace.private.devbox.v1beta.HttpAccessMode.PublicAccess
-	(*CreateFromTemplateRequest_Overrides)(nil),                   // 105: namespace.private.devbox.v1beta.CreateFromTemplateRequest.Overrides
-	(*ActivateRequest_Experimental)(nil),                          // 106: namespace.private.devbox.v1beta.ActivateRequest.Experimental
-	(*ActivateRequest_Experimental_DevinOutposts)(nil),            // 107: namespace.private.devbox.v1beta.ActivateRequest.Experimental.DevinOutposts
-	(*ActivateRequest_Experimental_CursorWorker)(nil),             // 108: namespace.private.devbox.v1beta.ActivateRequest.Experimental.CursorWorker
-	(*ActivateRequest_Experimental_ClaudeAgent)(nil),              // 109: namespace.private.devbox.v1beta.ActivateRequest.Experimental.ClaudeAgent
-	(*ActivateResponse_InstanceMetadataSummary)(nil),              // 110: namespace.private.devbox.v1beta.ActivateResponse.InstanceMetadataSummary
-	(*ListRequest_LabelFilter)(nil),                               // 111: namespace.private.devbox.v1beta.ListRequest.LabelFilter
-	(*GetUsageRequest_Date)(nil),                                  // 112: namespace.private.devbox.v1beta.GetUsageRequest.Date
-	(*GetUsageResponse_DataPoint)(nil),                            // 113: namespace.private.devbox.v1beta.GetUsageResponse.DataPoint
-	(*DevBox_ResolvedImage)(nil),                                  // 114: namespace.private.devbox.v1beta.DevBox.ResolvedImage
-	(*DevboxTemplateSpec_InstanceSpec)(nil),                       // 115: namespace.private.devbox.v1beta.DevboxTemplateSpec.InstanceSpec
-	(*DevboxTemplateSpec_Experimental)(nil),                       // 116: namespace.private.devbox.v1beta.DevboxTemplateSpec.Experimental
-	(*DevboxTemplateSpec_InstanceSpec_LinuxInstanceSpec)(nil),     // 117: namespace.private.devbox.v1beta.DevboxTemplateSpec.InstanceSpec.LinuxInstanceSpec
-	(*DevboxTemplateSpec_Experimental_DevinOutpostSpec)(nil),      // 118: namespace.private.devbox.v1beta.DevboxTemplateSpec.Experimental.DevinOutpostSpec
-	(*DevboxTemplateSpec_Experimental_CursorWorkerSpec)(nil),      // 119: namespace.private.devbox.v1beta.DevboxTemplateSpec.Experimental.CursorWorkerSpec
-	(*DevboxTemplateSpec_Experimental_ClaudeEnvironmentSpec)(nil), // 120: namespace.private.devbox.v1beta.DevboxTemplateSpec.Experimental.ClaudeEnvironmentSpec
-	(*CreateTemplateRequest_Experimental)(nil),                    // 121: namespace.private.devbox.v1beta.CreateTemplateRequest.Experimental
-	(*UpdateTemplateRequest_Experimental)(nil),                    // 122: namespace.private.devbox.v1beta.UpdateTemplateRequest.Experimental
-	(*VersionControlSpec_GitRepositorySpec)(nil),                  // 123: namespace.private.devbox.v1beta.VersionControlSpec.GitRepositorySpec
-	(*BlueprintSpec_PortForward)(nil),                             // 124: namespace.private.devbox.v1beta.BlueprintSpec.PortForward
-	(*BlueprintSpec_EnvVar)(nil),                                  // 125: namespace.private.devbox.v1beta.BlueprintSpec.EnvVar
-	(*BlueprintSpec_Op)(nil),                                      // 126: namespace.private.devbox.v1beta.BlueprintSpec.Op
-	(*BlueprintSpec_UserOrUid)(nil),                               // 127: namespace.private.devbox.v1beta.BlueprintSpec.UserOrUid
-	(*BlueprintSpec_Volume)(nil),                                  // 128: namespace.private.devbox.v1beta.BlueprintSpec.Volume
-	(*BlueprintSpec_SessionSpec)(nil),                             // 129: namespace.private.devbox.v1beta.BlueprintSpec.SessionSpec
-	(*BlueprintSpec_Op_RunCommand)(nil),                           // 130: namespace.private.devbox.v1beta.BlueprintSpec.Op.RunCommand
-	(*BlueprintSpec_Op_RunScript)(nil),                            // 131: namespace.private.devbox.v1beta.BlueprintSpec.Op.RunScript
-	nil,                                                           // 132: namespace.private.devbox.v1beta.InspectImageResponse.EnvEntry
-	(*MetadataResponse_Site)(nil),                                 // 133: namespace.private.devbox.v1beta.MetadataResponse.Site
-	(*FeatureSpec_RunScript)(nil),                                 // 134: namespace.private.devbox.v1beta.FeatureSpec.RunScript
-	(*FeatureSpec_SessionSpec)(nil),                               // 135: namespace.private.devbox.v1beta.FeatureSpec.SessionSpec
-	(*FeatureSpec_ExportedPort)(nil),                              // 136: namespace.private.devbox.v1beta.FeatureSpec.ExportedPort
-	(*NetworkPolicySpec_EgressDomains)(nil),                       // 137: namespace.private.devbox.v1beta.NetworkPolicySpec.EgressDomains
-	(*NetworkPolicySpec_EgressPolicy)(nil),                        // 138: namespace.private.devbox.v1beta.NetworkPolicySpec.EgressPolicy
-	(*Integrations_TailscaleIntegration)(nil),                     // 139: namespace.private.devbox.v1beta.Integrations.TailscaleIntegration
-	(*Integrations_ClaudeIntegration)(nil),                        // 140: namespace.private.devbox.v1beta.Integrations.ClaudeIntegration
-	(*v1beta.InstanceShape)(nil),                                  // 141: namespace.cloud.compute.v1beta.InstanceShape
-	(*durationpb.Duration)(nil),                                   // 142: google.protobuf.Duration
-	(*wrapperspb.BoolValue)(nil),                                  // 143: google.protobuf.BoolValue
-	(*stdlib.Label)(nil),                                          // 144: namespace.stdlib.Label
-	(*stdlib.HttpCallbackEndpoint)(nil),                           // 145: namespace.stdlib.HttpCallbackEndpoint
-	(*v1beta.InstanceMetadata)(nil),                               // 146: namespace.cloud.compute.v1beta.InstanceMetadata
-	(*stdlib.StringMatcher)(nil),                                  // 147: namespace.stdlib.StringMatcher
-	(*v1beta.PersistentVolumeSnapshot)(nil),                       // 148: namespace.cloud.compute.v1beta.PersistentVolumeSnapshot
-	(*timestamppb.Timestamp)(nil),                                 // 149: google.protobuf.Timestamp
-	(*wrapperspb.StringValue)(nil),                                // 150: google.protobuf.StringValue
-	(*stdlib.LabelFilterEntry)(nil),                               // 151: namespace.stdlib.LabelFilterEntry
-	(*emptypb.Empty)(nil),                                         // 152: google.protobuf.Empty
+	(PersistenceMode)(0),                                          // 1: namespace.private.devbox.v1beta.PersistenceMode
+	(PortSpec_Kind)(0),                                            // 2: namespace.private.devbox.v1beta.PortSpec.Kind
+	(ActivateResponseChunk_Status)(0),                             // 3: namespace.private.devbox.v1beta.ActivateResponseChunk.Status
+	(ListRequest_OrderBy)(0),                                      // 4: namespace.private.devbox.v1beta.ListRequest.OrderBy
+	(ListRequest_EphemeralFilter)(0),                              // 5: namespace.private.devbox.v1beta.ListRequest.EphemeralFilter
+	(ListSnapshotsRequest_OrderBy)(0),                             // 6: namespace.private.devbox.v1beta.ListSnapshotsRequest.OrderBy
+	(AcquireLeaseResponse_LeaseOutcome)(0),                        // 7: namespace.private.devbox.v1beta.AcquireLeaseResponse.LeaseOutcome
+	(DevboxTemplateSpec_Type)(0),                                  // 8: namespace.private.devbox.v1beta.DevboxTemplateSpec.Type
+	(ListTemplatesRequest_OrderBy)(0),                             // 9: namespace.private.devbox.v1beta.ListTemplatesRequest.OrderBy
+	(ListBlueprintsRequest_OrderBy)(0),                            // 10: namespace.private.devbox.v1beta.ListBlueprintsRequest.OrderBy
+	(VersionControlSpec_CheckoutMethod)(0),                        // 11: namespace.private.devbox.v1beta.VersionControlSpec.CheckoutMethod
+	(BlueprintSpec_InitSystem)(0),                                 // 12: namespace.private.devbox.v1beta.BlueprintSpec.InitSystem
+	(Image_Flag)(0),                                               // 13: namespace.private.devbox.v1beta.Image.Flag
+	(OptimizeImageResponseChunk_Status)(0),                        // 14: namespace.private.devbox.v1beta.OptimizeImageResponseChunk.Status
+	(WorkloadTokenSpec_AccessLevel)(0),                            // 15: namespace.private.devbox.v1beta.WorkloadTokenSpec.AccessLevel
+	(*HttpAccessMode)(nil),                                        // 16: namespace.private.devbox.v1beta.HttpAccessMode
+	(*PortSpec)(nil),                                              // 17: namespace.private.devbox.v1beta.PortSpec
+	(*ServiceSpec)(nil),                                           // 18: namespace.private.devbox.v1beta.ServiceSpec
+	(*CreateRequest)(nil),                                         // 19: namespace.private.devbox.v1beta.CreateRequest
+	(*CreateFromTemplateRequest)(nil),                             // 20: namespace.private.devbox.v1beta.CreateFromTemplateRequest
+	(*CreateFromBlueprintRequest)(nil),                            // 21: namespace.private.devbox.v1beta.CreateFromBlueprintRequest
+	(*CreateFromDevboxRequest)(nil),                               // 22: namespace.private.devbox.v1beta.CreateFromDevboxRequest
+	(*CreateResponse)(nil),                                        // 23: namespace.private.devbox.v1beta.CreateResponse
+	(*ActivateRequest)(nil),                                       // 24: namespace.private.devbox.v1beta.ActivateRequest
+	(*ActivateResponse)(nil),                                      // 25: namespace.private.devbox.v1beta.ActivateResponse
+	(*ActivateResponseChunk)(nil),                                 // 26: namespace.private.devbox.v1beta.ActivateResponseChunk
+	(*ExpireRequest)(nil),                                         // 27: namespace.private.devbox.v1beta.ExpireRequest
+	(*ExpireResponse)(nil),                                        // 28: namespace.private.devbox.v1beta.ExpireResponse
+	(*StopRequest)(nil),                                           // 29: namespace.private.devbox.v1beta.StopRequest
+	(*StopResponse)(nil),                                          // 30: namespace.private.devbox.v1beta.StopResponse
+	(*ListRequest)(nil),                                           // 31: namespace.private.devbox.v1beta.ListRequest
+	(*ListResponse)(nil),                                          // 32: namespace.private.devbox.v1beta.ListResponse
+	(*GetUsageRequest)(nil),                                       // 33: namespace.private.devbox.v1beta.GetUsageRequest
+	(*GetUsageResponse)(nil),                                      // 34: namespace.private.devbox.v1beta.GetUsageResponse
+	(*FetchRequest)(nil),                                          // 35: namespace.private.devbox.v1beta.FetchRequest
+	(*FetchResponse)(nil),                                         // 36: namespace.private.devbox.v1beta.FetchResponse
+	(*ListSnapshotsRequest)(nil),                                  // 37: namespace.private.devbox.v1beta.ListSnapshotsRequest
+	(*ListSnapshotsResponse)(nil),                                 // 38: namespace.private.devbox.v1beta.ListSnapshotsResponse
+	(*AcquireLeaseRequest)(nil),                                   // 39: namespace.private.devbox.v1beta.AcquireLeaseRequest
+	(*AcquireLeaseResponse)(nil),                                  // 40: namespace.private.devbox.v1beta.AcquireLeaseResponse
+	(*ReleaseLeaseRequest)(nil),                                   // 41: namespace.private.devbox.v1beta.ReleaseLeaseRequest
+	(*ReleaseLeaseResponse)(nil),                                  // 42: namespace.private.devbox.v1beta.ReleaseLeaseResponse
+	(*PoolLease)(nil),                                             // 43: namespace.private.devbox.v1beta.PoolLease
+	(*DevBox)(nil),                                                // 44: namespace.private.devbox.v1beta.DevBox
+	(*BlueprintRef)(nil),                                          // 45: namespace.private.devbox.v1beta.BlueprintRef
+	(*ImageSource)(nil),                                           // 46: namespace.private.devbox.v1beta.ImageSource
+	(*WireImageRequest)(nil),                                      // 47: namespace.private.devbox.v1beta.WireImageRequest
+	(*EphemeralSpec)(nil),                                         // 48: namespace.private.devbox.v1beta.EphemeralSpec
+	(*DevboxTemplateSpec)(nil),                                    // 49: namespace.private.devbox.v1beta.DevboxTemplateSpec
+	(*DevboxTemplate)(nil),                                        // 50: namespace.private.devbox.v1beta.DevboxTemplate
+	(*CreateTemplateRequest)(nil),                                 // 51: namespace.private.devbox.v1beta.CreateTemplateRequest
+	(*CreateTemplateResponse)(nil),                                // 52: namespace.private.devbox.v1beta.CreateTemplateResponse
+	(*UpdateTemplateRequest)(nil),                                 // 53: namespace.private.devbox.v1beta.UpdateTemplateRequest
+	(*UpdateTemplateResponse)(nil),                                // 54: namespace.private.devbox.v1beta.UpdateTemplateResponse
+	(*FetchTemplateRequest)(nil),                                  // 55: namespace.private.devbox.v1beta.FetchTemplateRequest
+	(*FetchTemplateResponse)(nil),                                 // 56: namespace.private.devbox.v1beta.FetchTemplateResponse
+	(*ListTemplatesRequest)(nil),                                  // 57: namespace.private.devbox.v1beta.ListTemplatesRequest
+	(*ListTemplatesResponse)(nil),                                 // 58: namespace.private.devbox.v1beta.ListTemplatesResponse
+	(*ExpireTemplateRequest)(nil),                                 // 59: namespace.private.devbox.v1beta.ExpireTemplateRequest
+	(*ExpireTemplateResponse)(nil),                                // 60: namespace.private.devbox.v1beta.ExpireTemplateResponse
+	(*DevboxBlueprint)(nil),                                       // 61: namespace.private.devbox.v1beta.DevboxBlueprint
+	(*CreateBlueprintRequest)(nil),                                // 62: namespace.private.devbox.v1beta.CreateBlueprintRequest
+	(*CreateBlueprintResponse)(nil),                               // 63: namespace.private.devbox.v1beta.CreateBlueprintResponse
+	(*EnsureBlueprintRequest)(nil),                                // 64: namespace.private.devbox.v1beta.EnsureBlueprintRequest
+	(*EnsureBlueprintResponse)(nil),                               // 65: namespace.private.devbox.v1beta.EnsureBlueprintResponse
+	(*UpdateBlueprintRequest)(nil),                                // 66: namespace.private.devbox.v1beta.UpdateBlueprintRequest
+	(*UpdateBlueprintResponse)(nil),                               // 67: namespace.private.devbox.v1beta.UpdateBlueprintResponse
+	(*FetchBlueprintRequest)(nil),                                 // 68: namespace.private.devbox.v1beta.FetchBlueprintRequest
+	(*FetchBlueprintResponse)(nil),                                // 69: namespace.private.devbox.v1beta.FetchBlueprintResponse
+	(*ListBlueprintsRequest)(nil),                                 // 70: namespace.private.devbox.v1beta.ListBlueprintsRequest
+	(*ListBlueprintsResponse)(nil),                                // 71: namespace.private.devbox.v1beta.ListBlueprintsResponse
+	(*ExpireBlueprintRequest)(nil),                                // 72: namespace.private.devbox.v1beta.ExpireBlueprintRequest
+	(*ExpireBlueprintResponse)(nil),                               // 73: namespace.private.devbox.v1beta.ExpireBlueprintResponse
+	(*BeginDevinOutpostConnectRequest)(nil),                       // 74: namespace.private.devbox.v1beta.BeginDevinOutpostConnectRequest
+	(*BeginDevinOutpostConnectResponse)(nil),                      // 75: namespace.private.devbox.v1beta.BeginDevinOutpostConnectResponse
+	(*VersionControlAuthor)(nil),                                  // 76: namespace.private.devbox.v1beta.VersionControlAuthor
+	(*VersionControlSpec)(nil),                                    // 77: namespace.private.devbox.v1beta.VersionControlSpec
+	(*BlueprintSpec)(nil),                                         // 78: namespace.private.devbox.v1beta.BlueprintSpec
+	(*WireImageResponse)(nil),                                     // 79: namespace.private.devbox.v1beta.WireImageResponse
+	(*ExpireImageRequest)(nil),                                    // 80: namespace.private.devbox.v1beta.ExpireImageRequest
+	(*ExpireImageResponse)(nil),                                   // 81: namespace.private.devbox.v1beta.ExpireImageResponse
+	(*ListImagesRequest)(nil),                                     // 82: namespace.private.devbox.v1beta.ListImagesRequest
+	(*ListImagesResponse)(nil),                                    // 83: namespace.private.devbox.v1beta.ListImagesResponse
+	(*Image)(nil),                                                 // 84: namespace.private.devbox.v1beta.Image
+	(*OptimizeImageRequest)(nil),                                  // 85: namespace.private.devbox.v1beta.OptimizeImageRequest
+	(*OptimizeImageResponseChunk)(nil),                            // 86: namespace.private.devbox.v1beta.OptimizeImageResponseChunk
+	(*InspectImageRequest)(nil),                                   // 87: namespace.private.devbox.v1beta.InspectImageRequest
+	(*InspectImageResponse)(nil),                                  // 88: namespace.private.devbox.v1beta.InspectImageResponse
+	(*DescribeImageRequest)(nil),                                  // 89: namespace.private.devbox.v1beta.DescribeImageRequest
+	(*DescribeImageResponse)(nil),                                 // 90: namespace.private.devbox.v1beta.DescribeImageResponse
+	(*ListComposableFeaturesRequest)(nil),                         // 91: namespace.private.devbox.v1beta.ListComposableFeaturesRequest
+	(*ListComposableFeaturesResponse)(nil),                        // 92: namespace.private.devbox.v1beta.ListComposableFeaturesResponse
+	(*ComposableFeature)(nil),                                     // 93: namespace.private.devbox.v1beta.ComposableFeature
+	(*RegisterComposableFeatureRequest)(nil),                      // 94: namespace.private.devbox.v1beta.RegisterComposableFeatureRequest
+	(*RegisterComposableFeatureResponse)(nil),                     // 95: namespace.private.devbox.v1beta.RegisterComposableFeatureResponse
+	(*RemoveComposableFeatureRequest)(nil),                        // 96: namespace.private.devbox.v1beta.RemoveComposableFeatureRequest
+	(*RemoveComposableFeatureResponse)(nil),                       // 97: namespace.private.devbox.v1beta.RemoveComposableFeatureResponse
+	(*MetadataRequest)(nil),                                       // 98: namespace.private.devbox.v1beta.MetadataRequest
+	(*MetadataResponse)(nil),                                      // 99: namespace.private.devbox.v1beta.MetadataResponse
+	(*FeatureSpec)(nil),                                           // 100: namespace.private.devbox.v1beta.FeatureSpec
+	(*UpdateRequest)(nil),                                         // 101: namespace.private.devbox.v1beta.UpdateRequest
+	(*UpdateResponse)(nil),                                        // 102: namespace.private.devbox.v1beta.UpdateResponse
+	(*WorkloadTokenSpec)(nil),                                     // 103: namespace.private.devbox.v1beta.WorkloadTokenSpec
+	(*DevboxDefaults)(nil),                                        // 104: namespace.private.devbox.v1beta.DevboxDefaults
+	(*UpdateDefaultsRequest)(nil),                                 // 105: namespace.private.devbox.v1beta.UpdateDefaultsRequest
+	(*UpdateDefaultsResponse)(nil),                                // 106: namespace.private.devbox.v1beta.UpdateDefaultsResponse
+	(*FetchDefaultsRequest)(nil),                                  // 107: namespace.private.devbox.v1beta.FetchDefaultsRequest
+	(*FetchDefaultsResponse)(nil),                                 // 108: namespace.private.devbox.v1beta.FetchDefaultsResponse
+	(*CreateRepositoryRequest)(nil),                               // 109: namespace.private.devbox.v1beta.CreateRepositoryRequest
+	(*CreateRepositoryResponse)(nil),                              // 110: namespace.private.devbox.v1beta.CreateRepositoryResponse
+	(*Features)(nil),                                              // 111: namespace.private.devbox.v1beta.Features
+	(*NetworkPolicySpec)(nil),                                     // 112: namespace.private.devbox.v1beta.NetworkPolicySpec
+	(*Integrations)(nil),                                          // 113: namespace.private.devbox.v1beta.Integrations
+	(*CreateIntegrationRequest)(nil),                              // 114: namespace.private.devbox.v1beta.CreateIntegrationRequest
+	(*CreateIntegrationResponse)(nil),                             // 115: namespace.private.devbox.v1beta.CreateIntegrationResponse
+	(*ListIntegrationsRequest)(nil),                               // 116: namespace.private.devbox.v1beta.ListIntegrationsRequest
+	(*ListIntegrationsResponse)(nil),                              // 117: namespace.private.devbox.v1beta.ListIntegrationsResponse
+	(*DeleteIntegrationRequest)(nil),                              // 118: namespace.private.devbox.v1beta.DeleteIntegrationRequest
+	(*DeleteIntegrationResponse)(nil),                             // 119: namespace.private.devbox.v1beta.DeleteIntegrationResponse
+	(*Integration)(nil),                                           // 120: namespace.private.devbox.v1beta.Integration
+	(*ClaudeIntegrationSpec)(nil),                                 // 121: namespace.private.devbox.v1beta.ClaudeIntegrationSpec
+	(*HttpAccessMode_OwnerAccess)(nil),                            // 122: namespace.private.devbox.v1beta.HttpAccessMode.OwnerAccess
+	(*HttpAccessMode_TenantAccess)(nil),                           // 123: namespace.private.devbox.v1beta.HttpAccessMode.TenantAccess
+	(*HttpAccessMode_PublicAccess)(nil),                           // 124: namespace.private.devbox.v1beta.HttpAccessMode.PublicAccess
+	(*ServiceSpec_Command)(nil),                                   // 125: namespace.private.devbox.v1beta.ServiceSpec.Command
+	(*ServiceSpec_Cwd)(nil),                                       // 126: namespace.private.devbox.v1beta.ServiceSpec.Cwd
+	(*CreateFromTemplateRequest_Overrides)(nil),                   // 127: namespace.private.devbox.v1beta.CreateFromTemplateRequest.Overrides
+	(*CreateFromBlueprintRequest_Overrides)(nil),                  // 128: namespace.private.devbox.v1beta.CreateFromBlueprintRequest.Overrides
+	(*ActivateRequest_Experimental)(nil),                          // 129: namespace.private.devbox.v1beta.ActivateRequest.Experimental
+	(*ActivateRequest_Experimental_DevinOutposts)(nil),            // 130: namespace.private.devbox.v1beta.ActivateRequest.Experimental.DevinOutposts
+	(*ActivateRequest_Experimental_CursorWorker)(nil),             // 131: namespace.private.devbox.v1beta.ActivateRequest.Experimental.CursorWorker
+	(*ActivateRequest_Experimental_ClaudeAgent)(nil),              // 132: namespace.private.devbox.v1beta.ActivateRequest.Experimental.ClaudeAgent
+	(*ActivateResponse_InstanceMetadataSummary)(nil),              // 133: namespace.private.devbox.v1beta.ActivateResponse.InstanceMetadataSummary
+	(*ListRequest_LabelFilter)(nil),                               // 134: namespace.private.devbox.v1beta.ListRequest.LabelFilter
+	(*GetUsageRequest_Date)(nil),                                  // 135: namespace.private.devbox.v1beta.GetUsageRequest.Date
+	(*GetUsageResponse_DataPoint)(nil),                            // 136: namespace.private.devbox.v1beta.GetUsageResponse.DataPoint
+	(*DevBox_ResolvedImage)(nil),                                  // 137: namespace.private.devbox.v1beta.DevBox.ResolvedImage
+	(*DevboxTemplateSpec_InstanceSpec)(nil),                       // 138: namespace.private.devbox.v1beta.DevboxTemplateSpec.InstanceSpec
+	(*DevboxTemplateSpec_Experimental)(nil),                       // 139: namespace.private.devbox.v1beta.DevboxTemplateSpec.Experimental
+	(*DevboxTemplateSpec_InstanceSpec_LinuxInstanceSpec)(nil),     // 140: namespace.private.devbox.v1beta.DevboxTemplateSpec.InstanceSpec.LinuxInstanceSpec
+	(*DevboxTemplateSpec_Experimental_DevinOutpostSpec)(nil),      // 141: namespace.private.devbox.v1beta.DevboxTemplateSpec.Experimental.DevinOutpostSpec
+	(*DevboxTemplateSpec_Experimental_CursorWorkerSpec)(nil),      // 142: namespace.private.devbox.v1beta.DevboxTemplateSpec.Experimental.CursorWorkerSpec
+	(*DevboxTemplateSpec_Experimental_ClaudeEnvironmentSpec)(nil), // 143: namespace.private.devbox.v1beta.DevboxTemplateSpec.Experimental.ClaudeEnvironmentSpec
+	(*CreateTemplateRequest_Experimental)(nil),                    // 144: namespace.private.devbox.v1beta.CreateTemplateRequest.Experimental
+	(*UpdateTemplateRequest_Experimental)(nil),                    // 145: namespace.private.devbox.v1beta.UpdateTemplateRequest.Experimental
+	(*CreateBlueprintRequest_Experimental)(nil),                   // 146: namespace.private.devbox.v1beta.CreateBlueprintRequest.Experimental
+	(*VersionControlSpec_GitRepositorySpec)(nil),                  // 147: namespace.private.devbox.v1beta.VersionControlSpec.GitRepositorySpec
+	(*BlueprintSpec_PortForward)(nil),                             // 148: namespace.private.devbox.v1beta.BlueprintSpec.PortForward
+	(*BlueprintSpec_EnvVar)(nil),                                  // 149: namespace.private.devbox.v1beta.BlueprintSpec.EnvVar
+	(*BlueprintSpec_Op)(nil),                                      // 150: namespace.private.devbox.v1beta.BlueprintSpec.Op
+	(*BlueprintSpec_UserOrUid)(nil),                               // 151: namespace.private.devbox.v1beta.BlueprintSpec.UserOrUid
+	(*BlueprintSpec_Volume)(nil),                                  // 152: namespace.private.devbox.v1beta.BlueprintSpec.Volume
+	(*BlueprintSpec_SessionSpec)(nil),                             // 153: namespace.private.devbox.v1beta.BlueprintSpec.SessionSpec
+	(*BlueprintSpec_Op_RunCommand)(nil),                           // 154: namespace.private.devbox.v1beta.BlueprintSpec.Op.RunCommand
+	(*BlueprintSpec_Op_RunScript)(nil),                            // 155: namespace.private.devbox.v1beta.BlueprintSpec.Op.RunScript
+	nil,                                                           // 156: namespace.private.devbox.v1beta.InspectImageResponse.EnvEntry
+	(*MetadataResponse_Site)(nil),                                 // 157: namespace.private.devbox.v1beta.MetadataResponse.Site
+	(*FeatureSpec_RunScript)(nil),                                 // 158: namespace.private.devbox.v1beta.FeatureSpec.RunScript
+	(*FeatureSpec_SessionSpec)(nil),                               // 159: namespace.private.devbox.v1beta.FeatureSpec.SessionSpec
+	(*FeatureSpec_ExportedPort)(nil),                              // 160: namespace.private.devbox.v1beta.FeatureSpec.ExportedPort
+	(*NetworkPolicySpec_EgressDomains)(nil),                       // 161: namespace.private.devbox.v1beta.NetworkPolicySpec.EgressDomains
+	(*NetworkPolicySpec_EgressPolicy)(nil),                        // 162: namespace.private.devbox.v1beta.NetworkPolicySpec.EgressPolicy
+	(*Integrations_TailscaleIntegration)(nil),                     // 163: namespace.private.devbox.v1beta.Integrations.TailscaleIntegration
+	(*Integrations_ClaudeIntegration)(nil),                        // 164: namespace.private.devbox.v1beta.Integrations.ClaudeIntegration
+	(*v1beta.InstanceShape)(nil),                                  // 165: namespace.cloud.compute.v1beta.InstanceShape
+	(*durationpb.Duration)(nil),                                   // 166: google.protobuf.Duration
+	(*wrapperspb.BoolValue)(nil),                                  // 167: google.protobuf.BoolValue
+	(*stdlib.Label)(nil),                                          // 168: namespace.stdlib.Label
+	(*stdlib.HttpCallbackEndpoint)(nil),                           // 169: namespace.stdlib.HttpCallbackEndpoint
+	(*v1beta.InstanceMetadata)(nil),                               // 170: namespace.cloud.compute.v1beta.InstanceMetadata
+	(*stdlib.StringMatcher)(nil),                                  // 171: namespace.stdlib.StringMatcher
+	(*v1beta.PersistentVolumeSnapshot)(nil),                       // 172: namespace.cloud.compute.v1beta.PersistentVolumeSnapshot
+	(*timestamppb.Timestamp)(nil),                                 // 173: google.protobuf.Timestamp
+	(*wrapperspb.StringValue)(nil),                                // 174: google.protobuf.StringValue
+	(*stdlib.LabelFilterEntry)(nil),                               // 175: namespace.stdlib.LabelFilterEntry
+	(*emptypb.Empty)(nil),                                         // 176: google.protobuf.Empty
 }
 var file_proto_namespace_private_devbox_devbox_proto_depIdxs = []int32{
-	102, // 0: namespace.private.devbox.v1beta.HttpAccessMode.owner:type_name -> namespace.private.devbox.v1beta.HttpAccessMode.OwnerAccess
-	103, // 1: namespace.private.devbox.v1beta.HttpAccessMode.tenant:type_name -> namespace.private.devbox.v1beta.HttpAccessMode.TenantAccess
-	104, // 2: namespace.private.devbox.v1beta.HttpAccessMode.public:type_name -> namespace.private.devbox.v1beta.HttpAccessMode.PublicAccess
-	1,   // 3: namespace.private.devbox.v1beta.PortSpec.kind:type_name -> namespace.private.devbox.v1beta.PortSpec.Kind
-	141, // 4: namespace.private.devbox.v1beta.CreateRequest.instance_shape:type_name -> namespace.cloud.compute.v1beta.InstanceShape
-	91,  // 5: namespace.private.devbox.v1beta.CreateRequest.features:type_name -> namespace.private.devbox.v1beta.Features
-	58,  // 6: namespace.private.devbox.v1beta.CreateRequest.version_control:type_name -> namespace.private.devbox.v1beta.VersionControlSpec
-	142, // 7: namespace.private.devbox.v1beta.CreateRequest.busy_ensure_minimum_duration:type_name -> google.protobuf.Duration
-	0,   // 8: namespace.private.devbox.v1beta.CreateRequest.access_mode:type_name -> namespace.private.devbox.v1beta.AccessMode
-	129, // 9: namespace.private.devbox.v1beta.CreateRequest.sessions:type_name -> namespace.private.devbox.v1beta.BlueprintSpec.SessionSpec
-	93,  // 10: namespace.private.devbox.v1beta.CreateRequest.integrations:type_name -> namespace.private.devbox.v1beta.Integrations
-	42,  // 11: namespace.private.devbox.v1beta.CreateRequest.ephemeral:type_name -> namespace.private.devbox.v1beta.EphemeralSpec
-	143, // 12: namespace.private.devbox.v1beta.CreateRequest.privileged:type_name -> google.protobuf.BoolValue
-	125, // 13: namespace.private.devbox.v1beta.CreateRequest.environment:type_name -> namespace.private.devbox.v1beta.BlueprintSpec.EnvVar
-	92,  // 14: namespace.private.devbox.v1beta.CreateRequest.network_policy:type_name -> namespace.private.devbox.v1beta.NetworkPolicySpec
-	13,  // 15: namespace.private.devbox.v1beta.CreateRequest.ports:type_name -> namespace.private.devbox.v1beta.PortSpec
-	144, // 16: namespace.private.devbox.v1beta.CreateRequest.labels:type_name -> namespace.stdlib.Label
-	145, // 17: namespace.private.devbox.v1beta.CreateRequest.instance_event_callback:type_name -> namespace.stdlib.HttpCallbackEndpoint
-	106, // 18: namespace.private.devbox.v1beta.CreateRequest.activate_experimental:type_name -> namespace.private.devbox.v1beta.ActivateRequest.Experimental
-	106, // 19: namespace.private.devbox.v1beta.CreateFromTemplateRequest.activate_experimental:type_name -> namespace.private.devbox.v1beta.ActivateRequest.Experimental
-	105, // 20: namespace.private.devbox.v1beta.CreateFromTemplateRequest.overrides:type_name -> namespace.private.devbox.v1beta.CreateFromTemplateRequest.Overrides
-	144, // 21: namespace.private.devbox.v1beta.CreateFromTemplateRequest.labels:type_name -> namespace.stdlib.Label
-	141, // 22: namespace.private.devbox.v1beta.CreateFromDevboxRequest.instance_shape:type_name -> namespace.cloud.compute.v1beta.InstanceShape
-	144, // 23: namespace.private.devbox.v1beta.CreateFromDevboxRequest.labels:type_name -> namespace.stdlib.Label
-	106, // 24: namespace.private.devbox.v1beta.CreateFromDevboxRequest.activate_experimental:type_name -> namespace.private.devbox.v1beta.ActivateRequest.Experimental
-	38,  // 25: namespace.private.devbox.v1beta.CreateResponse.devbox:type_name -> namespace.private.devbox.v1beta.DevBox
-	106, // 26: namespace.private.devbox.v1beta.ActivateRequest.experimental:type_name -> namespace.private.devbox.v1beta.ActivateRequest.Experimental
-	38,  // 27: namespace.private.devbox.v1beta.ActivateResponse.devbox:type_name -> namespace.private.devbox.v1beta.DevBox
-	110, // 28: namespace.private.devbox.v1beta.ActivateResponse.instance_metadata_summary:type_name -> namespace.private.devbox.v1beta.ActivateResponse.InstanceMetadataSummary
-	19,  // 29: namespace.private.devbox.v1beta.ActivateResponseChunk.activation:type_name -> namespace.private.devbox.v1beta.ActivateResponse
-	146, // 30: namespace.private.devbox.v1beta.ActivateResponseChunk.metadata:type_name -> namespace.cloud.compute.v1beta.InstanceMetadata
-	2,   // 31: namespace.private.devbox.v1beta.ActivateResponseChunk.status:type_name -> namespace.private.devbox.v1beta.ActivateResponseChunk.Status
-	38,  // 32: namespace.private.devbox.v1beta.ExpireResponse.devboxes:type_name -> namespace.private.devbox.v1beta.DevBox
-	38,  // 33: namespace.private.devbox.v1beta.StopResponse.devbox:type_name -> namespace.private.devbox.v1beta.DevBox
-	147, // 34: namespace.private.devbox.v1beta.ListRequest.match_creator:type_name -> namespace.stdlib.StringMatcher
-	147, // 35: namespace.private.devbox.v1beta.ListRequest.match_image_name:type_name -> namespace.stdlib.StringMatcher
-	147, // 36: namespace.private.devbox.v1beta.ListRequest.match_image_ref:type_name -> namespace.stdlib.StringMatcher
-	3,   // 37: namespace.private.devbox.v1beta.ListRequest.order_by:type_name -> namespace.private.devbox.v1beta.ListRequest.OrderBy
-	4,   // 38: namespace.private.devbox.v1beta.ListRequest.match_ephemeral:type_name -> namespace.private.devbox.v1beta.ListRequest.EphemeralFilter
-	111, // 39: namespace.private.devbox.v1beta.ListRequest.match_labels:type_name -> namespace.private.devbox.v1beta.ListRequest.LabelFilter
-	38,  // 40: namespace.private.devbox.v1beta.ListResponse.devboxes:type_name -> namespace.private.devbox.v1beta.DevBox
-	112, // 41: namespace.private.devbox.v1beta.GetUsageRequest.period_start:type_name -> namespace.private.devbox.v1beta.GetUsageRequest.Date
-	112, // 42: namespace.private.devbox.v1beta.GetUsageRequest.period_end:type_name -> namespace.private.devbox.v1beta.GetUsageRequest.Date
-	113, // 43: namespace.private.devbox.v1beta.GetUsageResponse.per_day:type_name -> namespace.private.devbox.v1beta.GetUsageResponse.DataPoint
-	38,  // 44: namespace.private.devbox.v1beta.FetchResponse.devbox:type_name -> namespace.private.devbox.v1beta.DevBox
-	5,   // 45: namespace.private.devbox.v1beta.ListSnapshotsRequest.order_by:type_name -> namespace.private.devbox.v1beta.ListSnapshotsRequest.OrderBy
-	148, // 46: namespace.private.devbox.v1beta.ListSnapshotsResponse.snapshots:type_name -> namespace.cloud.compute.v1beta.PersistentVolumeSnapshot
-	14,  // 47: namespace.private.devbox.v1beta.AcquireLeaseRequest.create:type_name -> namespace.private.devbox.v1beta.CreateRequest
-	38,  // 48: namespace.private.devbox.v1beta.AcquireLeaseResponse.devbox:type_name -> namespace.private.devbox.v1beta.DevBox
-	6,   // 49: namespace.private.devbox.v1beta.AcquireLeaseResponse.outcome:type_name -> namespace.private.devbox.v1beta.AcquireLeaseResponse.LeaseOutcome
-	149, // 50: namespace.private.devbox.v1beta.PoolLease.acquired_at:type_name -> google.protobuf.Timestamp
-	149, // 51: namespace.private.devbox.v1beta.PoolLease.released_at:type_name -> google.protobuf.Timestamp
-	149, // 52: namespace.private.devbox.v1beta.DevBox.created_at:type_name -> google.protobuf.Timestamp
-	149, // 53: namespace.private.devbox.v1beta.DevBox.last_used_at:type_name -> google.protobuf.Timestamp
-	149, // 54: namespace.private.devbox.v1beta.DevBox.destroyed_at:type_name -> google.protobuf.Timestamp
-	141, // 55: namespace.private.devbox.v1beta.DevBox.instance_shape:type_name -> namespace.cloud.compute.v1beta.InstanceShape
-	39,  // 56: namespace.private.devbox.v1beta.DevBox.blueprint_ref:type_name -> namespace.private.devbox.v1beta.BlueprintRef
-	59,  // 57: namespace.private.devbox.v1beta.DevBox.spec:type_name -> namespace.private.devbox.v1beta.BlueprintSpec
-	124, // 58: namespace.private.devbox.v1beta.DevBox.port_forwards:type_name -> namespace.private.devbox.v1beta.BlueprintSpec.PortForward
-	114, // 59: namespace.private.devbox.v1beta.DevBox.resolved_image:type_name -> namespace.private.devbox.v1beta.DevBox.ResolvedImage
-	142, // 60: namespace.private.devbox.v1beta.DevBox.busy_ensure_minimum_duration:type_name -> google.protobuf.Duration
-	0,   // 61: namespace.private.devbox.v1beta.DevBox.access_mode:type_name -> namespace.private.devbox.v1beta.AccessMode
-	12,  // 62: namespace.private.devbox.v1beta.DevBox.http_access_mode:type_name -> namespace.private.devbox.v1beta.HttpAccessMode
-	129, // 63: namespace.private.devbox.v1beta.DevBox.permanent_sessions:type_name -> namespace.private.devbox.v1beta.BlueprintSpec.SessionSpec
-	93,  // 64: namespace.private.devbox.v1beta.DevBox.integrations:type_name -> namespace.private.devbox.v1beta.Integrations
-	42,  // 65: namespace.private.devbox.v1beta.DevBox.ephemeral:type_name -> namespace.private.devbox.v1beta.EphemeralSpec
-	37,  // 66: namespace.private.devbox.v1beta.DevBox.pool_lease:type_name -> namespace.private.devbox.v1beta.PoolLease
-	92,  // 67: namespace.private.devbox.v1beta.DevBox.network_policy:type_name -> namespace.private.devbox.v1beta.NetworkPolicySpec
-	144, // 68: namespace.private.devbox.v1beta.DevBox.labels:type_name -> namespace.stdlib.Label
-	58,  // 69: namespace.private.devbox.v1beta.DevBox.version_control:type_name -> namespace.private.devbox.v1beta.VersionControlSpec
-	59,  // 70: namespace.private.devbox.v1beta.WireImageRequest.metadata:type_name -> namespace.private.devbox.v1beta.BlueprintSpec
-	40,  // 71: namespace.private.devbox.v1beta.WireImageRequest.source:type_name -> namespace.private.devbox.v1beta.ImageSource
-	142, // 72: namespace.private.devbox.v1beta.EphemeralSpec.stopped_retention_duration:type_name -> google.protobuf.Duration
-	115, // 73: namespace.private.devbox.v1beta.DevboxTemplateSpec.instance:type_name -> namespace.private.devbox.v1beta.DevboxTemplateSpec.InstanceSpec
-	150, // 74: namespace.private.devbox.v1beta.DevboxTemplateSpec.site:type_name -> google.protobuf.StringValue
-	42,  // 75: namespace.private.devbox.v1beta.DevboxTemplateSpec.ephemeral:type_name -> namespace.private.devbox.v1beta.EphemeralSpec
-	58,  // 76: namespace.private.devbox.v1beta.DevboxTemplateSpec.version_control:type_name -> namespace.private.devbox.v1beta.VersionControlSpec
-	125, // 77: namespace.private.devbox.v1beta.DevboxTemplateSpec.environment:type_name -> namespace.private.devbox.v1beta.BlueprintSpec.EnvVar
-	142, // 78: namespace.private.devbox.v1beta.DevboxTemplateSpec.busy_ensure_minimum_duration:type_name -> google.protobuf.Duration
-	93,  // 79: namespace.private.devbox.v1beta.DevboxTemplateSpec.integrations:type_name -> namespace.private.devbox.v1beta.Integrations
-	92,  // 80: namespace.private.devbox.v1beta.DevboxTemplateSpec.network_policy:type_name -> namespace.private.devbox.v1beta.NetworkPolicySpec
-	116, // 81: namespace.private.devbox.v1beta.DevboxTemplateSpec.experimental:type_name -> namespace.private.devbox.v1beta.DevboxTemplateSpec.Experimental
-	0,   // 82: namespace.private.devbox.v1beta.DevboxTemplateSpec.access_mode:type_name -> namespace.private.devbox.v1beta.AccessMode
-	91,  // 83: namespace.private.devbox.v1beta.DevboxTemplateSpec.features:type_name -> namespace.private.devbox.v1beta.Features
-	13,  // 84: namespace.private.devbox.v1beta.DevboxTemplateSpec.ports:type_name -> namespace.private.devbox.v1beta.PortSpec
-	7,   // 85: namespace.private.devbox.v1beta.DevboxTemplateSpec.type:type_name -> namespace.private.devbox.v1beta.DevboxTemplateSpec.Type
-	129, // 86: namespace.private.devbox.v1beta.DevboxTemplateSpec.sessions:type_name -> namespace.private.devbox.v1beta.BlueprintSpec.SessionSpec
-	149, // 87: namespace.private.devbox.v1beta.DevboxTemplate.created_at:type_name -> google.protobuf.Timestamp
-	149, // 88: namespace.private.devbox.v1beta.DevboxTemplate.updated_at:type_name -> google.protobuf.Timestamp
-	43,  // 89: namespace.private.devbox.v1beta.DevboxTemplate.spec:type_name -> namespace.private.devbox.v1beta.DevboxTemplateSpec
-	43,  // 90: namespace.private.devbox.v1beta.CreateTemplateRequest.spec:type_name -> namespace.private.devbox.v1beta.DevboxTemplateSpec
-	121, // 91: namespace.private.devbox.v1beta.CreateTemplateRequest.experimental:type_name -> namespace.private.devbox.v1beta.CreateTemplateRequest.Experimental
-	44,  // 92: namespace.private.devbox.v1beta.CreateTemplateResponse.template:type_name -> namespace.private.devbox.v1beta.DevboxTemplate
-	43,  // 93: namespace.private.devbox.v1beta.UpdateTemplateRequest.spec:type_name -> namespace.private.devbox.v1beta.DevboxTemplateSpec
-	122, // 94: namespace.private.devbox.v1beta.UpdateTemplateRequest.experimental:type_name -> namespace.private.devbox.v1beta.UpdateTemplateRequest.Experimental
-	44,  // 95: namespace.private.devbox.v1beta.UpdateTemplateResponse.template:type_name -> namespace.private.devbox.v1beta.DevboxTemplate
-	44,  // 96: namespace.private.devbox.v1beta.FetchTemplateResponse.template:type_name -> namespace.private.devbox.v1beta.DevboxTemplate
-	8,   // 97: namespace.private.devbox.v1beta.ListTemplatesRequest.order_by:type_name -> namespace.private.devbox.v1beta.ListTemplatesRequest.OrderBy
-	44,  // 98: namespace.private.devbox.v1beta.ListTemplatesResponse.templates:type_name -> namespace.private.devbox.v1beta.DevboxTemplate
-	9,   // 99: namespace.private.devbox.v1beta.VersionControlSpec.checkout_method:type_name -> namespace.private.devbox.v1beta.VersionControlSpec.CheckoutMethod
-	123, // 100: namespace.private.devbox.v1beta.VersionControlSpec.repositories:type_name -> namespace.private.devbox.v1beta.VersionControlSpec.GitRepositorySpec
-	124, // 101: namespace.private.devbox.v1beta.BlueprintSpec.port_forwards:type_name -> namespace.private.devbox.v1beta.BlueprintSpec.PortForward
-	125, // 102: namespace.private.devbox.v1beta.BlueprintSpec.environment:type_name -> namespace.private.devbox.v1beta.BlueprintSpec.EnvVar
-	126, // 103: namespace.private.devbox.v1beta.BlueprintSpec.on_create:type_name -> namespace.private.devbox.v1beta.BlueprintSpec.Op
-	126, // 104: namespace.private.devbox.v1beta.BlueprintSpec.on_startup:type_name -> namespace.private.devbox.v1beta.BlueprintSpec.Op
-	128, // 105: namespace.private.devbox.v1beta.BlueprintSpec.volumes:type_name -> namespace.private.devbox.v1beta.BlueprintSpec.Volume
-	127, // 106: namespace.private.devbox.v1beta.BlueprintSpec.docker_sock_user:type_name -> namespace.private.devbox.v1beta.BlueprintSpec.UserOrUid
-	129, // 107: namespace.private.devbox.v1beta.BlueprintSpec.sessions:type_name -> namespace.private.devbox.v1beta.BlueprintSpec.SessionSpec
-	65,  // 108: namespace.private.devbox.v1beta.WireImageResponse.image:type_name -> namespace.private.devbox.v1beta.Image
-	65,  // 109: namespace.private.devbox.v1beta.ListImagesResponse.image:type_name -> namespace.private.devbox.v1beta.Image
-	149, // 110: namespace.private.devbox.v1beta.Image.created_at:type_name -> google.protobuf.Timestamp
-	59,  // 111: namespace.private.devbox.v1beta.Image.metadata:type_name -> namespace.private.devbox.v1beta.BlueprintSpec
-	10,  // 112: namespace.private.devbox.v1beta.Image.flag:type_name -> namespace.private.devbox.v1beta.Image.Flag
-	40,  // 113: namespace.private.devbox.v1beta.Image.source:type_name -> namespace.private.devbox.v1beta.ImageSource
-	149, // 114: namespace.private.devbox.v1beta.Image.expires_at:type_name -> google.protobuf.Timestamp
-	11,  // 115: namespace.private.devbox.v1beta.OptimizeImageResponseChunk.status:type_name -> namespace.private.devbox.v1beta.OptimizeImageResponseChunk.Status
-	132, // 116: namespace.private.devbox.v1beta.InspectImageResponse.env:type_name -> namespace.private.devbox.v1beta.InspectImageResponse.EnvEntry
-	59,  // 117: namespace.private.devbox.v1beta.InspectImageResponse.spec:type_name -> namespace.private.devbox.v1beta.BlueprintSpec
-	149, // 118: namespace.private.devbox.v1beta.InspectImageResponse.version_created_at:type_name -> google.protobuf.Timestamp
-	65,  // 119: namespace.private.devbox.v1beta.DescribeImageResponse.image:type_name -> namespace.private.devbox.v1beta.Image
-	74,  // 120: namespace.private.devbox.v1beta.ListComposableFeaturesResponse.features:type_name -> namespace.private.devbox.v1beta.ComposableFeature
-	74,  // 121: namespace.private.devbox.v1beta.RegisterComposableFeatureRequest.feature:type_name -> namespace.private.devbox.v1beta.ComposableFeature
-	81,  // 122: namespace.private.devbox.v1beta.RegisterComposableFeatureRequest.spec:type_name -> namespace.private.devbox.v1beta.FeatureSpec
-	133, // 123: namespace.private.devbox.v1beta.MetadataResponse.sites:type_name -> namespace.private.devbox.v1beta.MetadataResponse.Site
-	134, // 124: namespace.private.devbox.v1beta.FeatureSpec.on_create:type_name -> namespace.private.devbox.v1beta.FeatureSpec.RunScript
-	135, // 125: namespace.private.devbox.v1beta.FeatureSpec.sessions:type_name -> namespace.private.devbox.v1beta.FeatureSpec.SessionSpec
-	136, // 126: namespace.private.devbox.v1beta.FeatureSpec.exported_ports:type_name -> namespace.private.devbox.v1beta.FeatureSpec.ExportedPort
-	134, // 127: namespace.private.devbox.v1beta.FeatureSpec.on_startup:type_name -> namespace.private.devbox.v1beta.FeatureSpec.RunScript
-	141, // 128: namespace.private.devbox.v1beta.UpdateRequest.instance_shape:type_name -> namespace.cloud.compute.v1beta.InstanceShape
-	142, // 129: namespace.private.devbox.v1beta.UpdateRequest.busy_ensure_minimum_duration:type_name -> google.protobuf.Duration
-	93,  // 130: namespace.private.devbox.v1beta.UpdateRequest.integrations:type_name -> namespace.private.devbox.v1beta.Integrations
-	143, // 131: namespace.private.devbox.v1beta.UpdateRequest.privileged:type_name -> google.protobuf.BoolValue
-	92,  // 132: namespace.private.devbox.v1beta.UpdateRequest.network_policy:type_name -> namespace.private.devbox.v1beta.NetworkPolicySpec
-	12,  // 133: namespace.private.devbox.v1beta.UpdateRequest.http_access_mode:type_name -> namespace.private.devbox.v1beta.HttpAccessMode
-	38,  // 134: namespace.private.devbox.v1beta.UpdateResponse.devbox:type_name -> namespace.private.devbox.v1beta.DevBox
-	141, // 135: namespace.private.devbox.v1beta.DevboxDefaults.instance_shape:type_name -> namespace.cloud.compute.v1beta.InstanceShape
-	58,  // 136: namespace.private.devbox.v1beta.DevboxDefaults.version_control:type_name -> namespace.private.devbox.v1beta.VersionControlSpec
-	142, // 137: namespace.private.devbox.v1beta.DevboxDefaults.busy_ensure_minimum_duration:type_name -> google.protobuf.Duration
-	0,   // 138: namespace.private.devbox.v1beta.DevboxDefaults.access_mode:type_name -> namespace.private.devbox.v1beta.AccessMode
-	93,  // 139: namespace.private.devbox.v1beta.DevboxDefaults.integrations:type_name -> namespace.private.devbox.v1beta.Integrations
-	92,  // 140: namespace.private.devbox.v1beta.DevboxDefaults.network_policy:type_name -> namespace.private.devbox.v1beta.NetworkPolicySpec
-	84,  // 141: namespace.private.devbox.v1beta.UpdateDefaultsRequest.defaults:type_name -> namespace.private.devbox.v1beta.DevboxDefaults
-	84,  // 142: namespace.private.devbox.v1beta.UpdateDefaultsResponse.defaults:type_name -> namespace.private.devbox.v1beta.DevboxDefaults
-	84,  // 143: namespace.private.devbox.v1beta.FetchDefaultsResponse.defaults:type_name -> namespace.private.devbox.v1beta.DevboxDefaults
-	84,  // 144: namespace.private.devbox.v1beta.FetchDefaultsResponse.by_policy:type_name -> namespace.private.devbox.v1beta.DevboxDefaults
-	137, // 145: namespace.private.devbox.v1beta.NetworkPolicySpec.egress_domains:type_name -> namespace.private.devbox.v1beta.NetworkPolicySpec.EgressDomains
-	138, // 146: namespace.private.devbox.v1beta.NetworkPolicySpec.egress_policy:type_name -> namespace.private.devbox.v1beta.NetworkPolicySpec.EgressPolicy
-	139, // 147: namespace.private.devbox.v1beta.Integrations.tailscale:type_name -> namespace.private.devbox.v1beta.Integrations.TailscaleIntegration
-	140, // 148: namespace.private.devbox.v1beta.Integrations.claude:type_name -> namespace.private.devbox.v1beta.Integrations.ClaudeIntegration
-	101, // 149: namespace.private.devbox.v1beta.CreateIntegrationRequest.claude:type_name -> namespace.private.devbox.v1beta.ClaudeIntegrationSpec
-	100, // 150: namespace.private.devbox.v1beta.ListIntegrationsResponse.integrations:type_name -> namespace.private.devbox.v1beta.Integration
-	149, // 151: namespace.private.devbox.v1beta.Integration.created_at:type_name -> google.protobuf.Timestamp
-	149, // 152: namespace.private.devbox.v1beta.Integration.updated_at:type_name -> google.protobuf.Timestamp
-	101, // 153: namespace.private.devbox.v1beta.Integration.claude:type_name -> namespace.private.devbox.v1beta.ClaudeIntegrationSpec
-	0,   // 154: namespace.private.devbox.v1beta.CreateFromTemplateRequest.Overrides.access_mode:type_name -> namespace.private.devbox.v1beta.AccessMode
-	107, // 155: namespace.private.devbox.v1beta.ActivateRequest.Experimental.devin_outposts:type_name -> namespace.private.devbox.v1beta.ActivateRequest.Experimental.DevinOutposts
-	108, // 156: namespace.private.devbox.v1beta.ActivateRequest.Experimental.cursor_worker:type_name -> namespace.private.devbox.v1beta.ActivateRequest.Experimental.CursorWorker
-	109, // 157: namespace.private.devbox.v1beta.ActivateRequest.Experimental.claude_agent:type_name -> namespace.private.devbox.v1beta.ActivateRequest.Experimental.ClaudeAgent
-	151, // 158: namespace.private.devbox.v1beta.ListRequest.LabelFilter.any_of:type_name -> namespace.stdlib.LabelFilterEntry
-	141, // 159: namespace.private.devbox.v1beta.DevboxTemplateSpec.InstanceSpec.shape:type_name -> namespace.cloud.compute.v1beta.InstanceShape
-	117, // 160: namespace.private.devbox.v1beta.DevboxTemplateSpec.InstanceSpec.linux:type_name -> namespace.private.devbox.v1beta.DevboxTemplateSpec.InstanceSpec.LinuxInstanceSpec
-	118, // 161: namespace.private.devbox.v1beta.DevboxTemplateSpec.Experimental.devin_outpost:type_name -> namespace.private.devbox.v1beta.DevboxTemplateSpec.Experimental.DevinOutpostSpec
-	119, // 162: namespace.private.devbox.v1beta.DevboxTemplateSpec.Experimental.cursor_worker:type_name -> namespace.private.devbox.v1beta.DevboxTemplateSpec.Experimental.CursorWorkerSpec
-	120, // 163: namespace.private.devbox.v1beta.DevboxTemplateSpec.Experimental.claude_environment:type_name -> namespace.private.devbox.v1beta.DevboxTemplateSpec.Experimental.ClaudeEnvironmentSpec
-	9,   // 164: namespace.private.devbox.v1beta.VersionControlSpec.GitRepositorySpec.checkout_method:type_name -> namespace.private.devbox.v1beta.VersionControlSpec.CheckoutMethod
-	130, // 165: namespace.private.devbox.v1beta.BlueprintSpec.Op.run_command:type_name -> namespace.private.devbox.v1beta.BlueprintSpec.Op.RunCommand
-	131, // 166: namespace.private.devbox.v1beta.BlueprintSpec.Op.run_script:type_name -> namespace.private.devbox.v1beta.BlueprintSpec.Op.RunScript
-	14,  // 167: namespace.private.devbox.v1beta.DevBoxService.Create:input_type -> namespace.private.devbox.v1beta.CreateRequest
-	15,  // 168: namespace.private.devbox.v1beta.DevBoxService.CreateFromTemplate:input_type -> namespace.private.devbox.v1beta.CreateFromTemplateRequest
-	16,  // 169: namespace.private.devbox.v1beta.DevBoxService.CreateFromDevbox:input_type -> namespace.private.devbox.v1beta.CreateFromDevboxRequest
-	18,  // 170: namespace.private.devbox.v1beta.DevBoxService.Activate:input_type -> namespace.private.devbox.v1beta.ActivateRequest
-	18,  // 171: namespace.private.devbox.v1beta.DevBoxService.StreamActivate:input_type -> namespace.private.devbox.v1beta.ActivateRequest
-	82,  // 172: namespace.private.devbox.v1beta.DevBoxService.Update:input_type -> namespace.private.devbox.v1beta.UpdateRequest
-	21,  // 173: namespace.private.devbox.v1beta.DevBoxService.Expire:input_type -> namespace.private.devbox.v1beta.ExpireRequest
-	23,  // 174: namespace.private.devbox.v1beta.DevBoxService.Stop:input_type -> namespace.private.devbox.v1beta.StopRequest
-	25,  // 175: namespace.private.devbox.v1beta.DevBoxService.List:input_type -> namespace.private.devbox.v1beta.ListRequest
-	27,  // 176: namespace.private.devbox.v1beta.DevBoxService.GetUsage:input_type -> namespace.private.devbox.v1beta.GetUsageRequest
-	29,  // 177: namespace.private.devbox.v1beta.DevBoxService.Fetch:input_type -> namespace.private.devbox.v1beta.FetchRequest
-	31,  // 178: namespace.private.devbox.v1beta.DevBoxService.ListSnapshots:input_type -> namespace.private.devbox.v1beta.ListSnapshotsRequest
-	33,  // 179: namespace.private.devbox.v1beta.DevBoxService.AcquireLease:input_type -> namespace.private.devbox.v1beta.AcquireLeaseRequest
-	35,  // 180: namespace.private.devbox.v1beta.DevBoxService.ReleaseLease:input_type -> namespace.private.devbox.v1beta.ReleaseLeaseRequest
-	45,  // 181: namespace.private.devbox.v1beta.DevBoxService.CreateTemplate:input_type -> namespace.private.devbox.v1beta.CreateTemplateRequest
-	47,  // 182: namespace.private.devbox.v1beta.DevBoxService.UpdateTemplate:input_type -> namespace.private.devbox.v1beta.UpdateTemplateRequest
-	49,  // 183: namespace.private.devbox.v1beta.DevBoxService.FetchTemplate:input_type -> namespace.private.devbox.v1beta.FetchTemplateRequest
-	51,  // 184: namespace.private.devbox.v1beta.DevBoxService.ListTemplates:input_type -> namespace.private.devbox.v1beta.ListTemplatesRequest
-	53,  // 185: namespace.private.devbox.v1beta.DevBoxService.ExpireTemplate:input_type -> namespace.private.devbox.v1beta.ExpireTemplateRequest
-	41,  // 186: namespace.private.devbox.v1beta.DevBoxService.WireImage:input_type -> namespace.private.devbox.v1beta.WireImageRequest
-	66,  // 187: namespace.private.devbox.v1beta.DevBoxService.OptimizeImage:input_type -> namespace.private.devbox.v1beta.OptimizeImageRequest
-	61,  // 188: namespace.private.devbox.v1beta.DevBoxService.ExpireImage:input_type -> namespace.private.devbox.v1beta.ExpireImageRequest
-	63,  // 189: namespace.private.devbox.v1beta.DevBoxService.ListImages:input_type -> namespace.private.devbox.v1beta.ListImagesRequest
-	68,  // 190: namespace.private.devbox.v1beta.DevBoxService.InspectImage:input_type -> namespace.private.devbox.v1beta.InspectImageRequest
-	70,  // 191: namespace.private.devbox.v1beta.DevBoxService.DescribeImage:input_type -> namespace.private.devbox.v1beta.DescribeImageRequest
-	72,  // 192: namespace.private.devbox.v1beta.DevBoxService.ListComposableFeatures:input_type -> namespace.private.devbox.v1beta.ListComposableFeaturesRequest
-	75,  // 193: namespace.private.devbox.v1beta.DevBoxService.RegisterComposableFeature:input_type -> namespace.private.devbox.v1beta.RegisterComposableFeatureRequest
-	77,  // 194: namespace.private.devbox.v1beta.DevBoxService.RemoveComposableFeature:input_type -> namespace.private.devbox.v1beta.RemoveComposableFeatureRequest
-	85,  // 195: namespace.private.devbox.v1beta.DevBoxService.UpdateDefaults:input_type -> namespace.private.devbox.v1beta.UpdateDefaultsRequest
-	87,  // 196: namespace.private.devbox.v1beta.DevBoxService.FetchDefaults:input_type -> namespace.private.devbox.v1beta.FetchDefaultsRequest
-	89,  // 197: namespace.private.devbox.v1beta.DevBoxService.CreateRepository:input_type -> namespace.private.devbox.v1beta.CreateRepositoryRequest
-	94,  // 198: namespace.private.devbox.v1beta.DevBoxService.CreateIntegration:input_type -> namespace.private.devbox.v1beta.CreateIntegrationRequest
-	96,  // 199: namespace.private.devbox.v1beta.DevBoxService.ListIntegrations:input_type -> namespace.private.devbox.v1beta.ListIntegrationsRequest
-	98,  // 200: namespace.private.devbox.v1beta.DevBoxService.DeleteIntegration:input_type -> namespace.private.devbox.v1beta.DeleteIntegrationRequest
-	55,  // 201: namespace.private.devbox.v1beta.DevBoxService.BeginDevinOutpostConnect:input_type -> namespace.private.devbox.v1beta.BeginDevinOutpostConnectRequest
-	152, // 202: namespace.private.devbox.v1beta.DevBoxService.Ping:input_type -> google.protobuf.Empty
-	79,  // 203: namespace.private.devbox.v1beta.DevBoxService.Metadata:input_type -> namespace.private.devbox.v1beta.MetadataRequest
-	17,  // 204: namespace.private.devbox.v1beta.DevBoxService.Create:output_type -> namespace.private.devbox.v1beta.CreateResponse
-	17,  // 205: namespace.private.devbox.v1beta.DevBoxService.CreateFromTemplate:output_type -> namespace.private.devbox.v1beta.CreateResponse
-	17,  // 206: namespace.private.devbox.v1beta.DevBoxService.CreateFromDevbox:output_type -> namespace.private.devbox.v1beta.CreateResponse
-	19,  // 207: namespace.private.devbox.v1beta.DevBoxService.Activate:output_type -> namespace.private.devbox.v1beta.ActivateResponse
-	20,  // 208: namespace.private.devbox.v1beta.DevBoxService.StreamActivate:output_type -> namespace.private.devbox.v1beta.ActivateResponseChunk
-	83,  // 209: namespace.private.devbox.v1beta.DevBoxService.Update:output_type -> namespace.private.devbox.v1beta.UpdateResponse
-	22,  // 210: namespace.private.devbox.v1beta.DevBoxService.Expire:output_type -> namespace.private.devbox.v1beta.ExpireResponse
-	24,  // 211: namespace.private.devbox.v1beta.DevBoxService.Stop:output_type -> namespace.private.devbox.v1beta.StopResponse
-	26,  // 212: namespace.private.devbox.v1beta.DevBoxService.List:output_type -> namespace.private.devbox.v1beta.ListResponse
-	28,  // 213: namespace.private.devbox.v1beta.DevBoxService.GetUsage:output_type -> namespace.private.devbox.v1beta.GetUsageResponse
-	30,  // 214: namespace.private.devbox.v1beta.DevBoxService.Fetch:output_type -> namespace.private.devbox.v1beta.FetchResponse
-	32,  // 215: namespace.private.devbox.v1beta.DevBoxService.ListSnapshots:output_type -> namespace.private.devbox.v1beta.ListSnapshotsResponse
-	34,  // 216: namespace.private.devbox.v1beta.DevBoxService.AcquireLease:output_type -> namespace.private.devbox.v1beta.AcquireLeaseResponse
-	36,  // 217: namespace.private.devbox.v1beta.DevBoxService.ReleaseLease:output_type -> namespace.private.devbox.v1beta.ReleaseLeaseResponse
-	46,  // 218: namespace.private.devbox.v1beta.DevBoxService.CreateTemplate:output_type -> namespace.private.devbox.v1beta.CreateTemplateResponse
-	48,  // 219: namespace.private.devbox.v1beta.DevBoxService.UpdateTemplate:output_type -> namespace.private.devbox.v1beta.UpdateTemplateResponse
-	50,  // 220: namespace.private.devbox.v1beta.DevBoxService.FetchTemplate:output_type -> namespace.private.devbox.v1beta.FetchTemplateResponse
-	52,  // 221: namespace.private.devbox.v1beta.DevBoxService.ListTemplates:output_type -> namespace.private.devbox.v1beta.ListTemplatesResponse
-	54,  // 222: namespace.private.devbox.v1beta.DevBoxService.ExpireTemplate:output_type -> namespace.private.devbox.v1beta.ExpireTemplateResponse
-	60,  // 223: namespace.private.devbox.v1beta.DevBoxService.WireImage:output_type -> namespace.private.devbox.v1beta.WireImageResponse
-	67,  // 224: namespace.private.devbox.v1beta.DevBoxService.OptimizeImage:output_type -> namespace.private.devbox.v1beta.OptimizeImageResponseChunk
-	62,  // 225: namespace.private.devbox.v1beta.DevBoxService.ExpireImage:output_type -> namespace.private.devbox.v1beta.ExpireImageResponse
-	64,  // 226: namespace.private.devbox.v1beta.DevBoxService.ListImages:output_type -> namespace.private.devbox.v1beta.ListImagesResponse
-	69,  // 227: namespace.private.devbox.v1beta.DevBoxService.InspectImage:output_type -> namespace.private.devbox.v1beta.InspectImageResponse
-	71,  // 228: namespace.private.devbox.v1beta.DevBoxService.DescribeImage:output_type -> namespace.private.devbox.v1beta.DescribeImageResponse
-	73,  // 229: namespace.private.devbox.v1beta.DevBoxService.ListComposableFeatures:output_type -> namespace.private.devbox.v1beta.ListComposableFeaturesResponse
-	76,  // 230: namespace.private.devbox.v1beta.DevBoxService.RegisterComposableFeature:output_type -> namespace.private.devbox.v1beta.RegisterComposableFeatureResponse
-	78,  // 231: namespace.private.devbox.v1beta.DevBoxService.RemoveComposableFeature:output_type -> namespace.private.devbox.v1beta.RemoveComposableFeatureResponse
-	86,  // 232: namespace.private.devbox.v1beta.DevBoxService.UpdateDefaults:output_type -> namespace.private.devbox.v1beta.UpdateDefaultsResponse
-	88,  // 233: namespace.private.devbox.v1beta.DevBoxService.FetchDefaults:output_type -> namespace.private.devbox.v1beta.FetchDefaultsResponse
-	90,  // 234: namespace.private.devbox.v1beta.DevBoxService.CreateRepository:output_type -> namespace.private.devbox.v1beta.CreateRepositoryResponse
-	95,  // 235: namespace.private.devbox.v1beta.DevBoxService.CreateIntegration:output_type -> namespace.private.devbox.v1beta.CreateIntegrationResponse
-	97,  // 236: namespace.private.devbox.v1beta.DevBoxService.ListIntegrations:output_type -> namespace.private.devbox.v1beta.ListIntegrationsResponse
-	99,  // 237: namespace.private.devbox.v1beta.DevBoxService.DeleteIntegration:output_type -> namespace.private.devbox.v1beta.DeleteIntegrationResponse
-	56,  // 238: namespace.private.devbox.v1beta.DevBoxService.BeginDevinOutpostConnect:output_type -> namespace.private.devbox.v1beta.BeginDevinOutpostConnectResponse
-	152, // 239: namespace.private.devbox.v1beta.DevBoxService.Ping:output_type -> google.protobuf.Empty
-	80,  // 240: namespace.private.devbox.v1beta.DevBoxService.Metadata:output_type -> namespace.private.devbox.v1beta.MetadataResponse
-	204, // [204:241] is the sub-list for method output_type
-	167, // [167:204] is the sub-list for method input_type
-	167, // [167:167] is the sub-list for extension type_name
-	167, // [167:167] is the sub-list for extension extendee
-	0,   // [0:167] is the sub-list for field type_name
+	122, // 0: namespace.private.devbox.v1beta.HttpAccessMode.owner:type_name -> namespace.private.devbox.v1beta.HttpAccessMode.OwnerAccess
+	123, // 1: namespace.private.devbox.v1beta.HttpAccessMode.tenant:type_name -> namespace.private.devbox.v1beta.HttpAccessMode.TenantAccess
+	124, // 2: namespace.private.devbox.v1beta.HttpAccessMode.public:type_name -> namespace.private.devbox.v1beta.HttpAccessMode.PublicAccess
+	2,   // 3: namespace.private.devbox.v1beta.PortSpec.kind:type_name -> namespace.private.devbox.v1beta.PortSpec.Kind
+	125, // 4: namespace.private.devbox.v1beta.ServiceSpec.command:type_name -> namespace.private.devbox.v1beta.ServiceSpec.Command
+	17,  // 5: namespace.private.devbox.v1beta.ServiceSpec.ports:type_name -> namespace.private.devbox.v1beta.PortSpec
+	165, // 6: namespace.private.devbox.v1beta.CreateRequest.instance_shape:type_name -> namespace.cloud.compute.v1beta.InstanceShape
+	111, // 7: namespace.private.devbox.v1beta.CreateRequest.features:type_name -> namespace.private.devbox.v1beta.Features
+	77,  // 8: namespace.private.devbox.v1beta.CreateRequest.version_control:type_name -> namespace.private.devbox.v1beta.VersionControlSpec
+	166, // 9: namespace.private.devbox.v1beta.CreateRequest.busy_ensure_minimum_duration:type_name -> google.protobuf.Duration
+	0,   // 10: namespace.private.devbox.v1beta.CreateRequest.access_mode:type_name -> namespace.private.devbox.v1beta.AccessMode
+	153, // 11: namespace.private.devbox.v1beta.CreateRequest.sessions:type_name -> namespace.private.devbox.v1beta.BlueprintSpec.SessionSpec
+	113, // 12: namespace.private.devbox.v1beta.CreateRequest.integrations:type_name -> namespace.private.devbox.v1beta.Integrations
+	48,  // 13: namespace.private.devbox.v1beta.CreateRequest.ephemeral:type_name -> namespace.private.devbox.v1beta.EphemeralSpec
+	167, // 14: namespace.private.devbox.v1beta.CreateRequest.privileged:type_name -> google.protobuf.BoolValue
+	149, // 15: namespace.private.devbox.v1beta.CreateRequest.environment:type_name -> namespace.private.devbox.v1beta.BlueprintSpec.EnvVar
+	112, // 16: namespace.private.devbox.v1beta.CreateRequest.network_policy:type_name -> namespace.private.devbox.v1beta.NetworkPolicySpec
+	17,  // 17: namespace.private.devbox.v1beta.CreateRequest.ports:type_name -> namespace.private.devbox.v1beta.PortSpec
+	168, // 18: namespace.private.devbox.v1beta.CreateRequest.labels:type_name -> namespace.stdlib.Label
+	169, // 19: namespace.private.devbox.v1beta.CreateRequest.instance_event_callback:type_name -> namespace.stdlib.HttpCallbackEndpoint
+	1,   // 20: namespace.private.devbox.v1beta.CreateRequest.persistence_mode:type_name -> namespace.private.devbox.v1beta.PersistenceMode
+	18,  // 21: namespace.private.devbox.v1beta.CreateRequest.services:type_name -> namespace.private.devbox.v1beta.ServiceSpec
+	103, // 22: namespace.private.devbox.v1beta.CreateRequest.workload_token:type_name -> namespace.private.devbox.v1beta.WorkloadTokenSpec
+	129, // 23: namespace.private.devbox.v1beta.CreateRequest.activate_experimental:type_name -> namespace.private.devbox.v1beta.ActivateRequest.Experimental
+	129, // 24: namespace.private.devbox.v1beta.CreateFromTemplateRequest.activate_experimental:type_name -> namespace.private.devbox.v1beta.ActivateRequest.Experimental
+	127, // 25: namespace.private.devbox.v1beta.CreateFromTemplateRequest.overrides:type_name -> namespace.private.devbox.v1beta.CreateFromTemplateRequest.Overrides
+	168, // 26: namespace.private.devbox.v1beta.CreateFromTemplateRequest.labels:type_name -> namespace.stdlib.Label
+	129, // 27: namespace.private.devbox.v1beta.CreateFromBlueprintRequest.activate_experimental:type_name -> namespace.private.devbox.v1beta.ActivateRequest.Experimental
+	128, // 28: namespace.private.devbox.v1beta.CreateFromBlueprintRequest.overrides:type_name -> namespace.private.devbox.v1beta.CreateFromBlueprintRequest.Overrides
+	168, // 29: namespace.private.devbox.v1beta.CreateFromBlueprintRequest.labels:type_name -> namespace.stdlib.Label
+	165, // 30: namespace.private.devbox.v1beta.CreateFromDevboxRequest.instance_shape:type_name -> namespace.cloud.compute.v1beta.InstanceShape
+	168, // 31: namespace.private.devbox.v1beta.CreateFromDevboxRequest.labels:type_name -> namespace.stdlib.Label
+	129, // 32: namespace.private.devbox.v1beta.CreateFromDevboxRequest.activate_experimental:type_name -> namespace.private.devbox.v1beta.ActivateRequest.Experimental
+	44,  // 33: namespace.private.devbox.v1beta.CreateResponse.devbox:type_name -> namespace.private.devbox.v1beta.DevBox
+	129, // 34: namespace.private.devbox.v1beta.ActivateRequest.experimental:type_name -> namespace.private.devbox.v1beta.ActivateRequest.Experimental
+	44,  // 35: namespace.private.devbox.v1beta.ActivateResponse.devbox:type_name -> namespace.private.devbox.v1beta.DevBox
+	133, // 36: namespace.private.devbox.v1beta.ActivateResponse.instance_metadata_summary:type_name -> namespace.private.devbox.v1beta.ActivateResponse.InstanceMetadataSummary
+	25,  // 37: namespace.private.devbox.v1beta.ActivateResponseChunk.activation:type_name -> namespace.private.devbox.v1beta.ActivateResponse
+	170, // 38: namespace.private.devbox.v1beta.ActivateResponseChunk.metadata:type_name -> namespace.cloud.compute.v1beta.InstanceMetadata
+	3,   // 39: namespace.private.devbox.v1beta.ActivateResponseChunk.status:type_name -> namespace.private.devbox.v1beta.ActivateResponseChunk.Status
+	44,  // 40: namespace.private.devbox.v1beta.ExpireResponse.devboxes:type_name -> namespace.private.devbox.v1beta.DevBox
+	44,  // 41: namespace.private.devbox.v1beta.StopResponse.devbox:type_name -> namespace.private.devbox.v1beta.DevBox
+	171, // 42: namespace.private.devbox.v1beta.ListRequest.match_creator:type_name -> namespace.stdlib.StringMatcher
+	171, // 43: namespace.private.devbox.v1beta.ListRequest.match_image_name:type_name -> namespace.stdlib.StringMatcher
+	171, // 44: namespace.private.devbox.v1beta.ListRequest.match_image_ref:type_name -> namespace.stdlib.StringMatcher
+	4,   // 45: namespace.private.devbox.v1beta.ListRequest.order_by:type_name -> namespace.private.devbox.v1beta.ListRequest.OrderBy
+	5,   // 46: namespace.private.devbox.v1beta.ListRequest.match_ephemeral:type_name -> namespace.private.devbox.v1beta.ListRequest.EphemeralFilter
+	134, // 47: namespace.private.devbox.v1beta.ListRequest.match_labels:type_name -> namespace.private.devbox.v1beta.ListRequest.LabelFilter
+	44,  // 48: namespace.private.devbox.v1beta.ListResponse.devboxes:type_name -> namespace.private.devbox.v1beta.DevBox
+	135, // 49: namespace.private.devbox.v1beta.GetUsageRequest.period_start:type_name -> namespace.private.devbox.v1beta.GetUsageRequest.Date
+	135, // 50: namespace.private.devbox.v1beta.GetUsageRequest.period_end:type_name -> namespace.private.devbox.v1beta.GetUsageRequest.Date
+	136, // 51: namespace.private.devbox.v1beta.GetUsageResponse.per_day:type_name -> namespace.private.devbox.v1beta.GetUsageResponse.DataPoint
+	44,  // 52: namespace.private.devbox.v1beta.FetchResponse.devbox:type_name -> namespace.private.devbox.v1beta.DevBox
+	6,   // 53: namespace.private.devbox.v1beta.ListSnapshotsRequest.order_by:type_name -> namespace.private.devbox.v1beta.ListSnapshotsRequest.OrderBy
+	172, // 54: namespace.private.devbox.v1beta.ListSnapshotsResponse.snapshots:type_name -> namespace.cloud.compute.v1beta.PersistentVolumeSnapshot
+	19,  // 55: namespace.private.devbox.v1beta.AcquireLeaseRequest.create:type_name -> namespace.private.devbox.v1beta.CreateRequest
+	44,  // 56: namespace.private.devbox.v1beta.AcquireLeaseResponse.devbox:type_name -> namespace.private.devbox.v1beta.DevBox
+	7,   // 57: namespace.private.devbox.v1beta.AcquireLeaseResponse.outcome:type_name -> namespace.private.devbox.v1beta.AcquireLeaseResponse.LeaseOutcome
+	173, // 58: namespace.private.devbox.v1beta.PoolLease.acquired_at:type_name -> google.protobuf.Timestamp
+	173, // 59: namespace.private.devbox.v1beta.PoolLease.released_at:type_name -> google.protobuf.Timestamp
+	173, // 60: namespace.private.devbox.v1beta.DevBox.created_at:type_name -> google.protobuf.Timestamp
+	173, // 61: namespace.private.devbox.v1beta.DevBox.last_used_at:type_name -> google.protobuf.Timestamp
+	173, // 62: namespace.private.devbox.v1beta.DevBox.destroyed_at:type_name -> google.protobuf.Timestamp
+	165, // 63: namespace.private.devbox.v1beta.DevBox.instance_shape:type_name -> namespace.cloud.compute.v1beta.InstanceShape
+	45,  // 64: namespace.private.devbox.v1beta.DevBox.blueprint_ref:type_name -> namespace.private.devbox.v1beta.BlueprintRef
+	78,  // 65: namespace.private.devbox.v1beta.DevBox.spec:type_name -> namespace.private.devbox.v1beta.BlueprintSpec
+	148, // 66: namespace.private.devbox.v1beta.DevBox.port_forwards:type_name -> namespace.private.devbox.v1beta.BlueprintSpec.PortForward
+	137, // 67: namespace.private.devbox.v1beta.DevBox.resolved_image:type_name -> namespace.private.devbox.v1beta.DevBox.ResolvedImage
+	166, // 68: namespace.private.devbox.v1beta.DevBox.busy_ensure_minimum_duration:type_name -> google.protobuf.Duration
+	0,   // 69: namespace.private.devbox.v1beta.DevBox.access_mode:type_name -> namespace.private.devbox.v1beta.AccessMode
+	16,  // 70: namespace.private.devbox.v1beta.DevBox.http_access_mode:type_name -> namespace.private.devbox.v1beta.HttpAccessMode
+	153, // 71: namespace.private.devbox.v1beta.DevBox.permanent_sessions:type_name -> namespace.private.devbox.v1beta.BlueprintSpec.SessionSpec
+	113, // 72: namespace.private.devbox.v1beta.DevBox.integrations:type_name -> namespace.private.devbox.v1beta.Integrations
+	48,  // 73: namespace.private.devbox.v1beta.DevBox.ephemeral:type_name -> namespace.private.devbox.v1beta.EphemeralSpec
+	43,  // 74: namespace.private.devbox.v1beta.DevBox.pool_lease:type_name -> namespace.private.devbox.v1beta.PoolLease
+	112, // 75: namespace.private.devbox.v1beta.DevBox.network_policy:type_name -> namespace.private.devbox.v1beta.NetworkPolicySpec
+	168, // 76: namespace.private.devbox.v1beta.DevBox.labels:type_name -> namespace.stdlib.Label
+	77,  // 77: namespace.private.devbox.v1beta.DevBox.version_control:type_name -> namespace.private.devbox.v1beta.VersionControlSpec
+	103, // 78: namespace.private.devbox.v1beta.DevBox.workload_token:type_name -> namespace.private.devbox.v1beta.WorkloadTokenSpec
+	78,  // 79: namespace.private.devbox.v1beta.WireImageRequest.metadata:type_name -> namespace.private.devbox.v1beta.BlueprintSpec
+	46,  // 80: namespace.private.devbox.v1beta.WireImageRequest.source:type_name -> namespace.private.devbox.v1beta.ImageSource
+	166, // 81: namespace.private.devbox.v1beta.EphemeralSpec.stopped_retention_duration:type_name -> google.protobuf.Duration
+	138, // 82: namespace.private.devbox.v1beta.DevboxTemplateSpec.instance:type_name -> namespace.private.devbox.v1beta.DevboxTemplateSpec.InstanceSpec
+	174, // 83: namespace.private.devbox.v1beta.DevboxTemplateSpec.site:type_name -> google.protobuf.StringValue
+	48,  // 84: namespace.private.devbox.v1beta.DevboxTemplateSpec.ephemeral:type_name -> namespace.private.devbox.v1beta.EphemeralSpec
+	77,  // 85: namespace.private.devbox.v1beta.DevboxTemplateSpec.version_control:type_name -> namespace.private.devbox.v1beta.VersionControlSpec
+	149, // 86: namespace.private.devbox.v1beta.DevboxTemplateSpec.environment:type_name -> namespace.private.devbox.v1beta.BlueprintSpec.EnvVar
+	166, // 87: namespace.private.devbox.v1beta.DevboxTemplateSpec.busy_ensure_minimum_duration:type_name -> google.protobuf.Duration
+	113, // 88: namespace.private.devbox.v1beta.DevboxTemplateSpec.integrations:type_name -> namespace.private.devbox.v1beta.Integrations
+	112, // 89: namespace.private.devbox.v1beta.DevboxTemplateSpec.network_policy:type_name -> namespace.private.devbox.v1beta.NetworkPolicySpec
+	139, // 90: namespace.private.devbox.v1beta.DevboxTemplateSpec.experimental:type_name -> namespace.private.devbox.v1beta.DevboxTemplateSpec.Experimental
+	0,   // 91: namespace.private.devbox.v1beta.DevboxTemplateSpec.access_mode:type_name -> namespace.private.devbox.v1beta.AccessMode
+	111, // 92: namespace.private.devbox.v1beta.DevboxTemplateSpec.features:type_name -> namespace.private.devbox.v1beta.Features
+	17,  // 93: namespace.private.devbox.v1beta.DevboxTemplateSpec.ports:type_name -> namespace.private.devbox.v1beta.PortSpec
+	8,   // 94: namespace.private.devbox.v1beta.DevboxTemplateSpec.type:type_name -> namespace.private.devbox.v1beta.DevboxTemplateSpec.Type
+	153, // 95: namespace.private.devbox.v1beta.DevboxTemplateSpec.sessions:type_name -> namespace.private.devbox.v1beta.BlueprintSpec.SessionSpec
+	1,   // 96: namespace.private.devbox.v1beta.DevboxTemplateSpec.persistence_mode:type_name -> namespace.private.devbox.v1beta.PersistenceMode
+	18,  // 97: namespace.private.devbox.v1beta.DevboxTemplateSpec.services:type_name -> namespace.private.devbox.v1beta.ServiceSpec
+	167, // 98: namespace.private.devbox.v1beta.DevboxTemplateSpec.privileged:type_name -> google.protobuf.BoolValue
+	103, // 99: namespace.private.devbox.v1beta.DevboxTemplateSpec.workload_token:type_name -> namespace.private.devbox.v1beta.WorkloadTokenSpec
+	173, // 100: namespace.private.devbox.v1beta.DevboxTemplate.created_at:type_name -> google.protobuf.Timestamp
+	173, // 101: namespace.private.devbox.v1beta.DevboxTemplate.updated_at:type_name -> google.protobuf.Timestamp
+	49,  // 102: namespace.private.devbox.v1beta.DevboxTemplate.spec:type_name -> namespace.private.devbox.v1beta.DevboxTemplateSpec
+	49,  // 103: namespace.private.devbox.v1beta.CreateTemplateRequest.spec:type_name -> namespace.private.devbox.v1beta.DevboxTemplateSpec
+	144, // 104: namespace.private.devbox.v1beta.CreateTemplateRequest.experimental:type_name -> namespace.private.devbox.v1beta.CreateTemplateRequest.Experimental
+	50,  // 105: namespace.private.devbox.v1beta.CreateTemplateResponse.template:type_name -> namespace.private.devbox.v1beta.DevboxTemplate
+	49,  // 106: namespace.private.devbox.v1beta.UpdateTemplateRequest.spec:type_name -> namespace.private.devbox.v1beta.DevboxTemplateSpec
+	145, // 107: namespace.private.devbox.v1beta.UpdateTemplateRequest.experimental:type_name -> namespace.private.devbox.v1beta.UpdateTemplateRequest.Experimental
+	50,  // 108: namespace.private.devbox.v1beta.UpdateTemplateResponse.template:type_name -> namespace.private.devbox.v1beta.DevboxTemplate
+	50,  // 109: namespace.private.devbox.v1beta.FetchTemplateResponse.template:type_name -> namespace.private.devbox.v1beta.DevboxTemplate
+	9,   // 110: namespace.private.devbox.v1beta.ListTemplatesRequest.order_by:type_name -> namespace.private.devbox.v1beta.ListTemplatesRequest.OrderBy
+	50,  // 111: namespace.private.devbox.v1beta.ListTemplatesResponse.templates:type_name -> namespace.private.devbox.v1beta.DevboxTemplate
+	173, // 112: namespace.private.devbox.v1beta.DevboxBlueprint.created_at:type_name -> google.protobuf.Timestamp
+	173, // 113: namespace.private.devbox.v1beta.DevboxBlueprint.updated_at:type_name -> google.protobuf.Timestamp
+	49,  // 114: namespace.private.devbox.v1beta.DevboxBlueprint.spec:type_name -> namespace.private.devbox.v1beta.DevboxTemplateSpec
+	49,  // 115: namespace.private.devbox.v1beta.CreateBlueprintRequest.spec:type_name -> namespace.private.devbox.v1beta.DevboxTemplateSpec
+	146, // 116: namespace.private.devbox.v1beta.CreateBlueprintRequest.experimental:type_name -> namespace.private.devbox.v1beta.CreateBlueprintRequest.Experimental
+	61,  // 117: namespace.private.devbox.v1beta.CreateBlueprintResponse.blueprint:type_name -> namespace.private.devbox.v1beta.DevboxBlueprint
+	49,  // 118: namespace.private.devbox.v1beta.EnsureBlueprintRequest.spec:type_name -> namespace.private.devbox.v1beta.DevboxTemplateSpec
+	146, // 119: namespace.private.devbox.v1beta.EnsureBlueprintRequest.experimental:type_name -> namespace.private.devbox.v1beta.CreateBlueprintRequest.Experimental
+	61,  // 120: namespace.private.devbox.v1beta.EnsureBlueprintResponse.blueprint:type_name -> namespace.private.devbox.v1beta.DevboxBlueprint
+	49,  // 121: namespace.private.devbox.v1beta.UpdateBlueprintRequest.spec:type_name -> namespace.private.devbox.v1beta.DevboxTemplateSpec
+	146, // 122: namespace.private.devbox.v1beta.UpdateBlueprintRequest.experimental:type_name -> namespace.private.devbox.v1beta.CreateBlueprintRequest.Experimental
+	61,  // 123: namespace.private.devbox.v1beta.UpdateBlueprintResponse.blueprint:type_name -> namespace.private.devbox.v1beta.DevboxBlueprint
+	61,  // 124: namespace.private.devbox.v1beta.FetchBlueprintResponse.blueprint:type_name -> namespace.private.devbox.v1beta.DevboxBlueprint
+	10,  // 125: namespace.private.devbox.v1beta.ListBlueprintsRequest.order_by:type_name -> namespace.private.devbox.v1beta.ListBlueprintsRequest.OrderBy
+	61,  // 126: namespace.private.devbox.v1beta.ListBlueprintsResponse.blueprints:type_name -> namespace.private.devbox.v1beta.DevboxBlueprint
+	11,  // 127: namespace.private.devbox.v1beta.VersionControlSpec.checkout_method:type_name -> namespace.private.devbox.v1beta.VersionControlSpec.CheckoutMethod
+	147, // 128: namespace.private.devbox.v1beta.VersionControlSpec.repositories:type_name -> namespace.private.devbox.v1beta.VersionControlSpec.GitRepositorySpec
+	148, // 129: namespace.private.devbox.v1beta.BlueprintSpec.port_forwards:type_name -> namespace.private.devbox.v1beta.BlueprintSpec.PortForward
+	149, // 130: namespace.private.devbox.v1beta.BlueprintSpec.environment:type_name -> namespace.private.devbox.v1beta.BlueprintSpec.EnvVar
+	150, // 131: namespace.private.devbox.v1beta.BlueprintSpec.on_create:type_name -> namespace.private.devbox.v1beta.BlueprintSpec.Op
+	150, // 132: namespace.private.devbox.v1beta.BlueprintSpec.on_startup:type_name -> namespace.private.devbox.v1beta.BlueprintSpec.Op
+	152, // 133: namespace.private.devbox.v1beta.BlueprintSpec.volumes:type_name -> namespace.private.devbox.v1beta.BlueprintSpec.Volume
+	151, // 134: namespace.private.devbox.v1beta.BlueprintSpec.docker_sock_user:type_name -> namespace.private.devbox.v1beta.BlueprintSpec.UserOrUid
+	153, // 135: namespace.private.devbox.v1beta.BlueprintSpec.sessions:type_name -> namespace.private.devbox.v1beta.BlueprintSpec.SessionSpec
+	12,  // 136: namespace.private.devbox.v1beta.BlueprintSpec.init_system:type_name -> namespace.private.devbox.v1beta.BlueprintSpec.InitSystem
+	84,  // 137: namespace.private.devbox.v1beta.WireImageResponse.image:type_name -> namespace.private.devbox.v1beta.Image
+	84,  // 138: namespace.private.devbox.v1beta.ListImagesResponse.image:type_name -> namespace.private.devbox.v1beta.Image
+	173, // 139: namespace.private.devbox.v1beta.Image.created_at:type_name -> google.protobuf.Timestamp
+	78,  // 140: namespace.private.devbox.v1beta.Image.metadata:type_name -> namespace.private.devbox.v1beta.BlueprintSpec
+	13,  // 141: namespace.private.devbox.v1beta.Image.flag:type_name -> namespace.private.devbox.v1beta.Image.Flag
+	46,  // 142: namespace.private.devbox.v1beta.Image.source:type_name -> namespace.private.devbox.v1beta.ImageSource
+	173, // 143: namespace.private.devbox.v1beta.Image.expires_at:type_name -> google.protobuf.Timestamp
+	14,  // 144: namespace.private.devbox.v1beta.OptimizeImageResponseChunk.status:type_name -> namespace.private.devbox.v1beta.OptimizeImageResponseChunk.Status
+	156, // 145: namespace.private.devbox.v1beta.InspectImageResponse.env:type_name -> namespace.private.devbox.v1beta.InspectImageResponse.EnvEntry
+	78,  // 146: namespace.private.devbox.v1beta.InspectImageResponse.spec:type_name -> namespace.private.devbox.v1beta.BlueprintSpec
+	173, // 147: namespace.private.devbox.v1beta.InspectImageResponse.version_created_at:type_name -> google.protobuf.Timestamp
+	84,  // 148: namespace.private.devbox.v1beta.DescribeImageResponse.image:type_name -> namespace.private.devbox.v1beta.Image
+	93,  // 149: namespace.private.devbox.v1beta.ListComposableFeaturesResponse.features:type_name -> namespace.private.devbox.v1beta.ComposableFeature
+	93,  // 150: namespace.private.devbox.v1beta.RegisterComposableFeatureRequest.feature:type_name -> namespace.private.devbox.v1beta.ComposableFeature
+	100, // 151: namespace.private.devbox.v1beta.RegisterComposableFeatureRequest.spec:type_name -> namespace.private.devbox.v1beta.FeatureSpec
+	157, // 152: namespace.private.devbox.v1beta.MetadataResponse.sites:type_name -> namespace.private.devbox.v1beta.MetadataResponse.Site
+	158, // 153: namespace.private.devbox.v1beta.FeatureSpec.on_create:type_name -> namespace.private.devbox.v1beta.FeatureSpec.RunScript
+	159, // 154: namespace.private.devbox.v1beta.FeatureSpec.sessions:type_name -> namespace.private.devbox.v1beta.FeatureSpec.SessionSpec
+	160, // 155: namespace.private.devbox.v1beta.FeatureSpec.exported_ports:type_name -> namespace.private.devbox.v1beta.FeatureSpec.ExportedPort
+	158, // 156: namespace.private.devbox.v1beta.FeatureSpec.on_startup:type_name -> namespace.private.devbox.v1beta.FeatureSpec.RunScript
+	165, // 157: namespace.private.devbox.v1beta.UpdateRequest.instance_shape:type_name -> namespace.cloud.compute.v1beta.InstanceShape
+	166, // 158: namespace.private.devbox.v1beta.UpdateRequest.busy_ensure_minimum_duration:type_name -> google.protobuf.Duration
+	113, // 159: namespace.private.devbox.v1beta.UpdateRequest.integrations:type_name -> namespace.private.devbox.v1beta.Integrations
+	167, // 160: namespace.private.devbox.v1beta.UpdateRequest.privileged:type_name -> google.protobuf.BoolValue
+	112, // 161: namespace.private.devbox.v1beta.UpdateRequest.network_policy:type_name -> namespace.private.devbox.v1beta.NetworkPolicySpec
+	16,  // 162: namespace.private.devbox.v1beta.UpdateRequest.http_access_mode:type_name -> namespace.private.devbox.v1beta.HttpAccessMode
+	44,  // 163: namespace.private.devbox.v1beta.UpdateResponse.devbox:type_name -> namespace.private.devbox.v1beta.DevBox
+	15,  // 164: namespace.private.devbox.v1beta.WorkloadTokenSpec.access_level:type_name -> namespace.private.devbox.v1beta.WorkloadTokenSpec.AccessLevel
+	165, // 165: namespace.private.devbox.v1beta.DevboxDefaults.instance_shape:type_name -> namespace.cloud.compute.v1beta.InstanceShape
+	77,  // 166: namespace.private.devbox.v1beta.DevboxDefaults.version_control:type_name -> namespace.private.devbox.v1beta.VersionControlSpec
+	166, // 167: namespace.private.devbox.v1beta.DevboxDefaults.busy_ensure_minimum_duration:type_name -> google.protobuf.Duration
+	0,   // 168: namespace.private.devbox.v1beta.DevboxDefaults.access_mode:type_name -> namespace.private.devbox.v1beta.AccessMode
+	113, // 169: namespace.private.devbox.v1beta.DevboxDefaults.integrations:type_name -> namespace.private.devbox.v1beta.Integrations
+	112, // 170: namespace.private.devbox.v1beta.DevboxDefaults.network_policy:type_name -> namespace.private.devbox.v1beta.NetworkPolicySpec
+	103, // 171: namespace.private.devbox.v1beta.DevboxDefaults.workload_token:type_name -> namespace.private.devbox.v1beta.WorkloadTokenSpec
+	104, // 172: namespace.private.devbox.v1beta.UpdateDefaultsRequest.defaults:type_name -> namespace.private.devbox.v1beta.DevboxDefaults
+	104, // 173: namespace.private.devbox.v1beta.UpdateDefaultsResponse.defaults:type_name -> namespace.private.devbox.v1beta.DevboxDefaults
+	104, // 174: namespace.private.devbox.v1beta.FetchDefaultsResponse.defaults:type_name -> namespace.private.devbox.v1beta.DevboxDefaults
+	104, // 175: namespace.private.devbox.v1beta.FetchDefaultsResponse.by_policy:type_name -> namespace.private.devbox.v1beta.DevboxDefaults
+	161, // 176: namespace.private.devbox.v1beta.NetworkPolicySpec.egress_domains:type_name -> namespace.private.devbox.v1beta.NetworkPolicySpec.EgressDomains
+	162, // 177: namespace.private.devbox.v1beta.NetworkPolicySpec.egress_policy:type_name -> namespace.private.devbox.v1beta.NetworkPolicySpec.EgressPolicy
+	163, // 178: namespace.private.devbox.v1beta.Integrations.tailscale:type_name -> namespace.private.devbox.v1beta.Integrations.TailscaleIntegration
+	164, // 179: namespace.private.devbox.v1beta.Integrations.claude:type_name -> namespace.private.devbox.v1beta.Integrations.ClaudeIntegration
+	121, // 180: namespace.private.devbox.v1beta.CreateIntegrationRequest.claude:type_name -> namespace.private.devbox.v1beta.ClaudeIntegrationSpec
+	120, // 181: namespace.private.devbox.v1beta.ListIntegrationsResponse.integrations:type_name -> namespace.private.devbox.v1beta.Integration
+	173, // 182: namespace.private.devbox.v1beta.Integration.created_at:type_name -> google.protobuf.Timestamp
+	173, // 183: namespace.private.devbox.v1beta.Integration.updated_at:type_name -> google.protobuf.Timestamp
+	121, // 184: namespace.private.devbox.v1beta.Integration.claude:type_name -> namespace.private.devbox.v1beta.ClaudeIntegrationSpec
+	126, // 185: namespace.private.devbox.v1beta.ServiceSpec.Command.cwd:type_name -> namespace.private.devbox.v1beta.ServiceSpec.Cwd
+	0,   // 186: namespace.private.devbox.v1beta.CreateFromTemplateRequest.Overrides.access_mode:type_name -> namespace.private.devbox.v1beta.AccessMode
+	0,   // 187: namespace.private.devbox.v1beta.CreateFromBlueprintRequest.Overrides.access_mode:type_name -> namespace.private.devbox.v1beta.AccessMode
+	130, // 188: namespace.private.devbox.v1beta.ActivateRequest.Experimental.devin_outposts:type_name -> namespace.private.devbox.v1beta.ActivateRequest.Experimental.DevinOutposts
+	131, // 189: namespace.private.devbox.v1beta.ActivateRequest.Experimental.cursor_worker:type_name -> namespace.private.devbox.v1beta.ActivateRequest.Experimental.CursorWorker
+	132, // 190: namespace.private.devbox.v1beta.ActivateRequest.Experimental.claude_agent:type_name -> namespace.private.devbox.v1beta.ActivateRequest.Experimental.ClaudeAgent
+	175, // 191: namespace.private.devbox.v1beta.ListRequest.LabelFilter.any_of:type_name -> namespace.stdlib.LabelFilterEntry
+	165, // 192: namespace.private.devbox.v1beta.DevboxTemplateSpec.InstanceSpec.shape:type_name -> namespace.cloud.compute.v1beta.InstanceShape
+	140, // 193: namespace.private.devbox.v1beta.DevboxTemplateSpec.InstanceSpec.linux:type_name -> namespace.private.devbox.v1beta.DevboxTemplateSpec.InstanceSpec.LinuxInstanceSpec
+	141, // 194: namespace.private.devbox.v1beta.DevboxTemplateSpec.Experimental.devin_outpost:type_name -> namespace.private.devbox.v1beta.DevboxTemplateSpec.Experimental.DevinOutpostSpec
+	142, // 195: namespace.private.devbox.v1beta.DevboxTemplateSpec.Experimental.cursor_worker:type_name -> namespace.private.devbox.v1beta.DevboxTemplateSpec.Experimental.CursorWorkerSpec
+	143, // 196: namespace.private.devbox.v1beta.DevboxTemplateSpec.Experimental.claude_environment:type_name -> namespace.private.devbox.v1beta.DevboxTemplateSpec.Experimental.ClaudeEnvironmentSpec
+	11,  // 197: namespace.private.devbox.v1beta.VersionControlSpec.GitRepositorySpec.checkout_method:type_name -> namespace.private.devbox.v1beta.VersionControlSpec.CheckoutMethod
+	154, // 198: namespace.private.devbox.v1beta.BlueprintSpec.Op.run_command:type_name -> namespace.private.devbox.v1beta.BlueprintSpec.Op.RunCommand
+	155, // 199: namespace.private.devbox.v1beta.BlueprintSpec.Op.run_script:type_name -> namespace.private.devbox.v1beta.BlueprintSpec.Op.RunScript
+	19,  // 200: namespace.private.devbox.v1beta.DevBoxService.Create:input_type -> namespace.private.devbox.v1beta.CreateRequest
+	20,  // 201: namespace.private.devbox.v1beta.DevBoxService.CreateFromTemplate:input_type -> namespace.private.devbox.v1beta.CreateFromTemplateRequest
+	21,  // 202: namespace.private.devbox.v1beta.DevBoxService.CreateFromBlueprint:input_type -> namespace.private.devbox.v1beta.CreateFromBlueprintRequest
+	22,  // 203: namespace.private.devbox.v1beta.DevBoxService.CreateFromDevbox:input_type -> namespace.private.devbox.v1beta.CreateFromDevboxRequest
+	24,  // 204: namespace.private.devbox.v1beta.DevBoxService.Activate:input_type -> namespace.private.devbox.v1beta.ActivateRequest
+	24,  // 205: namespace.private.devbox.v1beta.DevBoxService.StreamActivate:input_type -> namespace.private.devbox.v1beta.ActivateRequest
+	101, // 206: namespace.private.devbox.v1beta.DevBoxService.Update:input_type -> namespace.private.devbox.v1beta.UpdateRequest
+	27,  // 207: namespace.private.devbox.v1beta.DevBoxService.Expire:input_type -> namespace.private.devbox.v1beta.ExpireRequest
+	29,  // 208: namespace.private.devbox.v1beta.DevBoxService.Stop:input_type -> namespace.private.devbox.v1beta.StopRequest
+	31,  // 209: namespace.private.devbox.v1beta.DevBoxService.List:input_type -> namespace.private.devbox.v1beta.ListRequest
+	33,  // 210: namespace.private.devbox.v1beta.DevBoxService.GetUsage:input_type -> namespace.private.devbox.v1beta.GetUsageRequest
+	35,  // 211: namespace.private.devbox.v1beta.DevBoxService.Fetch:input_type -> namespace.private.devbox.v1beta.FetchRequest
+	37,  // 212: namespace.private.devbox.v1beta.DevBoxService.ListSnapshots:input_type -> namespace.private.devbox.v1beta.ListSnapshotsRequest
+	39,  // 213: namespace.private.devbox.v1beta.DevBoxService.AcquireLease:input_type -> namespace.private.devbox.v1beta.AcquireLeaseRequest
+	41,  // 214: namespace.private.devbox.v1beta.DevBoxService.ReleaseLease:input_type -> namespace.private.devbox.v1beta.ReleaseLeaseRequest
+	51,  // 215: namespace.private.devbox.v1beta.DevBoxService.CreateTemplate:input_type -> namespace.private.devbox.v1beta.CreateTemplateRequest
+	53,  // 216: namespace.private.devbox.v1beta.DevBoxService.UpdateTemplate:input_type -> namespace.private.devbox.v1beta.UpdateTemplateRequest
+	55,  // 217: namespace.private.devbox.v1beta.DevBoxService.FetchTemplate:input_type -> namespace.private.devbox.v1beta.FetchTemplateRequest
+	57,  // 218: namespace.private.devbox.v1beta.DevBoxService.ListTemplates:input_type -> namespace.private.devbox.v1beta.ListTemplatesRequest
+	59,  // 219: namespace.private.devbox.v1beta.DevBoxService.ExpireTemplate:input_type -> namespace.private.devbox.v1beta.ExpireTemplateRequest
+	62,  // 220: namespace.private.devbox.v1beta.DevBoxService.CreateBlueprint:input_type -> namespace.private.devbox.v1beta.CreateBlueprintRequest
+	64,  // 221: namespace.private.devbox.v1beta.DevBoxService.EnsureBlueprint:input_type -> namespace.private.devbox.v1beta.EnsureBlueprintRequest
+	66,  // 222: namespace.private.devbox.v1beta.DevBoxService.UpdateBlueprint:input_type -> namespace.private.devbox.v1beta.UpdateBlueprintRequest
+	68,  // 223: namespace.private.devbox.v1beta.DevBoxService.FetchBlueprint:input_type -> namespace.private.devbox.v1beta.FetchBlueprintRequest
+	70,  // 224: namespace.private.devbox.v1beta.DevBoxService.ListBlueprints:input_type -> namespace.private.devbox.v1beta.ListBlueprintsRequest
+	72,  // 225: namespace.private.devbox.v1beta.DevBoxService.ExpireBlueprint:input_type -> namespace.private.devbox.v1beta.ExpireBlueprintRequest
+	47,  // 226: namespace.private.devbox.v1beta.DevBoxService.WireImage:input_type -> namespace.private.devbox.v1beta.WireImageRequest
+	85,  // 227: namespace.private.devbox.v1beta.DevBoxService.OptimizeImage:input_type -> namespace.private.devbox.v1beta.OptimizeImageRequest
+	80,  // 228: namespace.private.devbox.v1beta.DevBoxService.ExpireImage:input_type -> namespace.private.devbox.v1beta.ExpireImageRequest
+	82,  // 229: namespace.private.devbox.v1beta.DevBoxService.ListImages:input_type -> namespace.private.devbox.v1beta.ListImagesRequest
+	87,  // 230: namespace.private.devbox.v1beta.DevBoxService.InspectImage:input_type -> namespace.private.devbox.v1beta.InspectImageRequest
+	89,  // 231: namespace.private.devbox.v1beta.DevBoxService.DescribeImage:input_type -> namespace.private.devbox.v1beta.DescribeImageRequest
+	91,  // 232: namespace.private.devbox.v1beta.DevBoxService.ListComposableFeatures:input_type -> namespace.private.devbox.v1beta.ListComposableFeaturesRequest
+	94,  // 233: namespace.private.devbox.v1beta.DevBoxService.RegisterComposableFeature:input_type -> namespace.private.devbox.v1beta.RegisterComposableFeatureRequest
+	96,  // 234: namespace.private.devbox.v1beta.DevBoxService.RemoveComposableFeature:input_type -> namespace.private.devbox.v1beta.RemoveComposableFeatureRequest
+	105, // 235: namespace.private.devbox.v1beta.DevBoxService.UpdateDefaults:input_type -> namespace.private.devbox.v1beta.UpdateDefaultsRequest
+	107, // 236: namespace.private.devbox.v1beta.DevBoxService.FetchDefaults:input_type -> namespace.private.devbox.v1beta.FetchDefaultsRequest
+	109, // 237: namespace.private.devbox.v1beta.DevBoxService.CreateRepository:input_type -> namespace.private.devbox.v1beta.CreateRepositoryRequest
+	114, // 238: namespace.private.devbox.v1beta.DevBoxService.CreateIntegration:input_type -> namespace.private.devbox.v1beta.CreateIntegrationRequest
+	116, // 239: namespace.private.devbox.v1beta.DevBoxService.ListIntegrations:input_type -> namespace.private.devbox.v1beta.ListIntegrationsRequest
+	118, // 240: namespace.private.devbox.v1beta.DevBoxService.DeleteIntegration:input_type -> namespace.private.devbox.v1beta.DeleteIntegrationRequest
+	74,  // 241: namespace.private.devbox.v1beta.DevBoxService.BeginDevinOutpostConnect:input_type -> namespace.private.devbox.v1beta.BeginDevinOutpostConnectRequest
+	176, // 242: namespace.private.devbox.v1beta.DevBoxService.Ping:input_type -> google.protobuf.Empty
+	98,  // 243: namespace.private.devbox.v1beta.DevBoxService.Metadata:input_type -> namespace.private.devbox.v1beta.MetadataRequest
+	23,  // 244: namespace.private.devbox.v1beta.DevBoxService.Create:output_type -> namespace.private.devbox.v1beta.CreateResponse
+	23,  // 245: namespace.private.devbox.v1beta.DevBoxService.CreateFromTemplate:output_type -> namespace.private.devbox.v1beta.CreateResponse
+	23,  // 246: namespace.private.devbox.v1beta.DevBoxService.CreateFromBlueprint:output_type -> namespace.private.devbox.v1beta.CreateResponse
+	23,  // 247: namespace.private.devbox.v1beta.DevBoxService.CreateFromDevbox:output_type -> namespace.private.devbox.v1beta.CreateResponse
+	25,  // 248: namespace.private.devbox.v1beta.DevBoxService.Activate:output_type -> namespace.private.devbox.v1beta.ActivateResponse
+	26,  // 249: namespace.private.devbox.v1beta.DevBoxService.StreamActivate:output_type -> namespace.private.devbox.v1beta.ActivateResponseChunk
+	102, // 250: namespace.private.devbox.v1beta.DevBoxService.Update:output_type -> namespace.private.devbox.v1beta.UpdateResponse
+	28,  // 251: namespace.private.devbox.v1beta.DevBoxService.Expire:output_type -> namespace.private.devbox.v1beta.ExpireResponse
+	30,  // 252: namespace.private.devbox.v1beta.DevBoxService.Stop:output_type -> namespace.private.devbox.v1beta.StopResponse
+	32,  // 253: namespace.private.devbox.v1beta.DevBoxService.List:output_type -> namespace.private.devbox.v1beta.ListResponse
+	34,  // 254: namespace.private.devbox.v1beta.DevBoxService.GetUsage:output_type -> namespace.private.devbox.v1beta.GetUsageResponse
+	36,  // 255: namespace.private.devbox.v1beta.DevBoxService.Fetch:output_type -> namespace.private.devbox.v1beta.FetchResponse
+	38,  // 256: namespace.private.devbox.v1beta.DevBoxService.ListSnapshots:output_type -> namespace.private.devbox.v1beta.ListSnapshotsResponse
+	40,  // 257: namespace.private.devbox.v1beta.DevBoxService.AcquireLease:output_type -> namespace.private.devbox.v1beta.AcquireLeaseResponse
+	42,  // 258: namespace.private.devbox.v1beta.DevBoxService.ReleaseLease:output_type -> namespace.private.devbox.v1beta.ReleaseLeaseResponse
+	52,  // 259: namespace.private.devbox.v1beta.DevBoxService.CreateTemplate:output_type -> namespace.private.devbox.v1beta.CreateTemplateResponse
+	54,  // 260: namespace.private.devbox.v1beta.DevBoxService.UpdateTemplate:output_type -> namespace.private.devbox.v1beta.UpdateTemplateResponse
+	56,  // 261: namespace.private.devbox.v1beta.DevBoxService.FetchTemplate:output_type -> namespace.private.devbox.v1beta.FetchTemplateResponse
+	58,  // 262: namespace.private.devbox.v1beta.DevBoxService.ListTemplates:output_type -> namespace.private.devbox.v1beta.ListTemplatesResponse
+	60,  // 263: namespace.private.devbox.v1beta.DevBoxService.ExpireTemplate:output_type -> namespace.private.devbox.v1beta.ExpireTemplateResponse
+	63,  // 264: namespace.private.devbox.v1beta.DevBoxService.CreateBlueprint:output_type -> namespace.private.devbox.v1beta.CreateBlueprintResponse
+	65,  // 265: namespace.private.devbox.v1beta.DevBoxService.EnsureBlueprint:output_type -> namespace.private.devbox.v1beta.EnsureBlueprintResponse
+	67,  // 266: namespace.private.devbox.v1beta.DevBoxService.UpdateBlueprint:output_type -> namespace.private.devbox.v1beta.UpdateBlueprintResponse
+	69,  // 267: namespace.private.devbox.v1beta.DevBoxService.FetchBlueprint:output_type -> namespace.private.devbox.v1beta.FetchBlueprintResponse
+	71,  // 268: namespace.private.devbox.v1beta.DevBoxService.ListBlueprints:output_type -> namespace.private.devbox.v1beta.ListBlueprintsResponse
+	73,  // 269: namespace.private.devbox.v1beta.DevBoxService.ExpireBlueprint:output_type -> namespace.private.devbox.v1beta.ExpireBlueprintResponse
+	79,  // 270: namespace.private.devbox.v1beta.DevBoxService.WireImage:output_type -> namespace.private.devbox.v1beta.WireImageResponse
+	86,  // 271: namespace.private.devbox.v1beta.DevBoxService.OptimizeImage:output_type -> namespace.private.devbox.v1beta.OptimizeImageResponseChunk
+	81,  // 272: namespace.private.devbox.v1beta.DevBoxService.ExpireImage:output_type -> namespace.private.devbox.v1beta.ExpireImageResponse
+	83,  // 273: namespace.private.devbox.v1beta.DevBoxService.ListImages:output_type -> namespace.private.devbox.v1beta.ListImagesResponse
+	88,  // 274: namespace.private.devbox.v1beta.DevBoxService.InspectImage:output_type -> namespace.private.devbox.v1beta.InspectImageResponse
+	90,  // 275: namespace.private.devbox.v1beta.DevBoxService.DescribeImage:output_type -> namespace.private.devbox.v1beta.DescribeImageResponse
+	92,  // 276: namespace.private.devbox.v1beta.DevBoxService.ListComposableFeatures:output_type -> namespace.private.devbox.v1beta.ListComposableFeaturesResponse
+	95,  // 277: namespace.private.devbox.v1beta.DevBoxService.RegisterComposableFeature:output_type -> namespace.private.devbox.v1beta.RegisterComposableFeatureResponse
+	97,  // 278: namespace.private.devbox.v1beta.DevBoxService.RemoveComposableFeature:output_type -> namespace.private.devbox.v1beta.RemoveComposableFeatureResponse
+	106, // 279: namespace.private.devbox.v1beta.DevBoxService.UpdateDefaults:output_type -> namespace.private.devbox.v1beta.UpdateDefaultsResponse
+	108, // 280: namespace.private.devbox.v1beta.DevBoxService.FetchDefaults:output_type -> namespace.private.devbox.v1beta.FetchDefaultsResponse
+	110, // 281: namespace.private.devbox.v1beta.DevBoxService.CreateRepository:output_type -> namespace.private.devbox.v1beta.CreateRepositoryResponse
+	115, // 282: namespace.private.devbox.v1beta.DevBoxService.CreateIntegration:output_type -> namespace.private.devbox.v1beta.CreateIntegrationResponse
+	117, // 283: namespace.private.devbox.v1beta.DevBoxService.ListIntegrations:output_type -> namespace.private.devbox.v1beta.ListIntegrationsResponse
+	119, // 284: namespace.private.devbox.v1beta.DevBoxService.DeleteIntegration:output_type -> namespace.private.devbox.v1beta.DeleteIntegrationResponse
+	75,  // 285: namespace.private.devbox.v1beta.DevBoxService.BeginDevinOutpostConnect:output_type -> namespace.private.devbox.v1beta.BeginDevinOutpostConnectResponse
+	176, // 286: namespace.private.devbox.v1beta.DevBoxService.Ping:output_type -> google.protobuf.Empty
+	99,  // 287: namespace.private.devbox.v1beta.DevBoxService.Metadata:output_type -> namespace.private.devbox.v1beta.MetadataResponse
+	244, // [244:288] is the sub-list for method output_type
+	200, // [200:244] is the sub-list for method input_type
+	200, // [200:200] is the sub-list for extension type_name
+	200, // [200:200] is the sub-list for extension extendee
+	0,   // [0:200] is the sub-list for field type_name
 }
 
 func init() { file_proto_namespace_private_devbox_devbox_proto_init() }
@@ -9776,8 +11341,8 @@ func file_proto_namespace_private_devbox_devbox_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_namespace_private_devbox_devbox_proto_rawDesc), len(file_proto_namespace_private_devbox_devbox_proto_rawDesc)),
-			NumEnums:      12,
-			NumMessages:   129,
+			NumEnums:      16,
+			NumMessages:   149,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

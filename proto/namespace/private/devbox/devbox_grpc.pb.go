@@ -8,6 +8,7 @@ package devboxv1beta
 
 import (
 	context "context"
+
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
@@ -22,6 +23,7 @@ const _ = grpc.SupportPackageIsVersion9
 const (
 	DevBoxService_Create_FullMethodName                    = "/namespace.private.devbox.v1beta.DevBoxService/Create"
 	DevBoxService_CreateFromTemplate_FullMethodName        = "/namespace.private.devbox.v1beta.DevBoxService/CreateFromTemplate"
+	DevBoxService_CreateFromBlueprint_FullMethodName       = "/namespace.private.devbox.v1beta.DevBoxService/CreateFromBlueprint"
 	DevBoxService_CreateFromDevbox_FullMethodName          = "/namespace.private.devbox.v1beta.DevBoxService/CreateFromDevbox"
 	DevBoxService_Activate_FullMethodName                  = "/namespace.private.devbox.v1beta.DevBoxService/Activate"
 	DevBoxService_StreamActivate_FullMethodName            = "/namespace.private.devbox.v1beta.DevBoxService/StreamActivate"
@@ -39,6 +41,12 @@ const (
 	DevBoxService_FetchTemplate_FullMethodName             = "/namespace.private.devbox.v1beta.DevBoxService/FetchTemplate"
 	DevBoxService_ListTemplates_FullMethodName             = "/namespace.private.devbox.v1beta.DevBoxService/ListTemplates"
 	DevBoxService_ExpireTemplate_FullMethodName            = "/namespace.private.devbox.v1beta.DevBoxService/ExpireTemplate"
+	DevBoxService_CreateBlueprint_FullMethodName           = "/namespace.private.devbox.v1beta.DevBoxService/CreateBlueprint"
+	DevBoxService_EnsureBlueprint_FullMethodName           = "/namespace.private.devbox.v1beta.DevBoxService/EnsureBlueprint"
+	DevBoxService_UpdateBlueprint_FullMethodName           = "/namespace.private.devbox.v1beta.DevBoxService/UpdateBlueprint"
+	DevBoxService_FetchBlueprint_FullMethodName            = "/namespace.private.devbox.v1beta.DevBoxService/FetchBlueprint"
+	DevBoxService_ListBlueprints_FullMethodName            = "/namespace.private.devbox.v1beta.DevBoxService/ListBlueprints"
+	DevBoxService_ExpireBlueprint_FullMethodName           = "/namespace.private.devbox.v1beta.DevBoxService/ExpireBlueprint"
 	DevBoxService_WireImage_FullMethodName                 = "/namespace.private.devbox.v1beta.DevBoxService/WireImage"
 	DevBoxService_OptimizeImage_FullMethodName             = "/namespace.private.devbox.v1beta.DevBoxService/OptimizeImage"
 	DevBoxService_ExpireImage_FullMethodName               = "/namespace.private.devbox.v1beta.DevBoxService/ExpireImage"
@@ -64,7 +72,10 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type DevBoxServiceClient interface {
 	Create(ctx context.Context, in *CreateRequest, opts ...grpc.CallOption) (*CreateResponse, error)
+	// Retained for backwards compatibility; use CreateFromBlueprint instead.
 	CreateFromTemplate(ctx context.Context, in *CreateFromTemplateRequest, opts ...grpc.CallOption) (*CreateResponse, error)
+	CreateFromBlueprint(ctx context.Context, in *CreateFromBlueprintRequest, opts ...grpc.CallOption) (*CreateResponse, error)
+	// Experimental: this API is not stable and is not ready for production use.
 	CreateFromDevbox(ctx context.Context, in *CreateFromDevboxRequest, opts ...grpc.CallOption) (*CreateResponse, error)
 	Activate(ctx context.Context, in *ActivateRequest, opts ...grpc.CallOption) (*ActivateResponse, error)
 	StreamActivate(ctx context.Context, in *ActivateRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[ActivateResponseChunk], error)
@@ -77,11 +88,24 @@ type DevBoxServiceClient interface {
 	ListSnapshots(ctx context.Context, in *ListSnapshotsRequest, opts ...grpc.CallOption) (*ListSnapshotsResponse, error)
 	AcquireLease(ctx context.Context, in *AcquireLeaseRequest, opts ...grpc.CallOption) (*AcquireLeaseResponse, error)
 	ReleaseLease(ctx context.Context, in *ReleaseLeaseRequest, opts ...grpc.CallOption) (*ReleaseLeaseResponse, error)
+	// Retained for backwards compatibility; use CreateBlueprint instead.
 	CreateTemplate(ctx context.Context, in *CreateTemplateRequest, opts ...grpc.CallOption) (*CreateTemplateResponse, error)
+	// Retained for backwards compatibility; use UpdateBlueprint instead.
 	UpdateTemplate(ctx context.Context, in *UpdateTemplateRequest, opts ...grpc.CallOption) (*UpdateTemplateResponse, error)
+	// Retained for backwards compatibility; use FetchBlueprint instead.
 	FetchTemplate(ctx context.Context, in *FetchTemplateRequest, opts ...grpc.CallOption) (*FetchTemplateResponse, error)
+	// Retained for backwards compatibility; use ListBlueprints instead.
 	ListTemplates(ctx context.Context, in *ListTemplatesRequest, opts ...grpc.CallOption) (*ListTemplatesResponse, error)
+	// Retained for backwards compatibility; use ExpireBlueprint instead.
 	ExpireTemplate(ctx context.Context, in *ExpireTemplateRequest, opts ...grpc.CallOption) (*ExpireTemplateResponse, error)
+	CreateBlueprint(ctx context.Context, in *CreateBlueprintRequest, opts ...grpc.CallOption) (*CreateBlueprintResponse, error)
+	// Fetch by spec.name, or create with the supplied parameters if missing.
+	// Existing blueprints are returned unchanged.
+	EnsureBlueprint(ctx context.Context, in *EnsureBlueprintRequest, opts ...grpc.CallOption) (*EnsureBlueprintResponse, error)
+	UpdateBlueprint(ctx context.Context, in *UpdateBlueprintRequest, opts ...grpc.CallOption) (*UpdateBlueprintResponse, error)
+	FetchBlueprint(ctx context.Context, in *FetchBlueprintRequest, opts ...grpc.CallOption) (*FetchBlueprintResponse, error)
+	ListBlueprints(ctx context.Context, in *ListBlueprintsRequest, opts ...grpc.CallOption) (*ListBlueprintsResponse, error)
+	ExpireBlueprint(ctx context.Context, in *ExpireBlueprintRequest, opts ...grpc.CallOption) (*ExpireBlueprintResponse, error)
 	WireImage(ctx context.Context, in *WireImageRequest, opts ...grpc.CallOption) (*WireImageResponse, error)
 	OptimizeImage(ctx context.Context, in *OptimizeImageRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[OptimizeImageResponseChunk], error)
 	ExpireImage(ctx context.Context, in *ExpireImageRequest, opts ...grpc.CallOption) (*ExpireImageResponse, error)
@@ -124,6 +148,16 @@ func (c *devBoxServiceClient) CreateFromTemplate(ctx context.Context, in *Create
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CreateResponse)
 	err := c.cc.Invoke(ctx, DevBoxService_CreateFromTemplate_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *devBoxServiceClient) CreateFromBlueprint(ctx context.Context, in *CreateFromBlueprintRequest, opts ...grpc.CallOption) (*CreateResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateResponse)
+	err := c.cc.Invoke(ctx, DevBoxService_CreateFromBlueprint_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -303,6 +337,66 @@ func (c *devBoxServiceClient) ExpireTemplate(ctx context.Context, in *ExpireTemp
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ExpireTemplateResponse)
 	err := c.cc.Invoke(ctx, DevBoxService_ExpireTemplate_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *devBoxServiceClient) CreateBlueprint(ctx context.Context, in *CreateBlueprintRequest, opts ...grpc.CallOption) (*CreateBlueprintResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateBlueprintResponse)
+	err := c.cc.Invoke(ctx, DevBoxService_CreateBlueprint_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *devBoxServiceClient) EnsureBlueprint(ctx context.Context, in *EnsureBlueprintRequest, opts ...grpc.CallOption) (*EnsureBlueprintResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(EnsureBlueprintResponse)
+	err := c.cc.Invoke(ctx, DevBoxService_EnsureBlueprint_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *devBoxServiceClient) UpdateBlueprint(ctx context.Context, in *UpdateBlueprintRequest, opts ...grpc.CallOption) (*UpdateBlueprintResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UpdateBlueprintResponse)
+	err := c.cc.Invoke(ctx, DevBoxService_UpdateBlueprint_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *devBoxServiceClient) FetchBlueprint(ctx context.Context, in *FetchBlueprintRequest, opts ...grpc.CallOption) (*FetchBlueprintResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FetchBlueprintResponse)
+	err := c.cc.Invoke(ctx, DevBoxService_FetchBlueprint_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *devBoxServiceClient) ListBlueprints(ctx context.Context, in *ListBlueprintsRequest, opts ...grpc.CallOption) (*ListBlueprintsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListBlueprintsResponse)
+	err := c.cc.Invoke(ctx, DevBoxService_ListBlueprints_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *devBoxServiceClient) ExpireBlueprint(ctx context.Context, in *ExpireBlueprintRequest, opts ...grpc.CallOption) (*ExpireBlueprintResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ExpireBlueprintResponse)
+	err := c.cc.Invoke(ctx, DevBoxService_ExpireBlueprint_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -503,7 +597,10 @@ func (c *devBoxServiceClient) Metadata(ctx context.Context, in *MetadataRequest,
 // for forward compatibility.
 type DevBoxServiceServer interface {
 	Create(context.Context, *CreateRequest) (*CreateResponse, error)
+	// Retained for backwards compatibility; use CreateFromBlueprint instead.
 	CreateFromTemplate(context.Context, *CreateFromTemplateRequest) (*CreateResponse, error)
+	CreateFromBlueprint(context.Context, *CreateFromBlueprintRequest) (*CreateResponse, error)
+	// Experimental: this API is not stable and is not ready for production use.
 	CreateFromDevbox(context.Context, *CreateFromDevboxRequest) (*CreateResponse, error)
 	Activate(context.Context, *ActivateRequest) (*ActivateResponse, error)
 	StreamActivate(*ActivateRequest, grpc.ServerStreamingServer[ActivateResponseChunk]) error
@@ -516,11 +613,24 @@ type DevBoxServiceServer interface {
 	ListSnapshots(context.Context, *ListSnapshotsRequest) (*ListSnapshotsResponse, error)
 	AcquireLease(context.Context, *AcquireLeaseRequest) (*AcquireLeaseResponse, error)
 	ReleaseLease(context.Context, *ReleaseLeaseRequest) (*ReleaseLeaseResponse, error)
+	// Retained for backwards compatibility; use CreateBlueprint instead.
 	CreateTemplate(context.Context, *CreateTemplateRequest) (*CreateTemplateResponse, error)
+	// Retained for backwards compatibility; use UpdateBlueprint instead.
 	UpdateTemplate(context.Context, *UpdateTemplateRequest) (*UpdateTemplateResponse, error)
+	// Retained for backwards compatibility; use FetchBlueprint instead.
 	FetchTemplate(context.Context, *FetchTemplateRequest) (*FetchTemplateResponse, error)
+	// Retained for backwards compatibility; use ListBlueprints instead.
 	ListTemplates(context.Context, *ListTemplatesRequest) (*ListTemplatesResponse, error)
+	// Retained for backwards compatibility; use ExpireBlueprint instead.
 	ExpireTemplate(context.Context, *ExpireTemplateRequest) (*ExpireTemplateResponse, error)
+	CreateBlueprint(context.Context, *CreateBlueprintRequest) (*CreateBlueprintResponse, error)
+	// Fetch by spec.name, or create with the supplied parameters if missing.
+	// Existing blueprints are returned unchanged.
+	EnsureBlueprint(context.Context, *EnsureBlueprintRequest) (*EnsureBlueprintResponse, error)
+	UpdateBlueprint(context.Context, *UpdateBlueprintRequest) (*UpdateBlueprintResponse, error)
+	FetchBlueprint(context.Context, *FetchBlueprintRequest) (*FetchBlueprintResponse, error)
+	ListBlueprints(context.Context, *ListBlueprintsRequest) (*ListBlueprintsResponse, error)
+	ExpireBlueprint(context.Context, *ExpireBlueprintRequest) (*ExpireBlueprintResponse, error)
 	WireImage(context.Context, *WireImageRequest) (*WireImageResponse, error)
 	OptimizeImage(*OptimizeImageRequest, grpc.ServerStreamingServer[OptimizeImageResponseChunk]) error
 	ExpireImage(context.Context, *ExpireImageRequest) (*ExpireImageResponse, error)
@@ -554,6 +664,9 @@ func (UnimplementedDevBoxServiceServer) Create(context.Context, *CreateRequest) 
 }
 func (UnimplementedDevBoxServiceServer) CreateFromTemplate(context.Context, *CreateFromTemplateRequest) (*CreateResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateFromTemplate not implemented")
+}
+func (UnimplementedDevBoxServiceServer) CreateFromBlueprint(context.Context, *CreateFromBlueprintRequest) (*CreateResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CreateFromBlueprint not implemented")
 }
 func (UnimplementedDevBoxServiceServer) CreateFromDevbox(context.Context, *CreateFromDevboxRequest) (*CreateResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateFromDevbox not implemented")
@@ -605,6 +718,24 @@ func (UnimplementedDevBoxServiceServer) ListTemplates(context.Context, *ListTemp
 }
 func (UnimplementedDevBoxServiceServer) ExpireTemplate(context.Context, *ExpireTemplateRequest) (*ExpireTemplateResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ExpireTemplate not implemented")
+}
+func (UnimplementedDevBoxServiceServer) CreateBlueprint(context.Context, *CreateBlueprintRequest) (*CreateBlueprintResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CreateBlueprint not implemented")
+}
+func (UnimplementedDevBoxServiceServer) EnsureBlueprint(context.Context, *EnsureBlueprintRequest) (*EnsureBlueprintResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method EnsureBlueprint not implemented")
+}
+func (UnimplementedDevBoxServiceServer) UpdateBlueprint(context.Context, *UpdateBlueprintRequest) (*UpdateBlueprintResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpdateBlueprint not implemented")
+}
+func (UnimplementedDevBoxServiceServer) FetchBlueprint(context.Context, *FetchBlueprintRequest) (*FetchBlueprintResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method FetchBlueprint not implemented")
+}
+func (UnimplementedDevBoxServiceServer) ListBlueprints(context.Context, *ListBlueprintsRequest) (*ListBlueprintsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListBlueprints not implemented")
+}
+func (UnimplementedDevBoxServiceServer) ExpireBlueprint(context.Context, *ExpireBlueprintRequest) (*ExpireBlueprintResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ExpireBlueprint not implemented")
 }
 func (UnimplementedDevBoxServiceServer) WireImage(context.Context, *WireImageRequest) (*WireImageResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method WireImage not implemented")
@@ -713,6 +844,24 @@ func _DevBoxService_CreateFromTemplate_Handler(srv interface{}, ctx context.Cont
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(DevBoxServiceServer).CreateFromTemplate(ctx, req.(*CreateFromTemplateRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _DevBoxService_CreateFromBlueprint_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateFromBlueprintRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DevBoxServiceServer).CreateFromBlueprint(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DevBoxService_CreateFromBlueprint_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DevBoxServiceServer).CreateFromBlueprint(ctx, req.(*CreateFromBlueprintRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1012,6 +1161,114 @@ func _DevBoxService_ExpireTemplate_Handler(srv interface{}, ctx context.Context,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(DevBoxServiceServer).ExpireTemplate(ctx, req.(*ExpireTemplateRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _DevBoxService_CreateBlueprint_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateBlueprintRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DevBoxServiceServer).CreateBlueprint(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DevBoxService_CreateBlueprint_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DevBoxServiceServer).CreateBlueprint(ctx, req.(*CreateBlueprintRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _DevBoxService_EnsureBlueprint_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EnsureBlueprintRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DevBoxServiceServer).EnsureBlueprint(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DevBoxService_EnsureBlueprint_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DevBoxServiceServer).EnsureBlueprint(ctx, req.(*EnsureBlueprintRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _DevBoxService_UpdateBlueprint_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateBlueprintRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DevBoxServiceServer).UpdateBlueprint(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DevBoxService_UpdateBlueprint_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DevBoxServiceServer).UpdateBlueprint(ctx, req.(*UpdateBlueprintRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _DevBoxService_FetchBlueprint_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(FetchBlueprintRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DevBoxServiceServer).FetchBlueprint(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DevBoxService_FetchBlueprint_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DevBoxServiceServer).FetchBlueprint(ctx, req.(*FetchBlueprintRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _DevBoxService_ListBlueprints_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListBlueprintsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DevBoxServiceServer).ListBlueprints(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DevBoxService_ListBlueprints_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DevBoxServiceServer).ListBlueprints(ctx, req.(*ListBlueprintsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _DevBoxService_ExpireBlueprint_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ExpireBlueprintRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DevBoxServiceServer).ExpireBlueprint(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DevBoxService_ExpireBlueprint_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DevBoxServiceServer).ExpireBlueprint(ctx, req.(*ExpireBlueprintRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1349,6 +1606,10 @@ var DevBoxService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _DevBoxService_CreateFromTemplate_Handler,
 		},
 		{
+			MethodName: "CreateFromBlueprint",
+			Handler:    _DevBoxService_CreateFromBlueprint_Handler,
+		},
+		{
 			MethodName: "CreateFromDevbox",
 			Handler:    _DevBoxService_CreateFromDevbox_Handler,
 		},
@@ -1411,6 +1672,30 @@ var DevBoxService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ExpireTemplate",
 			Handler:    _DevBoxService_ExpireTemplate_Handler,
+		},
+		{
+			MethodName: "CreateBlueprint",
+			Handler:    _DevBoxService_CreateBlueprint_Handler,
+		},
+		{
+			MethodName: "EnsureBlueprint",
+			Handler:    _DevBoxService_EnsureBlueprint_Handler,
+		},
+		{
+			MethodName: "UpdateBlueprint",
+			Handler:    _DevBoxService_UpdateBlueprint_Handler,
+		},
+		{
+			MethodName: "FetchBlueprint",
+			Handler:    _DevBoxService_FetchBlueprint_Handler,
+		},
+		{
+			MethodName: "ListBlueprints",
+			Handler:    _DevBoxService_ListBlueprints_Handler,
+		},
+		{
+			MethodName: "ExpireBlueprint",
+			Handler:    _DevBoxService_ExpireBlueprint_Handler,
 		},
 		{
 			MethodName: "WireImage",
