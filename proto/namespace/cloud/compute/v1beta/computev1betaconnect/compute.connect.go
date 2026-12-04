@@ -5,13 +5,14 @@
 package computev1betaconnect
 
 import (
-	connect "connectrpc.com/connect"
 	context "context"
 	errors "errors"
-	emptypb "google.golang.org/protobuf/types/known/emptypb"
-	v1beta "namespacelabs.dev/integrations/proto/namespace/cloud/compute/v1beta"
 	http "net/http"
 	strings "strings"
+
+	connect "connectrpc.com/connect"
+	emptypb "google.golang.org/protobuf/types/known/emptypb"
+	v1beta "namespacelabs.dev/integrations/proto/namespace/cloud/compute/v1beta"
 )
 
 // This is a compile-time assertion to ensure that this generated file and the connect package are
@@ -52,24 +53,24 @@ const (
 	// ComputeServiceDescribeInstanceProcedure is the fully-qualified name of the ComputeService's
 	// DescribeInstance RPC.
 	ComputeServiceDescribeInstanceProcedure = "/namespace.cloud.compute.v1beta.ComputeService/DescribeInstance"
+	// ComputeServiceUpdateInstanceAnnotationsProcedure is the fully-qualified name of the
+	// ComputeService's UpdateInstanceAnnotations RPC.
+	ComputeServiceUpdateInstanceAnnotationsProcedure = "/namespace.cloud.compute.v1beta.ComputeService/UpdateInstanceAnnotations"
 	// ComputeServiceDestroyInstanceProcedure is the fully-qualified name of the ComputeService's
 	// DestroyInstance RPC.
 	ComputeServiceDestroyInstanceProcedure = "/namespace.cloud.compute.v1beta.ComputeService/DestroyInstance"
 	// ComputeServiceListInstancesProcedure is the fully-qualified name of the ComputeService's
 	// ListInstances RPC.
 	ComputeServiceListInstancesProcedure = "/namespace.cloud.compute.v1beta.ComputeService/ListInstances"
-	// ComputeServiceSuspendInstanceProcedure is the fully-qualified name of the ComputeService's
-	// SuspendInstance RPC.
-	ComputeServiceSuspendInstanceProcedure = "/namespace.cloud.compute.v1beta.ComputeService/SuspendInstance"
-	// ComputeServiceWakeInstanceProcedure is the fully-qualified name of the ComputeService's
-	// WakeInstance RPC.
-	ComputeServiceWakeInstanceProcedure = "/namespace.cloud.compute.v1beta.ComputeService/WakeInstance"
 	// ComputeServiceCreateIngressProcedure is the fully-qualified name of the ComputeService's
 	// CreateIngress RPC.
 	ComputeServiceCreateIngressProcedure = "/namespace.cloud.compute.v1beta.ComputeService/CreateIngress"
 	// ComputeServiceListIngressesProcedure is the fully-qualified name of the ComputeService's
 	// ListIngresses RPC.
 	ComputeServiceListIngressesProcedure = "/namespace.cloud.compute.v1beta.ComputeService/ListIngresses"
+	// ComputeServiceDeleteIngressProcedure is the fully-qualified name of the ComputeService's
+	// DeleteIngress RPC.
+	ComputeServiceDeleteIngressProcedure = "/namespace.cloud.compute.v1beta.ComputeService/DeleteIngress"
 	// ComputeServiceGetKubernetesConfigProcedure is the fully-qualified name of the ComputeService's
 	// GetKubernetesConfig RPC.
 	ComputeServiceGetKubernetesConfigProcedure = "/namespace.cloud.compute.v1beta.ComputeService/GetKubernetesConfig"
@@ -85,6 +86,9 @@ const (
 	// ComputeServiceGetVNCConfigProcedure is the fully-qualified name of the ComputeService's
 	// GetVNCConfig RPC.
 	ComputeServiceGetVNCConfigProcedure = "/namespace.cloud.compute.v1beta.ComputeService/GetVNCConfig"
+	// ComputeServiceGetRemoteDesktopConfigProcedure is the fully-qualified name of the ComputeService's
+	// GetRemoteDesktopConfig RPC.
+	ComputeServiceGetRemoteDesktopConfigProcedure = "/namespace.cloud.compute.v1beta.ComputeService/GetRemoteDesktopConfig"
 	// ComputeServiceReleaseUniqueTagProcedure is the fully-qualified name of the ComputeService's
 	// ReleaseUniqueTag RPC.
 	ComputeServiceReleaseUniqueTagProcedure = "/namespace.cloud.compute.v1beta.ComputeService/ReleaseUniqueTag"
@@ -108,17 +112,18 @@ var (
 	computeServiceExtendInstanceMethodDescriptor            = computeServiceServiceDescriptor.Methods().ByName("ExtendInstance")
 	computeServiceStartContainersMethodDescriptor           = computeServiceServiceDescriptor.Methods().ByName("StartContainers")
 	computeServiceDescribeInstanceMethodDescriptor          = computeServiceServiceDescriptor.Methods().ByName("DescribeInstance")
+	computeServiceUpdateInstanceAnnotationsMethodDescriptor = computeServiceServiceDescriptor.Methods().ByName("UpdateInstanceAnnotations")
 	computeServiceDestroyInstanceMethodDescriptor           = computeServiceServiceDescriptor.Methods().ByName("DestroyInstance")
 	computeServiceListInstancesMethodDescriptor             = computeServiceServiceDescriptor.Methods().ByName("ListInstances")
-	computeServiceSuspendInstanceMethodDescriptor           = computeServiceServiceDescriptor.Methods().ByName("SuspendInstance")
-	computeServiceWakeInstanceMethodDescriptor              = computeServiceServiceDescriptor.Methods().ByName("WakeInstance")
 	computeServiceCreateIngressMethodDescriptor             = computeServiceServiceDescriptor.Methods().ByName("CreateIngress")
 	computeServiceListIngressesMethodDescriptor             = computeServiceServiceDescriptor.Methods().ByName("ListIngresses")
+	computeServiceDeleteIngressMethodDescriptor             = computeServiceServiceDescriptor.Methods().ByName("DeleteIngress")
 	computeServiceGetKubernetesConfigMethodDescriptor       = computeServiceServiceDescriptor.Methods().ByName("GetKubernetesConfig")
 	computeServiceGetInstanceMetricsMethodDescriptor        = computeServiceServiceDescriptor.Methods().ByName("GetInstanceMetrics")
 	computeServiceGetNetworkConfigurationMethodDescriptor   = computeServiceServiceDescriptor.Methods().ByName("GetNetworkConfiguration")
 	computeServiceGetSSHConfigMethodDescriptor              = computeServiceServiceDescriptor.Methods().ByName("GetSSHConfig")
 	computeServiceGetVNCConfigMethodDescriptor              = computeServiceServiceDescriptor.Methods().ByName("GetVNCConfig")
+	computeServiceGetRemoteDesktopConfigMethodDescriptor    = computeServiceServiceDescriptor.Methods().ByName("GetRemoteDesktopConfig")
 	computeServiceReleaseUniqueTagMethodDescriptor          = computeServiceServiceDescriptor.Methods().ByName("ReleaseUniqueTag")
 	computeServiceOptimizeImageMethodDescriptor             = computeServiceServiceDescriptor.Methods().ByName("OptimizeImage")
 	computeServiceWaitOptimizeImageMethodDescriptor         = computeServiceServiceDescriptor.Methods().ByName("WaitOptimizeImage")
@@ -210,6 +215,20 @@ type ComputeServiceClient interface {
 	// ### Errors
 	// - If the instance does not exist, a `NotFound` status is returned.
 	DescribeInstance(context.Context, *connect.Request[v1beta.DescribeInstanceRequest]) (*connect.Response[v1beta.DescribeInstanceResponse], error)
+	// Atomically applies user annotation operations in order without restarting the instance.
+	// Annotations are descriptive metadata, separate from labels and attachments;
+	// they are not used for policy matching or workload identity claims.
+	// Updates are rejected once the instance is shutting down, being destroyed,
+	// terminated, or has failed. Existing annotations remain readable after termination.
+	//
+	// Updated annotations are returned by DescribeInstance and ListInstances and can
+	// be queried using ListInstances.annotation_filter, including after termination.
+	// Requires the instance/update_annotations permission for this instance.
+	//
+	// Returns NotFound if the instance does not exist, or InvalidArgument for
+	// invalid annotations, operation types, or operation payloads.
+	// Returns FailedPrecondition if the instance is terminating or has terminated.
+	UpdateInstanceAnnotations(context.Context, *connect.Request[v1beta.UpdateInstanceAnnotationsRequest]) (*connect.Response[v1beta.UpdateInstanceAnnotationsResponse], error)
 	// Destroys a previously created instance.
 	//
 	// ### Errors
@@ -217,21 +236,6 @@ type ComputeServiceClient interface {
 	DestroyInstance(context.Context, *connect.Request[v1beta.DestroyInstanceRequest]) (*connect.Response[emptypb.Empty], error)
 	// Returns a list of all instances that match the specified filter.
 	ListInstances(context.Context, *connect.Request[v1beta.ListInstancesRequest]) (*connect.Response[v1beta.ListInstancesResponse], error)
-	// Request that the specified instance be suspended, i.e. it's execution is
-	// stopped and RAM and disks snapshotted in a way that can be restored
-	// without the instance being restarted.
-	//
-	// See WakeInstance for the counterpart.
-	//
-	// ### Errors
-	// - If the instance does not exist, a `NotFound` status is returned.
-	SuspendInstance(context.Context, *connect.Request[v1beta.SuspendInstanceRequest]) (*connect.Response[emptypb.Empty], error)
-	// Wakes up a suspended instance. Is a no-op if it is already running.
-	//
-	// ### Errors
-	// - If the instance does not exist, a `NotFound` status is returned.
-	// - If the instance is not suspended, an `FailedPrecondition` status is returned.
-	WakeInstance(context.Context, *connect.Request[v1beta.WakeInstanceRequest]) (*connect.Response[emptypb.Empty], error)
 	// Exposes a backend within the instance to the public internet. Typically
 	// used to serve public HTTPS-termination ingress that is backed by a
 	// container running inside the instance.
@@ -250,6 +254,13 @@ type ComputeServiceClient interface {
 	//   - If the instance is already terminated, a `FailedPrecondition`
 	//     status is returned.
 	ListIngresses(context.Context, *connect.Request[v1beta.ListIngressesRequest]) (*connect.Response[v1beta.ListIngressesResponse], error)
+	// Removes a previously created ingress from the instance.
+	//
+	// ### Errors
+	//   - If the instance or ingress does not exist, a `NotFound` status is returned.
+	//   - If the instance is already terminated, or the ingress is managed
+	//     declaratively, a `FailedPrecondition` status is returned.
+	DeleteIngress(context.Context, *connect.Request[v1beta.DeleteIngressRequest]) (*connect.Response[emptypb.Empty], error)
 	// Returns a configuration that can be used by `kubectl` to access
 	// Kubernetes inside the specified instance.
 	//
@@ -281,6 +292,13 @@ type ComputeServiceClient interface {
 	// - If the instance does not exist, a `NotFound` status is returned.
 	// - If the instance does not expose a VNC service, a `FailedPrecondition` status is returned.
 	GetVNCConfig(context.Context, *connect.Request[v1beta.GetVNCConfigRequest]) (*connect.Response[v1beta.GetVNCConfigResponse], error)
+	// Returns configurations that can be used to access the instance's remote display using VNC or RDP.
+	// The caller's authentication token must also grant access to the instance ingress when connecting to the returned endpoints.
+	//
+	// ### Errors
+	// - If the instance does not exist, a `NotFound` status is returned.
+	// - If the instance does not expose a VNC or RDP service, a `FailedPrecondition` status is returned.
+	GetRemoteDesktopConfig(context.Context, *connect.Request[v1beta.GetRemoteDesktopConfigRequest]) (*connect.Response[v1beta.GetRemoteDesktopConfigResponse], error)
 	// Release the currently associated instance ID from a unique tag.
 	//
 	// Tags are only unique per region. Make sure to select the correct ComputeService endpoint.
@@ -347,6 +365,12 @@ func NewComputeServiceClient(httpClient connect.HTTPClient, baseURL string, opts
 			connect.WithSchema(computeServiceDescribeInstanceMethodDescriptor),
 			connect.WithClientOptions(opts...),
 		),
+		updateInstanceAnnotations: connect.NewClient[v1beta.UpdateInstanceAnnotationsRequest, v1beta.UpdateInstanceAnnotationsResponse](
+			httpClient,
+			baseURL+ComputeServiceUpdateInstanceAnnotationsProcedure,
+			connect.WithSchema(computeServiceUpdateInstanceAnnotationsMethodDescriptor),
+			connect.WithClientOptions(opts...),
+		),
 		destroyInstance: connect.NewClient[v1beta.DestroyInstanceRequest, emptypb.Empty](
 			httpClient,
 			baseURL+ComputeServiceDestroyInstanceProcedure,
@@ -359,18 +383,6 @@ func NewComputeServiceClient(httpClient connect.HTTPClient, baseURL string, opts
 			connect.WithSchema(computeServiceListInstancesMethodDescriptor),
 			connect.WithClientOptions(opts...),
 		),
-		suspendInstance: connect.NewClient[v1beta.SuspendInstanceRequest, emptypb.Empty](
-			httpClient,
-			baseURL+ComputeServiceSuspendInstanceProcedure,
-			connect.WithSchema(computeServiceSuspendInstanceMethodDescriptor),
-			connect.WithClientOptions(opts...),
-		),
-		wakeInstance: connect.NewClient[v1beta.WakeInstanceRequest, emptypb.Empty](
-			httpClient,
-			baseURL+ComputeServiceWakeInstanceProcedure,
-			connect.WithSchema(computeServiceWakeInstanceMethodDescriptor),
-			connect.WithClientOptions(opts...),
-		),
 		createIngress: connect.NewClient[v1beta.CreateIngressRequest, v1beta.CreateIngressResponse](
 			httpClient,
 			baseURL+ComputeServiceCreateIngressProcedure,
@@ -381,6 +393,12 @@ func NewComputeServiceClient(httpClient connect.HTTPClient, baseURL string, opts
 			httpClient,
 			baseURL+ComputeServiceListIngressesProcedure,
 			connect.WithSchema(computeServiceListIngressesMethodDescriptor),
+			connect.WithClientOptions(opts...),
+		),
+		deleteIngress: connect.NewClient[v1beta.DeleteIngressRequest, emptypb.Empty](
+			httpClient,
+			baseURL+ComputeServiceDeleteIngressProcedure,
+			connect.WithSchema(computeServiceDeleteIngressMethodDescriptor),
 			connect.WithClientOptions(opts...),
 		),
 		getKubernetesConfig: connect.NewClient[v1beta.GetKubernetesConfigRequest, v1beta.GetKubernetesConfigResponse](
@@ -411,6 +429,12 @@ func NewComputeServiceClient(httpClient connect.HTTPClient, baseURL string, opts
 			httpClient,
 			baseURL+ComputeServiceGetVNCConfigProcedure,
 			connect.WithSchema(computeServiceGetVNCConfigMethodDescriptor),
+			connect.WithClientOptions(opts...),
+		),
+		getRemoteDesktopConfig: connect.NewClient[v1beta.GetRemoteDesktopConfigRequest, v1beta.GetRemoteDesktopConfigResponse](
+			httpClient,
+			baseURL+ComputeServiceGetRemoteDesktopConfigProcedure,
+			connect.WithSchema(computeServiceGetRemoteDesktopConfigMethodDescriptor),
 			connect.WithClientOptions(opts...),
 		),
 		releaseUniqueTag: connect.NewClient[v1beta.ReleaseUniqueTagRequest, v1beta.ReleaseUniqueTagResponse](
@@ -448,17 +472,18 @@ type computeServiceClient struct {
 	extendInstance            *connect.Client[v1beta.ExtendInstanceRequest, v1beta.ExtendInstanceResponse]
 	startContainers           *connect.Client[v1beta.StartContainersRequest, v1beta.StartContainersResponse]
 	describeInstance          *connect.Client[v1beta.DescribeInstanceRequest, v1beta.DescribeInstanceResponse]
+	updateInstanceAnnotations *connect.Client[v1beta.UpdateInstanceAnnotationsRequest, v1beta.UpdateInstanceAnnotationsResponse]
 	destroyInstance           *connect.Client[v1beta.DestroyInstanceRequest, emptypb.Empty]
 	listInstances             *connect.Client[v1beta.ListInstancesRequest, v1beta.ListInstancesResponse]
-	suspendInstance           *connect.Client[v1beta.SuspendInstanceRequest, emptypb.Empty]
-	wakeInstance              *connect.Client[v1beta.WakeInstanceRequest, emptypb.Empty]
 	createIngress             *connect.Client[v1beta.CreateIngressRequest, v1beta.CreateIngressResponse]
 	listIngresses             *connect.Client[v1beta.ListIngressesRequest, v1beta.ListIngressesResponse]
+	deleteIngress             *connect.Client[v1beta.DeleteIngressRequest, emptypb.Empty]
 	getKubernetesConfig       *connect.Client[v1beta.GetKubernetesConfigRequest, v1beta.GetKubernetesConfigResponse]
 	getInstanceMetrics        *connect.Client[v1beta.GetInstanceMetricsRequest, v1beta.GetInstanceMetricsResponse]
 	getNetworkConfiguration   *connect.Client[v1beta.GetNetworkConfigurationRequest, v1beta.GetNetworkConfigurationResponse]
 	getSSHConfig              *connect.Client[v1beta.GetSSHConfigRequest, v1beta.GetSSHConfigResponse]
 	getVNCConfig              *connect.Client[v1beta.GetVNCConfigRequest, v1beta.GetVNCConfigResponse]
+	getRemoteDesktopConfig    *connect.Client[v1beta.GetRemoteDesktopConfigRequest, v1beta.GetRemoteDesktopConfigResponse]
 	releaseUniqueTag          *connect.Client[v1beta.ReleaseUniqueTagRequest, v1beta.ReleaseUniqueTagResponse]
 	optimizeImage             *connect.Client[v1beta.OptimizeImageRequest, v1beta.OptimizeImageProgress]
 	waitOptimizeImage         *connect.Client[v1beta.WaitOptimizeImageRequest, v1beta.OptimizeImageProgress]
@@ -495,6 +520,12 @@ func (c *computeServiceClient) DescribeInstance(ctx context.Context, req *connec
 	return c.describeInstance.CallUnary(ctx, req)
 }
 
+// UpdateInstanceAnnotations calls
+// namespace.cloud.compute.v1beta.ComputeService.UpdateInstanceAnnotations.
+func (c *computeServiceClient) UpdateInstanceAnnotations(ctx context.Context, req *connect.Request[v1beta.UpdateInstanceAnnotationsRequest]) (*connect.Response[v1beta.UpdateInstanceAnnotationsResponse], error) {
+	return c.updateInstanceAnnotations.CallUnary(ctx, req)
+}
+
 // DestroyInstance calls namespace.cloud.compute.v1beta.ComputeService.DestroyInstance.
 func (c *computeServiceClient) DestroyInstance(ctx context.Context, req *connect.Request[v1beta.DestroyInstanceRequest]) (*connect.Response[emptypb.Empty], error) {
 	return c.destroyInstance.CallUnary(ctx, req)
@@ -505,16 +536,6 @@ func (c *computeServiceClient) ListInstances(ctx context.Context, req *connect.R
 	return c.listInstances.CallUnary(ctx, req)
 }
 
-// SuspendInstance calls namespace.cloud.compute.v1beta.ComputeService.SuspendInstance.
-func (c *computeServiceClient) SuspendInstance(ctx context.Context, req *connect.Request[v1beta.SuspendInstanceRequest]) (*connect.Response[emptypb.Empty], error) {
-	return c.suspendInstance.CallUnary(ctx, req)
-}
-
-// WakeInstance calls namespace.cloud.compute.v1beta.ComputeService.WakeInstance.
-func (c *computeServiceClient) WakeInstance(ctx context.Context, req *connect.Request[v1beta.WakeInstanceRequest]) (*connect.Response[emptypb.Empty], error) {
-	return c.wakeInstance.CallUnary(ctx, req)
-}
-
 // CreateIngress calls namespace.cloud.compute.v1beta.ComputeService.CreateIngress.
 func (c *computeServiceClient) CreateIngress(ctx context.Context, req *connect.Request[v1beta.CreateIngressRequest]) (*connect.Response[v1beta.CreateIngressResponse], error) {
 	return c.createIngress.CallUnary(ctx, req)
@@ -523,6 +544,11 @@ func (c *computeServiceClient) CreateIngress(ctx context.Context, req *connect.R
 // ListIngresses calls namespace.cloud.compute.v1beta.ComputeService.ListIngresses.
 func (c *computeServiceClient) ListIngresses(ctx context.Context, req *connect.Request[v1beta.ListIngressesRequest]) (*connect.Response[v1beta.ListIngressesResponse], error) {
 	return c.listIngresses.CallUnary(ctx, req)
+}
+
+// DeleteIngress calls namespace.cloud.compute.v1beta.ComputeService.DeleteIngress.
+func (c *computeServiceClient) DeleteIngress(ctx context.Context, req *connect.Request[v1beta.DeleteIngressRequest]) (*connect.Response[emptypb.Empty], error) {
+	return c.deleteIngress.CallUnary(ctx, req)
 }
 
 // GetKubernetesConfig calls namespace.cloud.compute.v1beta.ComputeService.GetKubernetesConfig.
@@ -549,6 +575,12 @@ func (c *computeServiceClient) GetSSHConfig(ctx context.Context, req *connect.Re
 // GetVNCConfig calls namespace.cloud.compute.v1beta.ComputeService.GetVNCConfig.
 func (c *computeServiceClient) GetVNCConfig(ctx context.Context, req *connect.Request[v1beta.GetVNCConfigRequest]) (*connect.Response[v1beta.GetVNCConfigResponse], error) {
 	return c.getVNCConfig.CallUnary(ctx, req)
+}
+
+// GetRemoteDesktopConfig calls
+// namespace.cloud.compute.v1beta.ComputeService.GetRemoteDesktopConfig.
+func (c *computeServiceClient) GetRemoteDesktopConfig(ctx context.Context, req *connect.Request[v1beta.GetRemoteDesktopConfigRequest]) (*connect.Response[v1beta.GetRemoteDesktopConfigResponse], error) {
+	return c.getRemoteDesktopConfig.CallUnary(ctx, req)
 }
 
 // ReleaseUniqueTag calls namespace.cloud.compute.v1beta.ComputeService.ReleaseUniqueTag.
@@ -658,6 +690,20 @@ type ComputeServiceHandler interface {
 	// ### Errors
 	// - If the instance does not exist, a `NotFound` status is returned.
 	DescribeInstance(context.Context, *connect.Request[v1beta.DescribeInstanceRequest]) (*connect.Response[v1beta.DescribeInstanceResponse], error)
+	// Atomically applies user annotation operations in order without restarting the instance.
+	// Annotations are descriptive metadata, separate from labels and attachments;
+	// they are not used for policy matching or workload identity claims.
+	// Updates are rejected once the instance is shutting down, being destroyed,
+	// terminated, or has failed. Existing annotations remain readable after termination.
+	//
+	// Updated annotations are returned by DescribeInstance and ListInstances and can
+	// be queried using ListInstances.annotation_filter, including after termination.
+	// Requires the instance/update_annotations permission for this instance.
+	//
+	// Returns NotFound if the instance does not exist, or InvalidArgument for
+	// invalid annotations, operation types, or operation payloads.
+	// Returns FailedPrecondition if the instance is terminating or has terminated.
+	UpdateInstanceAnnotations(context.Context, *connect.Request[v1beta.UpdateInstanceAnnotationsRequest]) (*connect.Response[v1beta.UpdateInstanceAnnotationsResponse], error)
 	// Destroys a previously created instance.
 	//
 	// ### Errors
@@ -665,21 +711,6 @@ type ComputeServiceHandler interface {
 	DestroyInstance(context.Context, *connect.Request[v1beta.DestroyInstanceRequest]) (*connect.Response[emptypb.Empty], error)
 	// Returns a list of all instances that match the specified filter.
 	ListInstances(context.Context, *connect.Request[v1beta.ListInstancesRequest]) (*connect.Response[v1beta.ListInstancesResponse], error)
-	// Request that the specified instance be suspended, i.e. it's execution is
-	// stopped and RAM and disks snapshotted in a way that can be restored
-	// without the instance being restarted.
-	//
-	// See WakeInstance for the counterpart.
-	//
-	// ### Errors
-	// - If the instance does not exist, a `NotFound` status is returned.
-	SuspendInstance(context.Context, *connect.Request[v1beta.SuspendInstanceRequest]) (*connect.Response[emptypb.Empty], error)
-	// Wakes up a suspended instance. Is a no-op if it is already running.
-	//
-	// ### Errors
-	// - If the instance does not exist, a `NotFound` status is returned.
-	// - If the instance is not suspended, an `FailedPrecondition` status is returned.
-	WakeInstance(context.Context, *connect.Request[v1beta.WakeInstanceRequest]) (*connect.Response[emptypb.Empty], error)
 	// Exposes a backend within the instance to the public internet. Typically
 	// used to serve public HTTPS-termination ingress that is backed by a
 	// container running inside the instance.
@@ -698,6 +729,13 @@ type ComputeServiceHandler interface {
 	//   - If the instance is already terminated, a `FailedPrecondition`
 	//     status is returned.
 	ListIngresses(context.Context, *connect.Request[v1beta.ListIngressesRequest]) (*connect.Response[v1beta.ListIngressesResponse], error)
+	// Removes a previously created ingress from the instance.
+	//
+	// ### Errors
+	//   - If the instance or ingress does not exist, a `NotFound` status is returned.
+	//   - If the instance is already terminated, or the ingress is managed
+	//     declaratively, a `FailedPrecondition` status is returned.
+	DeleteIngress(context.Context, *connect.Request[v1beta.DeleteIngressRequest]) (*connect.Response[emptypb.Empty], error)
 	// Returns a configuration that can be used by `kubectl` to access
 	// Kubernetes inside the specified instance.
 	//
@@ -729,6 +767,13 @@ type ComputeServiceHandler interface {
 	// - If the instance does not exist, a `NotFound` status is returned.
 	// - If the instance does not expose a VNC service, a `FailedPrecondition` status is returned.
 	GetVNCConfig(context.Context, *connect.Request[v1beta.GetVNCConfigRequest]) (*connect.Response[v1beta.GetVNCConfigResponse], error)
+	// Returns configurations that can be used to access the instance's remote display using VNC or RDP.
+	// The caller's authentication token must also grant access to the instance ingress when connecting to the returned endpoints.
+	//
+	// ### Errors
+	// - If the instance does not exist, a `NotFound` status is returned.
+	// - If the instance does not expose a VNC or RDP service, a `FailedPrecondition` status is returned.
+	GetRemoteDesktopConfig(context.Context, *connect.Request[v1beta.GetRemoteDesktopConfigRequest]) (*connect.Response[v1beta.GetRemoteDesktopConfigResponse], error)
 	// Release the currently associated instance ID from a unique tag.
 	//
 	// Tags are only unique per region. Make sure to select the correct ComputeService endpoint.
@@ -791,6 +836,12 @@ func NewComputeServiceHandler(svc ComputeServiceHandler, opts ...connect.Handler
 		connect.WithSchema(computeServiceDescribeInstanceMethodDescriptor),
 		connect.WithHandlerOptions(opts...),
 	)
+	computeServiceUpdateInstanceAnnotationsHandler := connect.NewUnaryHandler(
+		ComputeServiceUpdateInstanceAnnotationsProcedure,
+		svc.UpdateInstanceAnnotations,
+		connect.WithSchema(computeServiceUpdateInstanceAnnotationsMethodDescriptor),
+		connect.WithHandlerOptions(opts...),
+	)
 	computeServiceDestroyInstanceHandler := connect.NewUnaryHandler(
 		ComputeServiceDestroyInstanceProcedure,
 		svc.DestroyInstance,
@@ -803,18 +854,6 @@ func NewComputeServiceHandler(svc ComputeServiceHandler, opts ...connect.Handler
 		connect.WithSchema(computeServiceListInstancesMethodDescriptor),
 		connect.WithHandlerOptions(opts...),
 	)
-	computeServiceSuspendInstanceHandler := connect.NewUnaryHandler(
-		ComputeServiceSuspendInstanceProcedure,
-		svc.SuspendInstance,
-		connect.WithSchema(computeServiceSuspendInstanceMethodDescriptor),
-		connect.WithHandlerOptions(opts...),
-	)
-	computeServiceWakeInstanceHandler := connect.NewUnaryHandler(
-		ComputeServiceWakeInstanceProcedure,
-		svc.WakeInstance,
-		connect.WithSchema(computeServiceWakeInstanceMethodDescriptor),
-		connect.WithHandlerOptions(opts...),
-	)
 	computeServiceCreateIngressHandler := connect.NewUnaryHandler(
 		ComputeServiceCreateIngressProcedure,
 		svc.CreateIngress,
@@ -825,6 +864,12 @@ func NewComputeServiceHandler(svc ComputeServiceHandler, opts ...connect.Handler
 		ComputeServiceListIngressesProcedure,
 		svc.ListIngresses,
 		connect.WithSchema(computeServiceListIngressesMethodDescriptor),
+		connect.WithHandlerOptions(opts...),
+	)
+	computeServiceDeleteIngressHandler := connect.NewUnaryHandler(
+		ComputeServiceDeleteIngressProcedure,
+		svc.DeleteIngress,
+		connect.WithSchema(computeServiceDeleteIngressMethodDescriptor),
 		connect.WithHandlerOptions(opts...),
 	)
 	computeServiceGetKubernetesConfigHandler := connect.NewUnaryHandler(
@@ -855,6 +900,12 @@ func NewComputeServiceHandler(svc ComputeServiceHandler, opts ...connect.Handler
 		ComputeServiceGetVNCConfigProcedure,
 		svc.GetVNCConfig,
 		connect.WithSchema(computeServiceGetVNCConfigMethodDescriptor),
+		connect.WithHandlerOptions(opts...),
+	)
+	computeServiceGetRemoteDesktopConfigHandler := connect.NewUnaryHandler(
+		ComputeServiceGetRemoteDesktopConfigProcedure,
+		svc.GetRemoteDesktopConfig,
+		connect.WithSchema(computeServiceGetRemoteDesktopConfigMethodDescriptor),
 		connect.WithHandlerOptions(opts...),
 	)
 	computeServiceReleaseUniqueTagHandler := connect.NewUnaryHandler(
@@ -895,18 +946,18 @@ func NewComputeServiceHandler(svc ComputeServiceHandler, opts ...connect.Handler
 			computeServiceStartContainersHandler.ServeHTTP(w, r)
 		case ComputeServiceDescribeInstanceProcedure:
 			computeServiceDescribeInstanceHandler.ServeHTTP(w, r)
+		case ComputeServiceUpdateInstanceAnnotationsProcedure:
+			computeServiceUpdateInstanceAnnotationsHandler.ServeHTTP(w, r)
 		case ComputeServiceDestroyInstanceProcedure:
 			computeServiceDestroyInstanceHandler.ServeHTTP(w, r)
 		case ComputeServiceListInstancesProcedure:
 			computeServiceListInstancesHandler.ServeHTTP(w, r)
-		case ComputeServiceSuspendInstanceProcedure:
-			computeServiceSuspendInstanceHandler.ServeHTTP(w, r)
-		case ComputeServiceWakeInstanceProcedure:
-			computeServiceWakeInstanceHandler.ServeHTTP(w, r)
 		case ComputeServiceCreateIngressProcedure:
 			computeServiceCreateIngressHandler.ServeHTTP(w, r)
 		case ComputeServiceListIngressesProcedure:
 			computeServiceListIngressesHandler.ServeHTTP(w, r)
+		case ComputeServiceDeleteIngressProcedure:
+			computeServiceDeleteIngressHandler.ServeHTTP(w, r)
 		case ComputeServiceGetKubernetesConfigProcedure:
 			computeServiceGetKubernetesConfigHandler.ServeHTTP(w, r)
 		case ComputeServiceGetInstanceMetricsProcedure:
@@ -917,6 +968,8 @@ func NewComputeServiceHandler(svc ComputeServiceHandler, opts ...connect.Handler
 			computeServiceGetSSHConfigHandler.ServeHTTP(w, r)
 		case ComputeServiceGetVNCConfigProcedure:
 			computeServiceGetVNCConfigHandler.ServeHTTP(w, r)
+		case ComputeServiceGetRemoteDesktopConfigProcedure:
+			computeServiceGetRemoteDesktopConfigHandler.ServeHTTP(w, r)
 		case ComputeServiceReleaseUniqueTagProcedure:
 			computeServiceReleaseUniqueTagHandler.ServeHTTP(w, r)
 		case ComputeServiceOptimizeImageProcedure:
@@ -958,6 +1011,10 @@ func (UnimplementedComputeServiceHandler) DescribeInstance(context.Context, *con
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("namespace.cloud.compute.v1beta.ComputeService.DescribeInstance is not implemented"))
 }
 
+func (UnimplementedComputeServiceHandler) UpdateInstanceAnnotations(context.Context, *connect.Request[v1beta.UpdateInstanceAnnotationsRequest]) (*connect.Response[v1beta.UpdateInstanceAnnotationsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("namespace.cloud.compute.v1beta.ComputeService.UpdateInstanceAnnotations is not implemented"))
+}
+
 func (UnimplementedComputeServiceHandler) DestroyInstance(context.Context, *connect.Request[v1beta.DestroyInstanceRequest]) (*connect.Response[emptypb.Empty], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("namespace.cloud.compute.v1beta.ComputeService.DestroyInstance is not implemented"))
 }
@@ -966,20 +1023,16 @@ func (UnimplementedComputeServiceHandler) ListInstances(context.Context, *connec
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("namespace.cloud.compute.v1beta.ComputeService.ListInstances is not implemented"))
 }
 
-func (UnimplementedComputeServiceHandler) SuspendInstance(context.Context, *connect.Request[v1beta.SuspendInstanceRequest]) (*connect.Response[emptypb.Empty], error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("namespace.cloud.compute.v1beta.ComputeService.SuspendInstance is not implemented"))
-}
-
-func (UnimplementedComputeServiceHandler) WakeInstance(context.Context, *connect.Request[v1beta.WakeInstanceRequest]) (*connect.Response[emptypb.Empty], error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("namespace.cloud.compute.v1beta.ComputeService.WakeInstance is not implemented"))
-}
-
 func (UnimplementedComputeServiceHandler) CreateIngress(context.Context, *connect.Request[v1beta.CreateIngressRequest]) (*connect.Response[v1beta.CreateIngressResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("namespace.cloud.compute.v1beta.ComputeService.CreateIngress is not implemented"))
 }
 
 func (UnimplementedComputeServiceHandler) ListIngresses(context.Context, *connect.Request[v1beta.ListIngressesRequest]) (*connect.Response[v1beta.ListIngressesResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("namespace.cloud.compute.v1beta.ComputeService.ListIngresses is not implemented"))
+}
+
+func (UnimplementedComputeServiceHandler) DeleteIngress(context.Context, *connect.Request[v1beta.DeleteIngressRequest]) (*connect.Response[emptypb.Empty], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("namespace.cloud.compute.v1beta.ComputeService.DeleteIngress is not implemented"))
 }
 
 func (UnimplementedComputeServiceHandler) GetKubernetesConfig(context.Context, *connect.Request[v1beta.GetKubernetesConfigRequest]) (*connect.Response[v1beta.GetKubernetesConfigResponse], error) {
@@ -1000,6 +1053,10 @@ func (UnimplementedComputeServiceHandler) GetSSHConfig(context.Context, *connect
 
 func (UnimplementedComputeServiceHandler) GetVNCConfig(context.Context, *connect.Request[v1beta.GetVNCConfigRequest]) (*connect.Response[v1beta.GetVNCConfigResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("namespace.cloud.compute.v1beta.ComputeService.GetVNCConfig is not implemented"))
+}
+
+func (UnimplementedComputeServiceHandler) GetRemoteDesktopConfig(context.Context, *connect.Request[v1beta.GetRemoteDesktopConfigRequest]) (*connect.Response[v1beta.GetRemoteDesktopConfigResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("namespace.cloud.compute.v1beta.ComputeService.GetRemoteDesktopConfig is not implemented"))
 }
 
 func (UnimplementedComputeServiceHandler) ReleaseUniqueTag(context.Context, *connect.Request[v1beta.ReleaseUniqueTagRequest]) (*connect.Response[v1beta.ReleaseUniqueTagResponse], error) {

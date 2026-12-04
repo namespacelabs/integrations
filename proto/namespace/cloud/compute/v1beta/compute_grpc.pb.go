@@ -8,6 +8,7 @@ package computev1beta
 
 import (
 	context "context"
+
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
@@ -26,17 +27,18 @@ const (
 	ComputeService_ExtendInstance_FullMethodName            = "/namespace.cloud.compute.v1beta.ComputeService/ExtendInstance"
 	ComputeService_StartContainers_FullMethodName           = "/namespace.cloud.compute.v1beta.ComputeService/StartContainers"
 	ComputeService_DescribeInstance_FullMethodName          = "/namespace.cloud.compute.v1beta.ComputeService/DescribeInstance"
+	ComputeService_UpdateInstanceAnnotations_FullMethodName = "/namespace.cloud.compute.v1beta.ComputeService/UpdateInstanceAnnotations"
 	ComputeService_DestroyInstance_FullMethodName           = "/namespace.cloud.compute.v1beta.ComputeService/DestroyInstance"
 	ComputeService_ListInstances_FullMethodName             = "/namespace.cloud.compute.v1beta.ComputeService/ListInstances"
-	ComputeService_SuspendInstance_FullMethodName           = "/namespace.cloud.compute.v1beta.ComputeService/SuspendInstance"
-	ComputeService_WakeInstance_FullMethodName              = "/namespace.cloud.compute.v1beta.ComputeService/WakeInstance"
 	ComputeService_CreateIngress_FullMethodName             = "/namespace.cloud.compute.v1beta.ComputeService/CreateIngress"
 	ComputeService_ListIngresses_FullMethodName             = "/namespace.cloud.compute.v1beta.ComputeService/ListIngresses"
+	ComputeService_DeleteIngress_FullMethodName             = "/namespace.cloud.compute.v1beta.ComputeService/DeleteIngress"
 	ComputeService_GetKubernetesConfig_FullMethodName       = "/namespace.cloud.compute.v1beta.ComputeService/GetKubernetesConfig"
 	ComputeService_GetInstanceMetrics_FullMethodName        = "/namespace.cloud.compute.v1beta.ComputeService/GetInstanceMetrics"
 	ComputeService_GetNetworkConfiguration_FullMethodName   = "/namespace.cloud.compute.v1beta.ComputeService/GetNetworkConfiguration"
 	ComputeService_GetSSHConfig_FullMethodName              = "/namespace.cloud.compute.v1beta.ComputeService/GetSSHConfig"
 	ComputeService_GetVNCConfig_FullMethodName              = "/namespace.cloud.compute.v1beta.ComputeService/GetVNCConfig"
+	ComputeService_GetRemoteDesktopConfig_FullMethodName    = "/namespace.cloud.compute.v1beta.ComputeService/GetRemoteDesktopConfig"
 	ComputeService_ReleaseUniqueTag_FullMethodName          = "/namespace.cloud.compute.v1beta.ComputeService/ReleaseUniqueTag"
 	ComputeService_OptimizeImage_FullMethodName             = "/namespace.cloud.compute.v1beta.ComputeService/OptimizeImage"
 	ComputeService_WaitOptimizeImage_FullMethodName         = "/namespace.cloud.compute.v1beta.ComputeService/WaitOptimizeImage"
@@ -214,6 +216,20 @@ type ComputeServiceClient interface {
 	// ### Errors
 	// - If the instance does not exist, a `NotFound` status is returned.
 	DescribeInstance(ctx context.Context, in *DescribeInstanceRequest, opts ...grpc.CallOption) (*DescribeInstanceResponse, error)
+	// Atomically applies user annotation operations in order without restarting the instance.
+	// Annotations are descriptive metadata, separate from labels and attachments;
+	// they are not used for policy matching or workload identity claims.
+	// Updates are rejected once the instance is shutting down, being destroyed,
+	// terminated, or has failed. Existing annotations remain readable after termination.
+	//
+	// Updated annotations are returned by DescribeInstance and ListInstances and can
+	// be queried using ListInstances.annotation_filter, including after termination.
+	// Requires the instance/update_annotations permission for this instance.
+	//
+	// Returns NotFound if the instance does not exist, or InvalidArgument for
+	// invalid annotations, operation types, or operation payloads.
+	// Returns FailedPrecondition if the instance is terminating or has terminated.
+	UpdateInstanceAnnotations(ctx context.Context, in *UpdateInstanceAnnotationsRequest, opts ...grpc.CallOption) (*UpdateInstanceAnnotationsResponse, error)
 	// Destroys a previously created instance.
 	//
 	// ### Errors
@@ -221,21 +237,6 @@ type ComputeServiceClient interface {
 	DestroyInstance(ctx context.Context, in *DestroyInstanceRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	// Returns a list of all instances that match the specified filter.
 	ListInstances(ctx context.Context, in *ListInstancesRequest, opts ...grpc.CallOption) (*ListInstancesResponse, error)
-	// Request that the specified instance be suspended, i.e. it's execution is
-	// stopped and RAM and disks snapshotted in a way that can be restored
-	// without the instance being restarted.
-	//
-	// See WakeInstance for the counterpart.
-	//
-	// ### Errors
-	// - If the instance does not exist, a `NotFound` status is returned.
-	SuspendInstance(ctx context.Context, in *SuspendInstanceRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
-	// Wakes up a suspended instance. Is a no-op if it is already running.
-	//
-	// ### Errors
-	// - If the instance does not exist, a `NotFound` status is returned.
-	// - If the instance is not suspended, an `FailedPrecondition` status is returned.
-	WakeInstance(ctx context.Context, in *WakeInstanceRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	// Exposes a backend within the instance to the public internet. Typically
 	// used to serve public HTTPS-termination ingress that is backed by a
 	// container running inside the instance.
@@ -254,6 +255,13 @@ type ComputeServiceClient interface {
 	//   - If the instance is already terminated, a `FailedPrecondition`
 	//     status is returned.
 	ListIngresses(ctx context.Context, in *ListIngressesRequest, opts ...grpc.CallOption) (*ListIngressesResponse, error)
+	// Removes a previously created ingress from the instance.
+	//
+	// ### Errors
+	//   - If the instance or ingress does not exist, a `NotFound` status is returned.
+	//   - If the instance is already terminated, or the ingress is managed
+	//     declaratively, a `FailedPrecondition` status is returned.
+	DeleteIngress(ctx context.Context, in *DeleteIngressRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	// Returns a configuration that can be used by `kubectl` to access
 	// Kubernetes inside the specified instance.
 	//
@@ -285,6 +293,13 @@ type ComputeServiceClient interface {
 	// - If the instance does not exist, a `NotFound` status is returned.
 	// - If the instance does not expose a VNC service, a `FailedPrecondition` status is returned.
 	GetVNCConfig(ctx context.Context, in *GetVNCConfigRequest, opts ...grpc.CallOption) (*GetVNCConfigResponse, error)
+	// Returns configurations that can be used to access the instance's remote display using VNC or RDP.
+	// The caller's authentication token must also grant access to the instance ingress when connecting to the returned endpoints.
+	//
+	// ### Errors
+	// - If the instance does not exist, a `NotFound` status is returned.
+	// - If the instance does not expose a VNC or RDP service, a `FailedPrecondition` status is returned.
+	GetRemoteDesktopConfig(ctx context.Context, in *GetRemoteDesktopConfigRequest, opts ...grpc.CallOption) (*GetRemoteDesktopConfigResponse, error)
 	// Release the currently associated instance ID from a unique tag.
 	//
 	// Tags are only unique per region. Make sure to select the correct ComputeService endpoint.
@@ -382,6 +397,16 @@ func (c *computeServiceClient) DescribeInstance(ctx context.Context, in *Describ
 	return out, nil
 }
 
+func (c *computeServiceClient) UpdateInstanceAnnotations(ctx context.Context, in *UpdateInstanceAnnotationsRequest, opts ...grpc.CallOption) (*UpdateInstanceAnnotationsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UpdateInstanceAnnotationsResponse)
+	err := c.cc.Invoke(ctx, ComputeService_UpdateInstanceAnnotations_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *computeServiceClient) DestroyInstance(ctx context.Context, in *DestroyInstanceRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(emptypb.Empty)
@@ -402,26 +427,6 @@ func (c *computeServiceClient) ListInstances(ctx context.Context, in *ListInstan
 	return out, nil
 }
 
-func (c *computeServiceClient) SuspendInstance(ctx context.Context, in *SuspendInstanceRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(emptypb.Empty)
-	err := c.cc.Invoke(ctx, ComputeService_SuspendInstance_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *computeServiceClient) WakeInstance(ctx context.Context, in *WakeInstanceRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(emptypb.Empty)
-	err := c.cc.Invoke(ctx, ComputeService_WakeInstance_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *computeServiceClient) CreateIngress(ctx context.Context, in *CreateIngressRequest, opts ...grpc.CallOption) (*CreateIngressResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CreateIngressResponse)
@@ -436,6 +441,16 @@ func (c *computeServiceClient) ListIngresses(ctx context.Context, in *ListIngres
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ListIngressesResponse)
 	err := c.cc.Invoke(ctx, ComputeService_ListIngresses_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *computeServiceClient) DeleteIngress(ctx context.Context, in *DeleteIngressRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, ComputeService_DeleteIngress_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -486,6 +501,16 @@ func (c *computeServiceClient) GetVNCConfig(ctx context.Context, in *GetVNCConfi
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetVNCConfigResponse)
 	err := c.cc.Invoke(ctx, ComputeService_GetVNCConfig_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *computeServiceClient) GetRemoteDesktopConfig(ctx context.Context, in *GetRemoteDesktopConfigRequest, opts ...grpc.CallOption) (*GetRemoteDesktopConfigResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetRemoteDesktopConfigResponse)
+	err := c.cc.Invoke(ctx, ComputeService_GetRemoteDesktopConfig_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -721,6 +746,20 @@ type ComputeServiceServer interface {
 	// ### Errors
 	// - If the instance does not exist, a `NotFound` status is returned.
 	DescribeInstance(context.Context, *DescribeInstanceRequest) (*DescribeInstanceResponse, error)
+	// Atomically applies user annotation operations in order without restarting the instance.
+	// Annotations are descriptive metadata, separate from labels and attachments;
+	// they are not used for policy matching or workload identity claims.
+	// Updates are rejected once the instance is shutting down, being destroyed,
+	// terminated, or has failed. Existing annotations remain readable after termination.
+	//
+	// Updated annotations are returned by DescribeInstance and ListInstances and can
+	// be queried using ListInstances.annotation_filter, including after termination.
+	// Requires the instance/update_annotations permission for this instance.
+	//
+	// Returns NotFound if the instance does not exist, or InvalidArgument for
+	// invalid annotations, operation types, or operation payloads.
+	// Returns FailedPrecondition if the instance is terminating or has terminated.
+	UpdateInstanceAnnotations(context.Context, *UpdateInstanceAnnotationsRequest) (*UpdateInstanceAnnotationsResponse, error)
 	// Destroys a previously created instance.
 	//
 	// ### Errors
@@ -728,21 +767,6 @@ type ComputeServiceServer interface {
 	DestroyInstance(context.Context, *DestroyInstanceRequest) (*emptypb.Empty, error)
 	// Returns a list of all instances that match the specified filter.
 	ListInstances(context.Context, *ListInstancesRequest) (*ListInstancesResponse, error)
-	// Request that the specified instance be suspended, i.e. it's execution is
-	// stopped and RAM and disks snapshotted in a way that can be restored
-	// without the instance being restarted.
-	//
-	// See WakeInstance for the counterpart.
-	//
-	// ### Errors
-	// - If the instance does not exist, a `NotFound` status is returned.
-	SuspendInstance(context.Context, *SuspendInstanceRequest) (*emptypb.Empty, error)
-	// Wakes up a suspended instance. Is a no-op if it is already running.
-	//
-	// ### Errors
-	// - If the instance does not exist, a `NotFound` status is returned.
-	// - If the instance is not suspended, an `FailedPrecondition` status is returned.
-	WakeInstance(context.Context, *WakeInstanceRequest) (*emptypb.Empty, error)
 	// Exposes a backend within the instance to the public internet. Typically
 	// used to serve public HTTPS-termination ingress that is backed by a
 	// container running inside the instance.
@@ -761,6 +785,13 @@ type ComputeServiceServer interface {
 	//   - If the instance is already terminated, a `FailedPrecondition`
 	//     status is returned.
 	ListIngresses(context.Context, *ListIngressesRequest) (*ListIngressesResponse, error)
+	// Removes a previously created ingress from the instance.
+	//
+	// ### Errors
+	//   - If the instance or ingress does not exist, a `NotFound` status is returned.
+	//   - If the instance is already terminated, or the ingress is managed
+	//     declaratively, a `FailedPrecondition` status is returned.
+	DeleteIngress(context.Context, *DeleteIngressRequest) (*emptypb.Empty, error)
 	// Returns a configuration that can be used by `kubectl` to access
 	// Kubernetes inside the specified instance.
 	//
@@ -792,6 +823,13 @@ type ComputeServiceServer interface {
 	// - If the instance does not exist, a `NotFound` status is returned.
 	// - If the instance does not expose a VNC service, a `FailedPrecondition` status is returned.
 	GetVNCConfig(context.Context, *GetVNCConfigRequest) (*GetVNCConfigResponse, error)
+	// Returns configurations that can be used to access the instance's remote display using VNC or RDP.
+	// The caller's authentication token must also grant access to the instance ingress when connecting to the returned endpoints.
+	//
+	// ### Errors
+	// - If the instance does not exist, a `NotFound` status is returned.
+	// - If the instance does not expose a VNC or RDP service, a `FailedPrecondition` status is returned.
+	GetRemoteDesktopConfig(context.Context, *GetRemoteDesktopConfigRequest) (*GetRemoteDesktopConfigResponse, error)
 	// Release the currently associated instance ID from a unique tag.
 	//
 	// Tags are only unique per region. Make sure to select the correct ComputeService endpoint.
@@ -838,23 +876,23 @@ func (UnimplementedComputeServiceServer) StartContainers(context.Context, *Start
 func (UnimplementedComputeServiceServer) DescribeInstance(context.Context, *DescribeInstanceRequest) (*DescribeInstanceResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method DescribeInstance not implemented")
 }
+func (UnimplementedComputeServiceServer) UpdateInstanceAnnotations(context.Context, *UpdateInstanceAnnotationsRequest) (*UpdateInstanceAnnotationsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpdateInstanceAnnotations not implemented")
+}
 func (UnimplementedComputeServiceServer) DestroyInstance(context.Context, *DestroyInstanceRequest) (*emptypb.Empty, error) {
 	return nil, status.Error(codes.Unimplemented, "method DestroyInstance not implemented")
 }
 func (UnimplementedComputeServiceServer) ListInstances(context.Context, *ListInstancesRequest) (*ListInstancesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListInstances not implemented")
 }
-func (UnimplementedComputeServiceServer) SuspendInstance(context.Context, *SuspendInstanceRequest) (*emptypb.Empty, error) {
-	return nil, status.Error(codes.Unimplemented, "method SuspendInstance not implemented")
-}
-func (UnimplementedComputeServiceServer) WakeInstance(context.Context, *WakeInstanceRequest) (*emptypb.Empty, error) {
-	return nil, status.Error(codes.Unimplemented, "method WakeInstance not implemented")
-}
 func (UnimplementedComputeServiceServer) CreateIngress(context.Context, *CreateIngressRequest) (*CreateIngressResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateIngress not implemented")
 }
 func (UnimplementedComputeServiceServer) ListIngresses(context.Context, *ListIngressesRequest) (*ListIngressesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListIngresses not implemented")
+}
+func (UnimplementedComputeServiceServer) DeleteIngress(context.Context, *DeleteIngressRequest) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeleteIngress not implemented")
 }
 func (UnimplementedComputeServiceServer) GetKubernetesConfig(context.Context, *GetKubernetesConfigRequest) (*GetKubernetesConfigResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetKubernetesConfig not implemented")
@@ -870,6 +908,9 @@ func (UnimplementedComputeServiceServer) GetSSHConfig(context.Context, *GetSSHCo
 }
 func (UnimplementedComputeServiceServer) GetVNCConfig(context.Context, *GetVNCConfigRequest) (*GetVNCConfigResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetVNCConfig not implemented")
+}
+func (UnimplementedComputeServiceServer) GetRemoteDesktopConfig(context.Context, *GetRemoteDesktopConfigRequest) (*GetRemoteDesktopConfigResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetRemoteDesktopConfig not implemented")
 }
 func (UnimplementedComputeServiceServer) ReleaseUniqueTag(context.Context, *ReleaseUniqueTagRequest) (*ReleaseUniqueTagResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ReleaseUniqueTag not implemented")
@@ -1005,6 +1046,24 @@ func _ComputeService_DescribeInstance_Handler(srv interface{}, ctx context.Conte
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ComputeService_UpdateInstanceAnnotations_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateInstanceAnnotationsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ComputeServiceServer).UpdateInstanceAnnotations(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ComputeService_UpdateInstanceAnnotations_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ComputeServiceServer).UpdateInstanceAnnotations(ctx, req.(*UpdateInstanceAnnotationsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _ComputeService_DestroyInstance_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(DestroyInstanceRequest)
 	if err := dec(in); err != nil {
@@ -1041,42 +1100,6 @@ func _ComputeService_ListInstances_Handler(srv interface{}, ctx context.Context,
 	return interceptor(ctx, in, info, handler)
 }
 
-func _ComputeService_SuspendInstance_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(SuspendInstanceRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(ComputeServiceServer).SuspendInstance(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: ComputeService_SuspendInstance_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ComputeServiceServer).SuspendInstance(ctx, req.(*SuspendInstanceRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _ComputeService_WakeInstance_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(WakeInstanceRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(ComputeServiceServer).WakeInstance(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: ComputeService_WakeInstance_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ComputeServiceServer).WakeInstance(ctx, req.(*WakeInstanceRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _ComputeService_CreateIngress_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(CreateIngressRequest)
 	if err := dec(in); err != nil {
@@ -1109,6 +1132,24 @@ func _ComputeService_ListIngresses_Handler(srv interface{}, ctx context.Context,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(ComputeServiceServer).ListIngresses(ctx, req.(*ListIngressesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ComputeService_DeleteIngress_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteIngressRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ComputeServiceServer).DeleteIngress(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ComputeService_DeleteIngress_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ComputeServiceServer).DeleteIngress(ctx, req.(*DeleteIngressRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1203,6 +1244,24 @@ func _ComputeService_GetVNCConfig_Handler(srv interface{}, ctx context.Context, 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ComputeService_GetRemoteDesktopConfig_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetRemoteDesktopConfigRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ComputeServiceServer).GetRemoteDesktopConfig(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ComputeService_GetRemoteDesktopConfig_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ComputeServiceServer).GetRemoteDesktopConfig(ctx, req.(*GetRemoteDesktopConfigRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _ComputeService_ReleaseUniqueTag_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ReleaseUniqueTagRequest)
 	if err := dec(in); err != nil {
@@ -1289,6 +1348,10 @@ var ComputeService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _ComputeService_DescribeInstance_Handler,
 		},
 		{
+			MethodName: "UpdateInstanceAnnotations",
+			Handler:    _ComputeService_UpdateInstanceAnnotations_Handler,
+		},
+		{
 			MethodName: "DestroyInstance",
 			Handler:    _ComputeService_DestroyInstance_Handler,
 		},
@@ -1297,20 +1360,16 @@ var ComputeService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _ComputeService_ListInstances_Handler,
 		},
 		{
-			MethodName: "SuspendInstance",
-			Handler:    _ComputeService_SuspendInstance_Handler,
-		},
-		{
-			MethodName: "WakeInstance",
-			Handler:    _ComputeService_WakeInstance_Handler,
-		},
-		{
 			MethodName: "CreateIngress",
 			Handler:    _ComputeService_CreateIngress_Handler,
 		},
 		{
 			MethodName: "ListIngresses",
 			Handler:    _ComputeService_ListIngresses_Handler,
+		},
+		{
+			MethodName: "DeleteIngress",
+			Handler:    _ComputeService_DeleteIngress_Handler,
 		},
 		{
 			MethodName: "GetKubernetesConfig",
@@ -1331,6 +1390,10 @@ var ComputeService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetVNCConfig",
 			Handler:    _ComputeService_GetVNCConfig_Handler,
+		},
+		{
+			MethodName: "GetRemoteDesktopConfig",
+			Handler:    _ComputeService_GetRemoteDesktopConfig_Handler,
 		},
 		{
 			MethodName: "ReleaseUniqueTag",
