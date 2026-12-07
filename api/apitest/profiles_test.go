@@ -132,11 +132,20 @@ func TestDefaultProfiles(t *testing.T) {
 	_, err = cli.CreateProfile(ctx, &githubv1beta.CreateProfileRequest{Spec: linuxSpec("default")})
 	requireStatus(t, err, codes.InvalidArgument, "default profiles cannot be created or updated")
 
-	// Deleted defaults come back once both are gone.
+	// Like production, DeleteProfile first creates missing defaults (it looks
+	// the profile up through ListProfiles). So deleting both in turn leaves
+	// "default": it is re-created while "default-arm64" is being deleted.
 	for _, p := range list.GetProfiles() {
 		_, err := cli.DeleteProfile(ctx, &githubv1beta.DeleteProfileRequest{ProfileId: p.GetProfileId()})
 		require.NoError(t, err)
 	}
+	list, err = cli.ListProfiles(ctx, &emptypb.Empty{})
+	require.NoError(t, err)
+	assert.Equal(t, []string{"default"}, profileTags(list.GetProfiles()))
+
+	// With both gone, listing re-creates both.
+	_, err = cli.DeleteProfile(ctx, &githubv1beta.DeleteProfileRequest{ProfileId: list.GetProfiles()[0].GetProfileId()})
+	require.NoError(t, err)
 	list, err = cli.ListProfiles(ctx, &emptypb.Empty{})
 	require.NoError(t, err)
 	assert.Equal(t, []string{"default", "default-arm64"}, profileTags(list.GetProfiles()))
@@ -234,7 +243,7 @@ func TestProfileValidation(t *testing.T) {
 		}), "egress_policy_tag must be set when egress policy is TAG"},
 		{"missing egress policy", spec(func(s *githubv1beta.RunnerProfileSpec) {
 			s.NetworkPolicy = &githubv1beta.NetworkPolicy{Egress: githubv1beta.NetworkPolicy_EGRESS_POLICY_TAG, EgressPolicyTag: "nope"}
-		}), "egress policies do not exist: nope"},
+		}), `egress policy tag "nope" does not reference an existing policy`},
 		{"swap too large", spec(func(s *githubv1beta.RunnerProfileSpec) { s.SwapSizeMb = 20000 }), "swap_size_mb (20000) must be at most twice the instance memory (8192 MB)"},
 		{"permissions without custom", spec(func(s *githubv1beta.RunnerProfileSpec) {
 			s.CustomPermissions = []*iamv1beta.Permission{{ResourceType: "builder", ResourceId: "*", Actions: []string{"access"}}}
@@ -361,12 +370,43 @@ func TestProfileEgressReferences(t *testing.T) {
 	created, err := profiles.CreateProfile(ctx, &githubv1beta.CreateProfileRequest{Spec: spec})
 	require.NoError(t, err)
 
-	err = srv.EgressPolicies.Delete("ci")
-	requireStatus(t, err, codes.FailedPrecondition, fmt.Sprintf(`egress policy "ci" is still referenced by: runner_profile %s`, created.GetProfile().GetProfileId()))
-
-	_, err = profiles.DeleteProfile(ctx, &githubv1beta.DeleteProfileRequest{ProfileId: created.GetProfile().GetProfileId()})
+	// Deletion is soft: references are not checked.
+	_, err = egress.DeleteEgressPolicy(ctx, &networkv1beta.DeleteEgressPolicyRequest{Tag: "ci"})
 	require.NoError(t, err)
-	require.NoError(t, srv.EgressPolicies.Delete("ci"))
+
+	// A profile that references the deleted policy cannot be updated, even
+	// without changing the reference, until it points elsewhere.
+	_, err = profiles.UpdateProfile(ctx, &githubv1beta.UpdateProfileRequest{ProfileId: created.GetProfile().GetProfileId(), Spec: spec})
+	requireStatus(t, err, codes.InvalidArgument, `egress policy "ci" was deleted at`)
+
+	_, err = profiles.CreateProfile(ctx, &githubv1beta.CreateProfileRequest{Spec: linuxSpecWithEgress("other", "ci")})
+	requireStatus(t, err, codes.InvalidArgument, `egress policy "ci" was deleted at`)
+
+	_, err = profiles.CreateProfile(ctx, &githubv1beta.CreateProfileRequest{Spec: linuxSpecWithEgress("other", "never")})
+	requireStatus(t, err, codes.InvalidArgument, `egress policy tag "never" does not reference an existing policy`)
+
+	// Like production, a deleted reference is reported before any other
+	// validation, and an unknown one as part of the spec validation, both
+	// ahead of the duplicate tag check.
+	invalid := linuxSpecWithEgress("with-egress", "ci")
+	invalid.Description = strings.Repeat("x", maxProfileDescriptionLength+1)
+	_, err = profiles.CreateProfile(ctx, &githubv1beta.CreateProfileRequest{Spec: invalid})
+	requireStatus(t, err, codes.InvalidArgument, `egress policy "ci" was deleted at`)
+
+	_, err = profiles.CreateProfile(ctx, &githubv1beta.CreateProfileRequest{Spec: linuxSpecWithEgress("with-egress", "never")})
+	requireStatus(t, err, codes.InvalidArgument, `egress policy tag "never" does not reference an existing policy`)
+
+	// Re-creating the policy makes the reference valid again.
+	_, err = egress.CreateEgressPolicy(ctx, &networkv1beta.CreateEgressPolicyRequest{Policy: allowPolicy("ci", "github.com")})
+	require.NoError(t, err)
+	_, err = profiles.UpdateProfile(ctx, &githubv1beta.UpdateProfileRequest{ProfileId: created.GetProfile().GetProfileId(), Spec: spec})
+	require.NoError(t, err)
+}
+
+func linuxSpecWithEgress(tag, egressTag string) *githubv1beta.RunnerProfileSpec {
+	spec := linuxSpec(tag)
+	spec.NetworkPolicy = &githubv1beta.NetworkPolicy{Egress: githubv1beta.NetworkPolicy_EGRESS_POLICY_TAG, EgressPolicyTag: egressTag}
+	return spec
 }
 
 func TestRequiredToken(t *testing.T) {
@@ -399,5 +439,43 @@ func TestTLSServer(t *testing.T) {
 	defer cli.Close()
 
 	_, err = cli.EgressPolicies.ListEgressPolicies(ctx, &networkv1beta.ListEgressPoliciesRequest{})
+	require.NoError(t, err)
+}
+
+func TestEgressPolicyPropagationDelay(t *testing.T) {
+	ctx := context.Background()
+	clock, now := fixedClock()
+	cfg := DefaultConfig()
+	cfg.EgressPolicyPropagationDelay = 30 * time.Second
+	srv := newTestServer(t, clock, WithConfig(cfg))
+	profiles := githubClient(t, srv)
+	egress := networkClient(t, srv)
+
+	_, err := egress.CreateEgressPolicy(ctx, &networkv1beta.CreateEgressPolicyRequest{Policy: allowPolicy("fresh", "github.com")})
+	require.NoError(t, err)
+
+	spec := linuxSpec("uses-fresh")
+	spec.NetworkPolicy = &githubv1beta.NetworkPolicy{Egress: githubv1beta.NetworkPolicy_EGRESS_POLICY_TAG, EgressPolicyTag: "fresh"}
+
+	_, err = profiles.CreateProfile(ctx, &githubv1beta.CreateProfileRequest{Spec: spec})
+	requireStatus(t, err, codes.InvalidArgument, `egress policy tag "fresh" does not reference an existing policy`)
+
+	*now = now.Add(30 * time.Second)
+	_, err = profiles.CreateProfile(ctx, &githubv1beta.CreateProfileRequest{Spec: spec})
+	require.NoError(t, err)
+
+	// Like production, a policy re-created under a deleted tag is reported as
+	// deleted until it propagates.
+	_, err = egress.DeleteEgressPolicy(ctx, &networkv1beta.DeleteEgressPolicyRequest{Tag: "fresh"})
+	require.NoError(t, err)
+	_, err = egress.CreateEgressPolicy(ctx, &networkv1beta.CreateEgressPolicyRequest{Policy: allowPolicy("fresh", "github.com")})
+	require.NoError(t, err)
+
+	other := linuxSpecWithEgress("uses-fresh-2", "fresh")
+	_, err = profiles.CreateProfile(ctx, &githubv1beta.CreateProfileRequest{Spec: other})
+	requireStatus(t, err, codes.InvalidArgument, `egress policy "fresh" was deleted at`)
+
+	*now = now.Add(30 * time.Second)
+	_, err = profiles.CreateProfile(ctx, &githubv1beta.CreateProfileRequest{Spec: other})
 	require.NoError(t, err)
 }

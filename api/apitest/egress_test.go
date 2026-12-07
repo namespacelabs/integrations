@@ -96,6 +96,56 @@ func TestEgressPolicyLifecycle(t *testing.T) {
 	assert.Equal(t, "other", list.GetPolicies()[1].GetPolicy().GetTag())
 }
 
+func TestEgressPolicyDelete(t *testing.T) {
+	ctx := context.Background()
+	clock, _ := fixedClock()
+	srv := newTestServer(t, clock)
+	cli := networkClient(t, srv)
+
+	_, err := cli.CreateEgressPolicy(ctx, &networkv1beta.CreateEgressPolicyRequest{Policy: allowPolicy("ci", "github.com")})
+	require.NoError(t, err)
+	_, err = cli.UpdateEgressPolicy(ctx, &networkv1beta.UpdateEgressPolicyRequest{Policy: allowPolicy("ci", "example.com"), MatchRevision: 1})
+	require.NoError(t, err)
+
+	_, err = cli.DeleteEgressPolicy(ctx, &networkv1beta.DeleteEgressPolicyRequest{})
+	requireStatus(t, err, codes.InvalidArgument, "tag is required")
+
+	_, err = cli.DeleteEgressPolicy(ctx, &networkv1beta.DeleteEgressPolicyRequest{Tag: "ci", MatchRevision: proto.Int64(0)})
+	requireStatus(t, err, codes.InvalidArgument, "policy revision must be positive")
+
+	_, err = cli.DeleteEgressPolicy(ctx, &networkv1beta.DeleteEgressPolicyRequest{Tag: "missing"})
+	requireStatus(t, err, codes.NotFound, `egress policy "missing" not found`)
+
+	_, err = cli.DeleteEgressPolicy(ctx, &networkv1beta.DeleteEgressPolicyRequest{Tag: "ci", MatchRevision: proto.Int64(1)})
+	requireStatus(t, err, codes.FailedPrecondition, "delete does not match stored egress policy revision")
+
+	_, err = cli.DeleteEgressPolicy(ctx, &networkv1beta.DeleteEgressPolicyRequest{Tag: "ci", MatchRevision: proto.Int64(2)})
+	require.NoError(t, err)
+
+	list, err := cli.ListEgressPolicies(ctx, &networkv1beta.ListEgressPoliciesRequest{})
+	require.NoError(t, err)
+	assert.Empty(t, list.GetPolicies())
+
+	const deleted = `egress policy "ci" was deleted at 2026-01-02T03:04:05Z`
+	_, err = cli.GetEgressPolicy(ctx, &networkv1beta.GetEgressPolicyRequest{Tag: "ci"})
+	requireStatus(t, err, codes.NotFound, deleted)
+	_, err = cli.UpdateEgressPolicy(ctx, &networkv1beta.UpdateEgressPolicyRequest{Policy: allowPolicy("ci", "github.com"), MatchRevision: 2})
+	requireStatus(t, err, codes.NotFound, deleted)
+	_, err = cli.DeleteEgressPolicy(ctx, &networkv1beta.DeleteEgressPolicyRequest{Tag: "ci"})
+	requireStatus(t, err, codes.NotFound, deleted)
+
+	// The tag can be reused, starting over at revision 1.
+	created, err := cli.CreateEgressPolicy(ctx, &networkv1beta.CreateEgressPolicyRequest{Policy: allowPolicy("ci", "github.com")})
+	require.NoError(t, err)
+	assert.EqualValues(t, 1, created.GetRevision())
+
+	// Without match_revision, deletion is unconditional.
+	_, err = cli.DeleteEgressPolicy(ctx, &networkv1beta.DeleteEgressPolicyRequest{Tag: "ci"})
+	require.NoError(t, err)
+	_, _, ok := srv.EgressPolicies.Get("ci")
+	assert.False(t, ok)
+}
+
 func TestEgressPolicyHeaderValueRoundTrip(t *testing.T) {
 	ctx := context.Background()
 	cli := networkClient(t, newTestServer(t))

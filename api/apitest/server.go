@@ -8,7 +8,6 @@ import (
 	"crypto/tls"
 	"crypto/x509"
 	"crypto/x509/pkix"
-	"fmt"
 	"math/big"
 	"net"
 	"strings"
@@ -54,6 +53,14 @@ type Config struct {
 	KnownRulesets []string
 	// MaxEgressPolicies is the maximum number of egress policies per workspace.
 	MaxEgressPolicies int
+
+	// EgressPolicyPropagationDelay simulates how long a new egress policy
+	// takes to reach the cached workspace policy that instance creation
+	// reads. Until then, creating or updating a runner profile that uses the
+	// policy fails with InvalidArgument "egress policy tag ... does not
+	// reference an existing policy", as it does in production. Zero
+	// disables the simulation.
+	EgressPolicyPropagationDelay time.Duration
 }
 
 // DefaultConfig returns a Config with production defaults.
@@ -310,8 +317,11 @@ type workspace struct {
 	// knownRulesets is cfg.KnownRulesets, normalized.
 	knownRulesets map[string]struct{}
 
-	egress   []*storedEgressPolicy // insertion order
-	profiles []*storedProfile      // creation order
+	egress []*storedEgressPolicy // insertion order
+	// egressDeletedAt records the latest deletion of each deleted egress
+	// policy tag, like production's deletion log.
+	egressDeletedAt map[string]time.Time
+	profiles        []*storedProfile // creation order
 }
 
 func newWorkspace(o options) *workspace {
@@ -327,17 +337,6 @@ func newWorkspace(o options) *workspace {
 		imageBuilds:   o.imageBuilds,
 		knownRulesets: known,
 	}
-}
-
-// egressReferences returns which live profiles reference the egress policy tag.
-func (w *workspace) egressReferences(tag string) []string {
-	var refs []string
-	for _, p := range w.profiles {
-		if p.egressRef() == tag {
-			refs = append(refs, fmt.Sprintf("runner_profile %s", p.id))
-		}
-	}
-	return refs
 }
 
 func normalizeRulesetTag(s string) string {
