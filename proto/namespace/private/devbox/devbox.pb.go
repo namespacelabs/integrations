@@ -3193,6 +3193,8 @@ type BlueprintRef struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	BlueprintName string                 `protobuf:"bytes,1,opt,name=blueprint_name,json=blueprintName,proto3" json:"blueprint_name,omitempty"`
 	BlueprintId   string                 `protobuf:"bytes,2,opt,name=blueprint_id,json=blueprintId,proto3" json:"blueprint_id,omitempty"`
+	// Version whose configuration was used at creation; zero if unknown.
+	Version       int64 `protobuf:"varint,3,opt,name=version,proto3" json:"version,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -3239,6 +3241,13 @@ func (x *BlueprintRef) GetBlueprintId() string {
 		return x.BlueprintId
 	}
 	return ""
+}
+
+func (x *BlueprintRef) GetVersion() int64 {
+	if x != nil {
+		return x.Version
+	}
+	return 0
 }
 
 type ImageSource struct {
@@ -5099,8 +5108,7 @@ type BlueprintSpec struct {
 	WorkspaceDir           string                       `protobuf:"bytes,17,opt,name=workspace_dir,json=workspaceDir,proto3" json:"workspace_dir,omitempty"`
 	// Terminal sessions to create at startup.
 	Sessions []*BlueprintSpec_SessionSpec `protobuf:"bytes,18,rep,name=sessions,proto3" json:"sessions,omitempty"`
-	// The init system the image runs as PID 1. Honored only for tenants in the
-	// devbox.accept_image_init_system experiment.
+	// The init system the image runs as PID 1.
 	InitSystem    BlueprintSpec_InitSystem `protobuf:"varint,19,opt,name=init_system,json=initSystem,proto3,enum=namespace.private.devbox.v1beta.BlueprintSpec_InitSystem" json:"init_system,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -10317,10 +10325,11 @@ const file_proto_namespace_private_devbox_devbox_proto_rawDesc = "" +
 	"\rResolvedImage\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x18\n" +
-	"\aversion\x18\x03 \x01(\x03R\aversionJ\x04\b\x06\x10\aR\rstartup_bytes\"X\n" +
+	"\aversion\x18\x03 \x01(\x03R\aversionJ\x04\b\x06\x10\aR\rstartup_bytes\"r\n" +
 	"\fBlueprintRef\x12%\n" +
 	"\x0eblueprint_name\x18\x01 \x01(\tR\rblueprintName\x12!\n" +
-	"\fblueprint_id\x18\x02 \x01(\tR\vblueprintId\"J\n" +
+	"\fblueprint_id\x18\x02 \x01(\tR\vblueprintId\x12\x18\n" +
+	"\aversion\x18\x03 \x01(\x03R\aversion\"J\n" +
 	"\vImageSource\x12\x1e\n" +
 	"\n" +
 	"dockerfile\x18\x01 \x01(\tR\n" +
