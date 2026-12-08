@@ -10,6 +10,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"time"
 
 	"golang.org/x/net/http/httpguts"
 	"google.golang.org/grpc/codes"
@@ -45,8 +46,9 @@ type EgressPolicyService struct {
 }
 
 type storedEgressPolicy struct {
-	policy   *networkv1beta.EgressPolicy // as returned to clients
-	revision int64
+	policy    *networkv1beta.EgressPolicy // as returned to clients
+	revision  int64
+	createdAt time.Time
 }
 
 func (s *EgressPolicyService) CreateEgressPolicy(ctx context.Context, req *networkv1beta.CreateEgressPolicyRequest) (*networkv1beta.CreateEgressPolicyResponse, error) {
@@ -70,7 +72,7 @@ func (s *EgressPolicyService) CreateEgressPolicy(ctx context.Context, req *netwo
 		return nil, status.Errorf(codes.ResourceExhausted, "reached the maximum number of egress policies for a single tenant, want: %d limit: %d", want, s.ws.cfg.MaxEgressPolicies)
 	}
 
-	stored := &storedEgressPolicy{policy: storedEgressForm(req.GetPolicy()), revision: 1}
+	stored := &storedEgressPolicy{policy: storedEgressForm(req.GetPolicy()), revision: 1, createdAt: s.ws.now()}
 	s.ws.egress = append(s.ws.egress, stored)
 
 	return &networkv1beta.CreateEgressPolicyResponse{Revision: stored.revision}, nil
@@ -95,7 +97,7 @@ func (s *EgressPolicyService) UpdateEgressPolicy(ctx context.Context, req *netwo
 	tag := req.GetPolicy().GetTag()
 	existing := s.ws.findEgress(tag)
 	if existing == nil {
-		return nil, status.Errorf(codes.NotFound, "egress policy %q not found", tag)
+		return nil, s.ws.egressNotFound(tag)
 	}
 
 	if existing.revision != req.GetMatchRevision() {
@@ -114,13 +116,35 @@ func (s *EgressPolicyService) GetEgressPolicy(ctx context.Context, req *networkv
 
 	existing := s.ws.findEgress(req.GetTag())
 	if existing == nil {
-		return nil, status.Errorf(codes.NotFound, "egress policy %q not found", req.GetTag())
+		return nil, s.ws.egressNotFound(req.GetTag())
 	}
 
 	return &networkv1beta.GetEgressPolicyResponse{
 		Policy:   proto.CloneOf(existing.policy),
 		Revision: existing.revision,
 	}, nil
+}
+
+// DeleteEgressPolicy removes a policy. Like production, it is a soft delete:
+// workloads that still reference the tag are not checked, and later lookups
+// or references of the tag report when it was deleted.
+func (s *EgressPolicyService) DeleteEgressPolicy(ctx context.Context, req *networkv1beta.DeleteEgressPolicyRequest) (*networkv1beta.DeleteEgressPolicyResponse, error) {
+	if req.GetTag() == "" {
+		return nil, status.Error(codes.InvalidArgument, "tag is required")
+	}
+
+	if req.MatchRevision != nil && req.GetMatchRevision() <= 0 {
+		return nil, status.Error(codes.InvalidArgument, "policy revision must be positive")
+	}
+
+	s.ws.mu.Lock()
+	defer s.ws.mu.Unlock()
+
+	if err := s.ws.deleteEgress(req.GetTag(), req.MatchRevision); err != nil {
+		return nil, err
+	}
+
+	return &networkv1beta.DeleteEgressPolicyResponse{}, nil
 }
 
 func (s *EgressPolicyService) ListEgressPolicies(ctx context.Context, req *networkv1beta.ListEgressPoliciesRequest) (*networkv1beta.ListEgressPoliciesResponse, error) {
@@ -150,7 +174,7 @@ func (s *EgressPolicyService) Put(policy *networkv1beta.EgressPolicy) int64 {
 		return existing.revision
 	}
 
-	s.ws.egress = append(s.ws.egress, &storedEgressPolicy{policy: storedEgressForm(policy), revision: 1})
+	s.ws.egress = append(s.ws.egress, &storedEgressPolicy{policy: storedEgressForm(policy), revision: 1, createdAt: s.ws.now()})
 	return 1
 }
 
@@ -177,31 +201,59 @@ func (s *EgressPolicyService) List() []*networkv1beta.EgressPolicy {
 	return out
 }
 
-// Delete removes a policy. Like production, it refuses to delete a policy
-// that runner profiles still reference. The public API does not offer
-// deletion yet; this helper exists for test cleanup.
+// Delete removes a policy unconditionally, the way DeleteEgressPolicy does
+// without match_revision: references are not checked, and the deletion is
+// recorded so later lookups and references report it.
 func (s *EgressPolicyService) Delete(tag string) error {
 	s.ws.mu.Lock()
 	defer s.ws.mu.Unlock()
-
-	idx := slices.IndexFunc(s.ws.egress, func(p *storedEgressPolicy) bool { return p.policy.GetTag() == tag })
-	if idx < 0 {
-		return status.Errorf(codes.NotFound, "egress policy %q not found", tag)
-	}
-
-	if refs := s.ws.egressReferences(tag); len(refs) > 0 {
-		return status.Errorf(codes.FailedPrecondition, "egress policy %q is still referenced by: %s", tag, strings.Join(refs, ", "))
-	}
-
-	s.ws.egress = slices.Delete(s.ws.egress, idx, idx+1)
-	return nil
+	return s.ws.deleteEgress(tag, nil)
 }
 
-// Reset removes all policies, ignoring references.
+// Reset removes all policies and forgets past deletions, ignoring references.
 func (s *EgressPolicyService) Reset() {
 	s.ws.mu.Lock()
 	defer s.ws.mu.Unlock()
 	s.ws.egress = nil
+	s.ws.egressDeletedAt = nil
+}
+
+// deleteEgress requires w.mu to be held. matchRevision is only checked when set.
+func (w *workspace) deleteEgress(tag string, matchRevision *int64) error {
+	idx := slices.IndexFunc(w.egress, func(p *storedEgressPolicy) bool { return p.policy.GetTag() == tag })
+	if idx < 0 {
+		return w.egressNotFound(tag)
+	}
+
+	if matchRevision != nil && w.egress[idx].revision != *matchRevision {
+		return status.Error(codes.FailedPrecondition, "delete does not match stored egress policy revision")
+	}
+
+	w.egress = slices.Delete(w.egress, idx, idx+1)
+	if w.egressDeletedAt == nil {
+		w.egressDeletedAt = map[string]time.Time{}
+	}
+	w.egressDeletedAt[tag] = w.now()
+	return nil
+}
+
+// egressDeletedError reports when tag was last deleted, or returns nil if it
+// never was. Callers only use it for tags they could not see, which, while a
+// re-created policy propagates, includes tags that are live again.
+func (w *workspace) egressDeletedError(tag string, code codes.Code) error {
+	at, ok := w.egressDeletedAt[tag]
+	if !ok {
+		return nil
+	}
+	return status.Errorf(code, "egress policy %q was deleted at %s", tag, at.UTC().Format(time.RFC3339))
+}
+
+// egressNotFound is the error for a tag that is not live.
+func (w *workspace) egressNotFound(tag string) error {
+	if err := w.egressDeletedError(tag, codes.NotFound); err != nil {
+		return err
+	}
+	return status.Errorf(codes.NotFound, "egress policy %q not found", tag)
 }
 
 func (w *workspace) findEgress(tag string) *storedEgressPolicy {

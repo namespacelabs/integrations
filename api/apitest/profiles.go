@@ -127,6 +127,10 @@ func (s *ProfileService) CreateProfile(ctx context.Context, req *githubv1beta.Cr
 	s.ws.mu.Lock()
 	defer s.ws.mu.Unlock()
 
+	if err := s.ws.deletedEgressReferenceError(egressRefOf(spec)); err != nil {
+		return nil, err
+	}
+
 	if err := s.ws.validateProfile(spec); err != nil {
 		return nil, err
 	}
@@ -137,10 +141,6 @@ func (s *ProfileService) CreateProfile(ctx context.Context, req *githubv1beta.Cr
 
 	if s.ws.findProfileByTag(spec.GetTag()) != nil {
 		return nil, status.Error(codes.FailedPrecondition, "profile with same tag already exists")
-	}
-
-	if err := s.ws.checkEgressReference("", egressRefOf(spec)); err != nil {
-		return nil, err
 	}
 
 	// Only allocate IDs and start builds once the request is known to
@@ -162,6 +162,10 @@ func (s *ProfileService) UpdateProfile(ctx context.Context, req *githubv1beta.Up
 
 	s.ws.mu.Lock()
 	defer s.ws.mu.Unlock()
+
+	if err := s.ws.deletedEgressReferenceError(egressRefOf(spec)); err != nil {
+		return nil, err
+	}
 
 	if err := s.ws.validateProfile(spec); err != nil {
 		return nil, err
@@ -201,10 +205,6 @@ func (s *ProfileService) UpdateProfile(ctx context.Context, req *githubv1beta.Up
 		if needsNewBuild(oldSpec, *newImg) {
 			updated.images = appendImage(updated.images, s.ws.startBuild(updated, *newImg))
 		}
-	}
-
-	if err := s.ws.checkEgressReference(old.egressRef(), updated.egressRef()); err != nil {
-		return nil, err
 	}
 
 	*old = *updated
@@ -371,14 +371,24 @@ func (w *workspace) findProfileByTag(fullTag string) *storedProfile {
 	return nil
 }
 
-func (w *workspace) checkEgressReference(oldTag, newTag string) error {
-	if newTag == "" || newTag == oldTag {
+// egressVisibleToProfiles reports whether runner profile validation can see
+// the egress policy tag. Production checks the tag against a cached copy of
+// the workspace policy, which may not include a policy created moments ago
+// (see Config.EgressPolicyPropagationDelay).
+func (w *workspace) egressVisibleToProfiles(tag string) bool {
+	ep := w.findEgress(tag)
+	return ep != nil && w.now().Sub(ep.createdAt) >= w.cfg.EgressPolicyPropagationDelay
+}
+
+// deletedEgressReferenceError mirrors production's validateTenantRunnerProfile:
+// before any other validation, a tag that runner profile validation cannot see
+// is reported as deleted if it ever was, even if it has since been re-created.
+// It returns nil otherwise, leaving unknown tags to validateProfile.
+func (w *workspace) deletedEgressReferenceError(tag string) error {
+	if tag == "" || w.egressVisibleToProfiles(tag) {
 		return nil
 	}
-	if w.findEgress(newTag) == nil {
-		return invalidf("egress policies do not exist: %s", newTag)
-	}
-	return nil
+	return w.egressDeletedError(tag, codes.InvalidArgument)
 }
 
 func (w *workspace) ensureDefaultProfiles() {
@@ -718,6 +728,9 @@ func (w *workspace) validateProfile(spec *githubv1beta.RunnerProfileSpec) error 
 		}
 		if np.GetEgress() == byTag && shapeOS == "windows" {
 			return invalidf("egress_policy_tag is only supported on Linux and macOS runner profiles")
+		}
+		if np.GetEgress() == byTag && !w.egressVisibleToProfiles(np.GetEgressPolicyTag()) {
+			return invalidf("egress policy tag %q does not reference an existing policy", np.GetEgressPolicyTag())
 		}
 	}
 

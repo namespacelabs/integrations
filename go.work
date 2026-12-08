@@ -1,4 +1,4 @@
-go 1.25.0
+go 1.25.8
 
 
 use (
@@ -7,4 +7,5 @@ use (
 	./examples
 	./examples/buildandrun/testserver
 	./examples/sidecar/sidecard
+	./terraform-provider-namespace
 )

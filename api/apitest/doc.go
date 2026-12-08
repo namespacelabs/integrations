@@ -14,6 +14,9 @@
 // A Server hosts every fake on a single gRPC server. Both fakes share one
 // workspace state, so cross-service references (a runner profile that uses
 // an egress policy by tag) are checked the way production checks them.
+// Like production, deleting an egress policy is a soft delete: references
+// are not checked, and later lookups or references of the tag report when it
+// was deleted.
 //
 // Usage:
 //
