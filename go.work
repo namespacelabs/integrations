@@ -7,5 +7,4 @@ use (
 	./examples
 	./examples/buildandrun/testserver
 	./examples/sidecar/sidecard
-	./terraform-provider-namespace
 )
