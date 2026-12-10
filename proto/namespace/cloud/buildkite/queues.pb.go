@@ -404,8 +404,12 @@ type QueueSettings struct {
 	EgressPolicyTag       string                 `protobuf:"bytes,2,opt,name=egress_policy_tag,json=egressPolicyTag,proto3" json:"egress_policy_tag,omitempty"`
 	OpenTelemetrySettings *OpenTelemetrySettings `protobuf:"bytes,3,opt,name=open_telemetry_settings,json=openTelemetrySettings,proto3" json:"open_telemetry_settings,omitempty"`
 	CacheVolumeSettings   *CacheVolumeSettings   `protobuf:"bytes,4,opt,name=cache_volume_settings,json=cacheVolumeSettings,proto3" json:"cache_volume_settings,omitempty"`
-	unknownFields         protoimpl.UnknownFields
-	sizeCache             protoimpl.SizeCache
+	// Names or trailing-* prefixes protected from job-supplied environment overrides.
+	// Takes precedence over BUILDKITE_PROTECTED_ENVIRONMENT_VARIABLES when non-empty.
+	// Hooks, plugins, and agent-inherited values remain allowed.
+	ProtectedEnvironmentVariables []string `protobuf:"bytes,5,rep,name=protected_environment_variables,json=protectedEnvironmentVariables,proto3" json:"protected_environment_variables,omitempty"`
+	unknownFields                 protoimpl.UnknownFields
+	sizeCache                     protoimpl.SizeCache
 }
 
 func (x *QueueSettings) Reset() {
@@ -462,6 +466,13 @@ func (x *QueueSettings) GetOpenTelemetrySettings() *OpenTelemetrySettings {
 func (x *QueueSettings) GetCacheVolumeSettings() *CacheVolumeSettings {
 	if x != nil {
 		return x.CacheVolumeSettings
+	}
+	return nil
+}
+
+func (x *QueueSettings) GetProtectedEnvironmentVariables() []string {
+	if x != nil {
+		return x.ProtectedEnvironmentVariables
 	}
 	return nil
 }
@@ -786,12 +797,13 @@ const file_proto_namespace_cloud_buildkite_queues_proto_rawDesc = "" +
 	"\x05queue\x18\x01 \x01(\v2).namespace.cloud.buildkite.BuildkiteQueueR\x05queue\"u\n" +
 	"\x12UpdateQueueRequest\x12\x19\n" +
 	"\bqueue_id\x18\x01 \x01(\tR\aqueueId\x12D\n" +
-	"\bsettings\x18\x02 \x01(\v2(.namespace.cloud.buildkite.QueueSettingsR\bsettings\"\xd3\x02\n" +
+	"\bsettings\x18\x02 \x01(\v2(.namespace.cloud.buildkite.QueueSettingsR\bsettings\"\x9b\x03\n" +
 	"\rQueueSettings\x12H\n" +
 	"\vpermissions\x18\x01 \x01(\v2&.namespace.cloud.buildkite.PermissionsR\vpermissions\x12*\n" +
 	"\x11egress_policy_tag\x18\x02 \x01(\tR\x0fegressPolicyTag\x12h\n" +
 	"\x17open_telemetry_settings\x18\x03 \x01(\v20.namespace.cloud.buildkite.OpenTelemetrySettingsR\x15openTelemetrySettings\x12b\n" +
-	"\x15cache_volume_settings\x18\x04 \x01(\v2..namespace.cloud.buildkite.CacheVolumeSettingsR\x13cacheVolumeSettings\"\x82\x04\n" +
+	"\x15cache_volume_settings\x18\x04 \x01(\v2..namespace.cloud.buildkite.CacheVolumeSettingsR\x13cacheVolumeSettings\x12F\n" +
+	"\x1fprotected_environment_variables\x18\x05 \x03(\tR\x1dprotectedEnvironmentVariables\"\x82\x04\n" +
 	"\x15OpenTelemetrySettings\x12#\n" +
 	"\rotlp_endpoint\x18\x01 \x01(\tR\fotlpEndpoint\x126\n" +
 	"\aheaders\x18\x02 \x03(\v2\x1c.namespace.stdlib.HttpHeaderR\aheaders\x12b\n" +
