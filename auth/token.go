@@ -14,6 +14,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"strings"
 	"sync"
 	"time"
 
@@ -29,26 +30,24 @@ import (
 )
 
 func TenantCertificateSource(tokenSource api.TokenSource) api.CertificateSource {
+	endpoint := apienv.IAMEndpoint()
 	return tenantCertificateSource{
 		tokenSource: tokenSource,
+		endpoint:    endpoint,
 		client: iamv1betaconnect.NewTenantServiceClient(
 			http.DefaultClient,
-			apienv.IAMEndpoint(),
+			endpoint,
 		),
 	}
 }
 
 type tenantCertificateSource struct {
 	tokenSource api.TokenSource
+	endpoint    string
 	client      iamv1betaconnect.TenantServiceClient
 }
 
 func (ts tenantCertificateSource) IssueCertificate(ctx context.Context, minDuration time.Duration, force bool) (tls.Certificate, error) {
-	tenantToken, err := ts.tokenSource.IssueToken(ctx, minDuration, force)
-	if err != nil {
-		return tls.Certificate{}, err
-	}
-
 	privateKey, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
 	if err != nil {
 		return tls.Certificate{}, err
@@ -63,7 +62,15 @@ func (ts tenantCertificateSource) IssueCertificate(ctx context.Context, minDurat
 	req := connect.NewRequest(&iamv1beta.ExchangeTenantTokenForClientCertRequest{
 		PublicKeyPem: string(publicKeyPEM),
 	})
-	req.Header().Set("Authorization", "Bearer "+tenantToken)
+
+	endpoint := ts.endpoint
+	if endpoint == "" {
+		endpoint = apienv.IAMEndpoint()
+	}
+	target := strings.TrimRight(endpoint, "/") + iamv1betaconnect.TenantServiceExchangeTenantTokenForClientCertProcedure
+	if err := api.SetHTTPHeaderAuth(ctx, req.Header(), http.MethodPost, target, ts.tokenSource, minDuration, force); err != nil {
+		return tls.Certificate{}, err
+	}
 
 	resp, err := ts.client.ExchangeTenantTokenForClientCert(ctx, req)
 	if err != nil {

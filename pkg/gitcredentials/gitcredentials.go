@@ -143,11 +143,6 @@ func requireMatchingScope(repositoryURL, urlScope string) error {
 }
 
 func Fetch(ctx context.Context, endpoint string, tokenSource api.TokenSource, repositoryURL string, httpClient *http.Client) (*ObtainGitCredentialsForRepositoryResponse, error) {
-	bearer, err := tokenSource.IssueToken(ctx, 5*time.Minute, false)
-	if err != nil {
-		return nil, err
-	}
-
 	body, err := json.Marshal(map[string]string{"repository_url": repositoryURL})
 	if err != nil {
 		return nil, fmt.Errorf("failed to marshal request: %w", err)
@@ -158,7 +153,9 @@ func Fetch(ctx context.Context, endpoint string, tokenSource api.TokenSource, re
 		return nil, err
 	}
 	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+bearer)
+	if err := api.SetHTTPRequestAuth(ctx, req, tokenSource, 5*time.Minute, false); err != nil {
+		return nil, err
+	}
 
 	if httpClient == nil {
 		httpClient = http.DefaultClient

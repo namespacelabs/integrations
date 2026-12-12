@@ -29,13 +29,10 @@ func WithProduceOIDCWorkloadToken(authsrc api.TokenSource) func(context.Context,
 			return "", err
 		}
 
-		bt, err := authsrc.IssueToken(ctx, 30*time.Minute, false)
-		if err != nil {
+		httpReq.Header.Add("content-type", "application/json")
+		if err := api.SetHTTPRequestAuth(ctx, httpReq, authsrc, 30*time.Minute, false); err != nil {
 			return "", err
 		}
-
-		httpReq.Header.Add("content-type", "application/json")
-		httpReq.Header.Add("authorization", "Bearer "+bt)
 
 		log.Printf("Obtaining id_token")
 

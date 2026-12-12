@@ -149,13 +149,10 @@ func fetch(ctx context.Context, token api.TokenSource, repository, secretID stri
 		return "", err
 	}
 
-	bt, err := token.IssueToken(ctx, 5*time.Minute, false)
-	if err != nil {
+	req.Header.Set("Content-Type", "application/json")
+	if err := api.SetHTTPRequestAuth(ctx, req, token, 5*time.Minute, false); err != nil {
 		return "", err
 	}
-
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+bt)
 
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {

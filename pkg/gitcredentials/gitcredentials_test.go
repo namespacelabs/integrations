@@ -382,3 +382,42 @@ func TestGetEndToEnd(t *testing.T) {
 		t.Errorf("Get output = %q, want %q", out.String(), want)
 	}
 }
+
+type dpopGitTokenSource struct {
+	grant string
+}
+
+func (s dpopGitTokenSource) IssueToken(context.Context, time.Duration, bool) (string, error) {
+	return s.grant, nil
+}
+
+func (s dpopGitTokenSource) AuthenticateRequest(_ context.Context, _ time.Duration, _ bool, binding api.RequestAuthBinding) (api.RequestAuthHeaders, error) {
+	return api.RequestAuthHeaders{
+		Authorization: "DPoP " + s.grant,
+		DPoP:          "dpop|" + binding.Method + "|" + binding.Target,
+	}, nil
+}
+
+func TestFetchWithDPoP(t *testing.T) {
+	var gotAuth, gotDPoP string
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		gotAuth = r.Header.Get("Authorization")
+		gotDPoP = r.Header.Get("DPoP")
+		w.Header().Set("Content-Type", "application/json")
+		fmt.Fprintf(w, `{"provider":"PROVIDER_GITHUB","urlScope":"https://github.com/","headers":[{"name":"Authorization","value":%q}]}`,
+			basicAuthorization("x-access-token", "ghs_token"))
+	}))
+	defer server.Close()
+
+	endpoint := server.URL + ObtainGitCredentialsPath
+	_, err := Fetch(context.Background(), endpoint, dpopGitTokenSource{grant: "nscy_git"}, "https://github.com/org/repo", server.Client())
+	if err != nil {
+		t.Fatalf("Fetch() error = %v", err)
+	}
+	if gotAuth != "DPoP nscy_git" {
+		t.Errorf("Authorization = %q, want %q", gotAuth, "DPoP nscy_git")
+	}
+	if gotDPoP != "dpop|POST|"+endpoint {
+		t.Errorf("DPoP = %q, want %q", gotDPoP, "dpop|POST|"+endpoint)
+	}
+}
