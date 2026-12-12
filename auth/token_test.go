@@ -11,16 +11,23 @@ import (
 	"encoding/json"
 	"encoding/pem"
 	"math/big"
+	"net"
+	"net/http"
 	"net/http/httptest"
+	"os"
+	"path/filepath"
 	"testing"
 	"time"
 
 	"connectrpc.com/connect"
 	"github.com/stretchr/testify/assert"
+	"google.golang.org/grpc"
+	"google.golang.org/protobuf/types/known/timestamppb"
 	"namespacelabs.dev/integrations/api"
 	"namespacelabs.dev/integrations/auth/workloadidentity"
 	iamv1beta "namespacelabs.dev/integrations/proto/namespace/cloud/iam/v1beta"
 	"namespacelabs.dev/integrations/proto/namespace/cloud/iam/v1beta/iamv1betaconnect"
+	workloadpb "namespacelabs.dev/integrations/proto/namespace/workload"
 )
 
 func TestTenantCertificateSourceExchangesTenantToken(t *testing.T) {
@@ -173,7 +180,7 @@ func TestExtractClaimsPQCWorkloadGrant(t *testing.T) {
 	payload, err := json.Marshal(workloadidentity.GrantClaims{
 		TokenID:        "tk_pqc_1",
 		Issuer:         "https://compute.zrh2.namespaceapis.com",
-		Audience:       "namespace:api",
+		Audience:       "namespaceapis.com",
 		Subject:        "inst_123",
 		IssuedAt:       1797000000,
 		NotBefore:      1796999970,
@@ -206,4 +213,139 @@ func TestExtractClaimsPQCWorkloadGrant(t *testing.T) {
 		assert.Equal(t, "https://compute.zrh2.namespaceapis.com", claims.Issuer)
 		assert.Equal(t, int64(1797000300), claims.ExpiresAt.Unix())
 	}
+}
+
+type stubWorkloadHost struct {
+	workloadpb.UnimplementedInstanceKeysServer
+	workloadpb.UnimplementedWorkloadIdentityServer
+
+	pubKey []byte
+	keyID  string
+	grant  string
+}
+
+func (s *stubWorkloadHost) GetPublicKey(_ context.Context, _ *workloadpb.GetPublicKeyRequest) (*workloadpb.InstanceKey, error) {
+	return &workloadpb.InstanceKey{
+		KeyId:     s.keyID,
+		Algorithm: workloadpb.KeyAlgorithm_KEY_ALGORITHM_ML_DSA_44,
+		PublicKey: s.pubKey,
+		CreatedAt: timestamppb.New(time.Now().UTC()),
+	}, nil
+}
+
+func (s *stubWorkloadHost) Sign(_ context.Context, _ *workloadpb.SignRequest) (*workloadpb.SignResponse, error) {
+	return &workloadpb.SignResponse{
+		Signature: make([]byte, workloadidentity.MLDSA44SignatureSize),
+	}, nil
+}
+
+func (s *stubWorkloadHost) FetchCredential(_ context.Context, req *workloadpb.FetchCredentialRequest) (*workloadpb.FetchCredentialResponse, error) {
+	return &workloadpb.FetchCredentialResponse{
+		Credential: s.grant + ":" + req.GetAudience(),
+		ExpiresAt:  timestamppb.New(time.Now().UTC().Add(5 * time.Minute)),
+	}, nil
+}
+
+func startStubWorkloadHost(t *testing.T, grant string) string {
+	t.Helper()
+	pub := make([]byte, workloadidentity.MLDSA44PublicKeySize)
+	pub[0] = 0x55
+	stub := &stubWorkloadHost{
+		pubKey: pub,
+		keyID:  workloadidentity.KeyID(pub),
+		grant:  grant,
+	}
+
+	lis, err := net.Listen("tcp", "127.0.0.1:0")
+	if !assert.NoError(t, err) {
+		t.FailNow()
+	}
+	srv := grpc.NewServer()
+	workloadpb.RegisterInstanceKeysServer(srv, stub)
+	workloadpb.RegisterWorkloadIdentityServer(srv, stub)
+	go func() { _ = srv.Serve(lis) }()
+	t.Cleanup(srv.Stop)
+	return lis.Addr().String()
+}
+
+func TestLoadWorkloadCredentialsByMetadataMode(t *testing.T) {
+	endpoint := startStubWorkloadHost(t, "nscy_live_grant")
+
+	t.Run("static mode loads token file", func(t *testing.T) {
+		dir := t.TempDir()
+		tokPath := filepath.Join(dir, "token.json")
+		mdPath := filepath.Join(dir, "metadata.json")
+		assert.NoError(t, os.WriteFile(tokPath, []byte(`{"bearer_token":"nsct_static"}`), 0o600))
+		assert.NoError(t, os.WriteFile(mdPath, []byte(`{"host_control_endpoint":"`+endpoint+`","workload_auth_mode":"static"}`), 0o600))
+
+		t.Setenv("NSC_TOKEN_FILE", tokPath)
+		t.Setenv(workloadidentity.MetadataFileEnvVar, mdPath)
+		t.Setenv(workloadidentity.EndpointEnvVar, "")
+
+		for _, loader := range []func() (api.TokenSource, error){LoadWorkloadToken, LoadDefaults} {
+			src, err := loader()
+			if !assert.NoError(t, err) {
+				return
+			}
+			hdrs := http.Header{}
+			assert.NoError(t, api.SetHTTPHeaderAuth(context.Background(), hdrs, http.MethodPost, "https://api.example/rpc", src, time.Minute, false))
+			assert.Equal(t, "Bearer nsct_static", hdrs.Get("Authorization"))
+			assert.Empty(t, hdrs.Get("DPoP"))
+		}
+	})
+
+	t.Run("dpop mode uses host workload identity even when token file is set or absent", func(t *testing.T) {
+		dir := t.TempDir()
+		tokPath := filepath.Join(dir, "token.json")
+		mdPath := filepath.Join(dir, "metadata.json")
+		assert.NoError(t, os.WriteFile(mdPath, []byte(`{"host_control_endpoint":"`+endpoint+`","workload_auth_mode":"dpop"}`), 0o600))
+
+		t.Setenv("NSC_TOKEN_FILE", tokPath) // intentionally absent on disk
+		t.Setenv(workloadidentity.MetadataFileEnvVar, mdPath)
+		t.Setenv(workloadidentity.EndpointEnvVar, "")
+
+		for _, loader := range []func() (api.TokenSource, error){LoadWorkloadToken, LoadDefaults} {
+			src, err := loader()
+			if !assert.NoError(t, err) {
+				return
+			}
+			hdrs := http.Header{}
+			assert.NoError(t, api.SetHTTPHeaderAuth(context.Background(), hdrs, http.MethodPost, "https://api.example/rpc", src, time.Minute, false))
+			assert.Equal(t, "DPoP nscy_live_grant:namespaceapis.com", hdrs.Get("Authorization"))
+			assert.NotEmpty(t, hdrs.Get("DPoP"))
+		}
+	})
+
+	t.Run("explicit token file without metadata env reads sibling metadata", func(t *testing.T) {
+		dir := t.TempDir()
+		tokPath := filepath.Join(dir, "token.json")
+		assert.NoError(t, os.WriteFile(tokPath, []byte(`{"bearer_token":"nsct_custom"}`), 0o600))
+
+		t.Setenv("NSC_TOKEN_FILE", tokPath)
+		t.Setenv(workloadidentity.MetadataFileEnvVar, "")
+		t.Setenv(workloadidentity.EndpointEnvVar, "")
+
+		src, err := LoadDefaults()
+		if assert.NoError(t, err) {
+			tok, err := src.IssueToken(context.Background(), time.Minute, false)
+			assert.NoError(t, err)
+			assert.Equal(t, "nsct_custom", tok)
+		}
+	})
+
+	t.Run("invalid workload_auth_mode fails closed", func(t *testing.T) {
+		dir := t.TempDir()
+		tokPath := filepath.Join(dir, "token.json")
+		mdPath := filepath.Join(dir, "metadata.json")
+		assert.NoError(t, os.WriteFile(tokPath, []byte(`{"bearer_token":"nsct_static"}`), 0o600))
+		assert.NoError(t, os.WriteFile(mdPath, []byte(`{"workload_auth_mode":"bogus"}`), 0o600))
+
+		t.Setenv("NSC_TOKEN_FILE", tokPath)
+		t.Setenv(workloadidentity.MetadataFileEnvVar, mdPath)
+
+		_, err := LoadWorkloadToken()
+		assert.Error(t, err)
+		_, err = LoadDefaults()
+		assert.Error(t, err)
+	})
 }

@@ -26,8 +26,21 @@ const (
 	MetadataFileEnvVar      = "NSC_METADATA_FILE"
 	DefaultMetadataPath     = "/var/run/nsc/metadata.json"
 	DefaultMetadataURL      = "http://169.254.169.42/latest"
+	DefaultAudience         = "namespaceapis.com"
 	credentialRefreshMargin = 30 * time.Second
 )
+
+type WorkloadAuthMode string
+
+const (
+	WorkloadAuthModeStatic WorkloadAuthMode = "static"
+	WorkloadAuthModeDPoP   WorkloadAuthMode = "dpop"
+)
+
+type InstanceMetadata struct {
+	HostControlEndpoint string           `json:"host_control_endpoint"`
+	WorkloadAuthMode    WorkloadAuthMode `json:"workload_auth_mode"`
+}
 
 type InstanceKey struct {
 	KeyID     string
@@ -61,6 +74,48 @@ type DiscoverOptions struct {
 	HTTPClient   *http.Client
 }
 
+// DiscoverMetadata reads instance metadata from metadata.json and falls back
+// to the instance metadata service when fields are absent.
+func DiscoverMetadata(ctx context.Context) (InstanceMetadata, error) {
+	return DiscoverMetadataWithOptions(ctx, DiscoverOptions{})
+}
+
+func DiscoverMetadataWithOptions(ctx context.Context, opts DiscoverOptions) (InstanceMetadata, error) {
+	mdPath := resolveMetadataPath(opts.MetadataPath)
+
+	md, err := ReadMetadataFile(mdPath)
+	if err != nil && !os.IsNotExist(err) {
+		return InstanceMetadata{}, fmt.Errorf("read %s: %w", mdPath, err)
+	}
+
+	if ep := strings.TrimSpace(os.Getenv(EndpointEnvVar)); ep != "" {
+		md.HostControlEndpoint = ep
+	}
+
+	if md.HostControlEndpoint != "" && md.WorkloadAuthMode != "" {
+		return md, nil
+	}
+
+	mdURL := opts.MetadataURL
+	if mdURL == "" {
+		mdURL = DefaultMetadataURL
+	}
+	remote, err := readMetadataFromURL(ctx, mdURL, opts.HTTPClient)
+	if err != nil {
+		if md.HostControlEndpoint != "" || md.WorkloadAuthMode != "" {
+			return md, nil
+		}
+		return InstanceMetadata{}, fmt.Errorf("discover instance metadata: %w", err)
+	}
+	if md.HostControlEndpoint == "" {
+		md.HostControlEndpoint = remote.HostControlEndpoint
+	}
+	if md.WorkloadAuthMode == "" {
+		md.WorkloadAuthMode = remote.WorkloadAuthMode
+	}
+	return md, nil
+}
+
 // DiscoverEndpoint locates the host control gRPC endpoint inside a Namespace
 // instance by checking NSC_HOST_CONTROL_ENDPOINT, metadata.json, and the
 // instance metadata service in order.
@@ -73,16 +128,9 @@ func DiscoverEndpointWithOptions(ctx context.Context, opts DiscoverOptions) (str
 		return ep, nil
 	}
 
-	mdPath := opts.MetadataPath
-	if mdPath == "" {
-		if envPath := strings.TrimSpace(os.Getenv(MetadataFileEnvVar)); envPath != "" {
-			mdPath = envPath
-		} else {
-			mdPath = DefaultMetadataPath
-		}
-	}
-	if ep, err := readEndpointFromMetadataFile(mdPath); err == nil && ep != "" {
-		return ep, nil
+	mdPath := resolveMetadataPath(opts.MetadataPath)
+	if md, err := ReadMetadataFile(mdPath); err == nil && md.HostControlEndpoint != "" {
+		return md.HostControlEndpoint, nil
 	} else if err != nil && !os.IsNotExist(err) {
 		return "", fmt.Errorf("read %s: %w", mdPath, err)
 	}
@@ -91,37 +139,43 @@ func DiscoverEndpointWithOptions(ctx context.Context, opts DiscoverOptions) (str
 	if mdURL == "" {
 		mdURL = DefaultMetadataURL
 	}
-	ep, err := readEndpointFromMetadataURL(ctx, mdURL, opts.HTTPClient)
+	remote, err := readMetadataFromURL(ctx, mdURL, opts.HTTPClient)
 	if err != nil {
 		return "", fmt.Errorf("discover host control endpoint: %w", err)
 	}
-	if ep == "" {
+	if remote.HostControlEndpoint == "" {
 		return "", errors.New("host_control_endpoint missing from instance metadata")
 	}
-	return ep, nil
+	return remote.HostControlEndpoint, nil
 }
 
-func readEndpointFromMetadataFile(path string) (string, error) {
+func resolveMetadataPath(override string) string {
+	if override != "" {
+		return override
+	}
+	if envPath := strings.TrimSpace(os.Getenv(MetadataFileEnvVar)); envPath != "" {
+		return envPath
+	}
+	return DefaultMetadataPath
+}
+
+// ReadMetadataFile reads and validates workload identity fields from a local
+// metadata.json file.
+func ReadMetadataFile(path string) (InstanceMetadata, error) {
 	raw, err := os.ReadFile(path)
 	if err != nil {
-		return "", err
+		return InstanceMetadata{}, err
 	}
-	var md struct {
-		HostControlEndpoint string `json:"host_control_endpoint"`
-	}
-	if err := json.Unmarshal(raw, &md); err != nil {
-		return "", err
-	}
-	return strings.TrimSpace(md.HostControlEndpoint), nil
+	return parseInstanceMetadata(raw)
 }
 
-func readEndpointFromMetadataURL(ctx context.Context, metadataURL string, httpClient *http.Client) (string, error) {
+func readMetadataFromURL(ctx context.Context, metadataURL string, httpClient *http.Client) (InstanceMetadata, error) {
 	reqCtx, cancel := context.WithTimeout(ctx, 2*time.Second)
 	defer cancel()
 
 	req, err := http.NewRequestWithContext(reqCtx, http.MethodGet, metadataURL, nil)
 	if err != nil {
-		return "", err
+		return InstanceMetadata{}, err
 	}
 	req.Header.Set("Accept", "application/json")
 	if httpClient == nil {
@@ -129,19 +183,32 @@ func readEndpointFromMetadataURL(ctx context.Context, metadataURL string, httpCl
 	}
 	resp, err := httpClient.Do(req)
 	if err != nil {
-		return "", err
+		return InstanceMetadata{}, err
 	}
 	defer resp.Body.Close()
 	if resp.StatusCode != http.StatusOK {
-		return "", fmt.Errorf("instance metadata service returned %s", resp.Status)
+		return InstanceMetadata{}, fmt.Errorf("instance metadata service returned %s", resp.Status)
 	}
-	var md struct {
-		HostControlEndpoint string `json:"host_control_endpoint"`
+	var raw json.RawMessage
+	if err := json.NewDecoder(resp.Body).Decode(&raw); err != nil {
+		return InstanceMetadata{}, err
 	}
-	if err := json.NewDecoder(resp.Body).Decode(&md); err != nil {
-		return "", err
+	return parseInstanceMetadata(raw)
+}
+
+func parseInstanceMetadata(raw []byte) (InstanceMetadata, error) {
+	var md InstanceMetadata
+	if err := json.Unmarshal(raw, &md); err != nil {
+		return InstanceMetadata{}, err
 	}
-	return strings.TrimSpace(md.HostControlEndpoint), nil
+	md.HostControlEndpoint = strings.TrimSpace(md.HostControlEndpoint)
+	md.WorkloadAuthMode = WorkloadAuthMode(strings.TrimSpace(string(md.WorkloadAuthMode)))
+	switch md.WorkloadAuthMode {
+	case "", WorkloadAuthModeStatic, WorkloadAuthModeDPoP:
+		return md, nil
+	default:
+		return InstanceMetadata{}, fmt.Errorf("unsupported workload_auth_mode %q", md.WorkloadAuthMode)
+	}
 }
 
 // Dial discovers the vmhost guest control endpoint and returns a Client connected to it.

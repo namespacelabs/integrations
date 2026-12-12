@@ -22,6 +22,7 @@ import (
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/protobuf/types/known/durationpb"
 	"namespacelabs.dev/integrations/api"
+	"namespacelabs.dev/integrations/auth/workloadidentity"
 	"namespacelabs.dev/integrations/nsc/apienv"
 	"namespacelabs.dev/integrations/nsc/grpcapi"
 	iamv1beta "namespacelabs.dev/integrations/proto/namespace/cloud/iam/v1beta"
@@ -183,17 +184,16 @@ func (t *loadedToken) IssueToken(ctx context.Context, minDur time.Duration, skip
 	return t.BearerToken, nil
 }
 
-func LoadDefaults() (api.TokenSource, error) {
-	if tf := os.Getenv("NSC_TOKEN_FILE"); tf != "" {
-		return loadFromFile(tf)
-	}
+const defaultWorkloadTokenPath = "/var/run/nsc/token.json"
 
-	t, err := loadFromFile("/var/run/nsc/token.json")
+func LoadDefaults() (api.TokenSource, error) {
+	tokenPath, metadataPath := resolveWorkloadPaths()
+	t, err := loadWorkloadToken(tokenPath, metadataPath)
 	if err == nil {
 		return t, nil
 	}
 
-	if !os.IsNotExist(err) {
+	if strings.TrimSpace(os.Getenv("NSC_TOKEN_FILE")) != "" || !os.IsNotExist(err) {
 		return nil, err
 	}
 
@@ -217,11 +217,67 @@ func LoadUserToken() (api.TokenSource, error) {
 }
 
 func LoadWorkloadToken() (api.TokenSource, error) {
-	if tf := os.Getenv("NSC_TOKEN_FILE"); tf != "" {
-		return loadFromFile(tf)
+	tokenPath, metadataPath := resolveWorkloadPaths()
+	return loadWorkloadToken(tokenPath, metadataPath)
+}
+
+func resolveWorkloadPaths() (tokenPath, metadataPath string) {
+	envToken := strings.TrimSpace(os.Getenv("NSC_TOKEN_FILE"))
+	envMetadata := strings.TrimSpace(os.Getenv(workloadidentity.MetadataFileEnvVar))
+
+	tokenPath = defaultWorkloadTokenPath
+	if envToken != "" {
+		tokenPath = envToken
 	}
 
-	return loadFromFile("/var/run/nsc/token.json")
+	switch {
+	case envMetadata != "":
+		metadataPath = envMetadata
+	case envToken != "":
+		metadataPath = filepath.Join(filepath.Dir(envToken), "metadata.json")
+	default:
+		metadataPath = workloadidentity.DefaultMetadataPath
+	}
+
+	return tokenPath, metadataPath
+}
+
+func loadWorkloadToken(tokenPath, metadataPath string) (api.TokenSource, error) {
+	md, err := workloadidentity.ReadMetadataFile(metadataPath)
+	if err != nil && !os.IsNotExist(err) {
+		return nil, fmt.Errorf("read instance metadata %s: %w", metadataPath, err)
+	}
+
+	mode := md.WorkloadAuthMode
+	if mode == "" {
+		mode = workloadidentity.WorkloadAuthModeStatic
+	}
+
+	switch mode {
+	case workloadidentity.WorkloadAuthModeStatic:
+		return loadFromFile(tokenPath)
+	case workloadidentity.WorkloadAuthModeDPoP:
+		endpoint := strings.TrimSpace(os.Getenv(workloadidentity.EndpointEnvVar))
+		if endpoint == "" {
+			endpoint = md.HostControlEndpoint
+		}
+		if endpoint == "" {
+			endpoint, err = workloadidentity.DiscoverEndpointWithOptions(context.Background(), workloadidentity.DiscoverOptions{
+				MetadataPath: metadataPath,
+			})
+			if err != nil {
+				return nil, fmt.Errorf("discover workload identity endpoint: %w", err)
+			}
+		}
+
+		client, err := workloadidentity.DialEndpoint(context.Background(), endpoint)
+		if err != nil {
+			return nil, fmt.Errorf("dial workload identity endpoint %s: %w", endpoint, err)
+		}
+		return client.TokenSource(workloadidentity.DefaultAudience), nil
+	default:
+		return nil, fmt.Errorf("unsupported workload_auth_mode %q", mode)
+	}
 }
 
 // LoadLocalToken returns a TokenSource that reloads the token from the
