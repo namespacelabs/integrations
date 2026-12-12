@@ -24,13 +24,10 @@ func DialEndpoint(ctx context.Context, debugLog io.Writer, token api.TokenSource
 		HandshakeTimeout: 15 * time.Second,
 	}
 
-	bt, err := token.IssueToken(ctx, 5*time.Minute, false)
-	if err != nil {
+	hdrs := http.Header{}
+	if err := api.SetHTTPHeaderAuth(ctx, hdrs, http.MethodGet, endpoint, token, 5*time.Minute, false); err != nil {
 		return nil, err
 	}
-
-	hdrs := http.Header{}
-	hdrs.Add("Authorization", "Bearer "+bt)
 
 	t := time.Now()
 	wsConn, _, err := d.DialContext(ctx, endpoint, hdrs)

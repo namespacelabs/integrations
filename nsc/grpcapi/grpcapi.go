@@ -119,6 +119,27 @@ type credWrapper struct {
 }
 
 func (auth credWrapper) GetRequestMetadata(ctx context.Context, uri ...string) (map[string]string, error) {
+	if ra, ok := auth.token.(api.RequestAuthenticator); ok {
+		ri, ok := credentials.RequestInfoFromContext(ctx)
+		if !ok || ri.Method == "" {
+			return nil, fmt.Errorf("gRPC method unavailable for proof-of-possession binding")
+		}
+		hdrs, err := ra.AuthenticateRequest(ctx, 5*time.Minute, false, api.RequestAuthBinding{
+			Method: "GRPC",
+			Target: ri.Method,
+		})
+		if err != nil {
+			return nil, err
+		}
+		md := map[string]string{
+			"authorization": hdrs.Authorization,
+		}
+		if hdrs.DPoP != "" {
+			md["dpop"] = hdrs.DPoP
+		}
+		return md, nil
+	}
+
 	token, err := auth.token.IssueToken(ctx, 5*time.Minute, false)
 	if err != nil {
 		return nil, err
