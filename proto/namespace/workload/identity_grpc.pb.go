@@ -4,7 +4,7 @@
 // - protoc             (unknown)
 // source: identity.proto
 
-package guest
+package workload
 
 import (
 	context "context"
@@ -19,9 +19,9 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	InstanceKeys_GetPublicKey_FullMethodName      = "/nsl.vm.guest.InstanceKeys/GetPublicKey"
-	InstanceKeys_GetKeyCertificate_FullMethodName = "/nsl.vm.guest.InstanceKeys/GetKeyCertificate"
-	InstanceKeys_Sign_FullMethodName              = "/nsl.vm.guest.InstanceKeys/Sign"
+	InstanceKeys_GetPublicKey_FullMethodName      = "/namespace.workload.InstanceKeys/GetPublicKey"
+	InstanceKeys_GetKeyCertificate_FullMethodName = "/namespace.workload.InstanceKeys/GetKeyCertificate"
+	InstanceKeys_Sign_FullMethodName              = "/namespace.workload.InstanceKeys/Sign"
 )
 
 // InstanceKeysClient is the client API for InstanceKeys service.
@@ -176,7 +176,7 @@ func _InstanceKeys_Sign_Handler(srv interface{}, ctx context.Context, dec func(i
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var InstanceKeys_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "nsl.vm.guest.InstanceKeys",
+	ServiceName: "namespace.workload.InstanceKeys",
 	HandlerType: (*InstanceKeysServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
@@ -197,7 +197,7 @@ var InstanceKeys_ServiceDesc = grpc.ServiceDesc{
 }
 
 const (
-	WorkloadIdentity_FetchCredential_FullMethodName = "/nsl.vm.guest.WorkloadIdentity/FetchCredential"
+	WorkloadIdentity_FetchCredential_FullMethodName = "/namespace.workload.WorkloadIdentity/FetchCredential"
 )
 
 // WorkloadIdentityClient is the client API for WorkloadIdentity service.
@@ -286,7 +286,7 @@ func _WorkloadIdentity_FetchCredential_Handler(srv interface{}, ctx context.Cont
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var WorkloadIdentity_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "nsl.vm.guest.WorkloadIdentity",
+	ServiceName: "namespace.workload.WorkloadIdentity",
 	HandlerType: (*WorkloadIdentityServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{

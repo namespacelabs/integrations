@@ -4,7 +4,7 @@
 // 	protoc        (unknown)
 // source: identity.proto
 
-package guest
+package workload
 
 import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
@@ -161,7 +161,7 @@ func (x *GetKeyCertificateRequest) GetKeyId() string {
 type InstanceKey struct {
 	state     protoimpl.MessageState `protogen:"open.v1"`
 	KeyId     string                 `protobuf:"bytes,1,opt,name=key_id,json=keyId,proto3" json:"key_id,omitempty"`
-	Algorithm KeyAlgorithm           `protobuf:"varint,2,opt,name=algorithm,proto3,enum=nsl.vm.guest.KeyAlgorithm" json:"algorithm,omitempty"`
+	Algorithm KeyAlgorithm           `protobuf:"varint,2,opt,name=algorithm,proto3,enum=namespace.workload.KeyAlgorithm" json:"algorithm,omitempty"`
 	// Raw FIPS 204 ML-DSA-44 public key bytes (1312 bytes).
 	PublicKey     []byte                 `protobuf:"bytes,3,opt,name=public_key,json=publicKey,proto3" json:"public_key,omitempty"`
 	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
@@ -505,20 +505,20 @@ var File_identity_proto protoreflect.FileDescriptor
 
 const file_identity_proto_rawDesc = "" +
 	"\n" +
-	"\x0eidentity.proto\x12\fnsl.vm.guest\x1a\x1fgoogle/protobuf/timestamp.proto\",\n" +
+	"\x0eidentity.proto\x12\x12namespace.workload\x1a\x1fgoogle/protobuf/timestamp.proto\",\n" +
 	"\x13GetPublicKeyRequest\x12\x15\n" +
 	"\x06key_id\x18\x01 \x01(\tR\x05keyId\"1\n" +
 	"\x18GetKeyCertificateRequest\x12\x15\n" +
-	"\x06key_id\x18\x01 \x01(\tR\x05keyId\"\xb8\x01\n" +
+	"\x06key_id\x18\x01 \x01(\tR\x05keyId\"\xbe\x01\n" +
 	"\vInstanceKey\x12\x15\n" +
-	"\x06key_id\x18\x01 \x01(\tR\x05keyId\x128\n" +
-	"\talgorithm\x18\x02 \x01(\x0e2\x1a.nsl.vm.guest.KeyAlgorithmR\talgorithm\x12\x1d\n" +
+	"\x06key_id\x18\x01 \x01(\tR\x05keyId\x12>\n" +
+	"\talgorithm\x18\x02 \x01(\x0e2 .namespace.workload.KeyAlgorithmR\talgorithm\x12\x1d\n" +
 	"\n" +
 	"public_key\x18\x03 \x01(\fR\tpublicKey\x129\n" +
 	"\n" +
-	"created_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\"w\n" +
-	"\x0eKeyCertificate\x12+\n" +
-	"\x03key\x18\x01 \x01(\v2\x19.nsl.vm.guest.InstanceKeyR\x03key\x12 \n" +
+	"created_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\"}\n" +
+	"\x0eKeyCertificate\x121\n" +
+	"\x03key\x18\x01 \x01(\v2\x1f.namespace.workload.InstanceKeyR\x03key\x12 \n" +
 	"\vcertificate\x18\x02 \x01(\tR\vcertificate\x12\x16\n" +
 	"\x06issuer\x18\x03 \x01(\tR\x06issuer\"X\n" +
 	"\vSignRequest\x12\x15\n" +
@@ -538,14 +538,14 @@ const file_identity_proto_rawDesc = "" +
 	"expires_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt*J\n" +
 	"\fKeyAlgorithm\x12\x1d\n" +
 	"\x19KEY_ALGORITHM_UNSPECIFIED\x10\x00\x12\x1b\n" +
-	"\x17KEY_ALGORITHM_ML_DSA_44\x10\x012\xf6\x01\n" +
-	"\fInstanceKeys\x12L\n" +
-	"\fGetPublicKey\x12!.nsl.vm.guest.GetPublicKeyRequest\x1a\x19.nsl.vm.guest.InstanceKey\x12Y\n" +
-	"\x11GetKeyCertificate\x12&.nsl.vm.guest.GetKeyCertificateRequest\x1a\x1c.nsl.vm.guest.KeyCertificate\x12=\n" +
-	"\x04Sign\x12\x19.nsl.vm.guest.SignRequest\x1a\x1a.nsl.vm.guest.SignResponse2r\n" +
-	"\x10WorkloadIdentity\x12^\n" +
-	"\x0fFetchCredential\x12$.nsl.vm.guest.FetchCredentialRequest\x1a%.nsl.vm.guest.FetchCredentialResponseB\xac\x01\n" +
-	"\x10com.nsl.vm.guestB\rIdentityProtoP\x01Z7namespacelabs.dev/integrations/proto/nsl/vm/guest;guest\xa2\x02\x03NVG\xaa\x02\fNsl.Vm.Guest\xca\x02\fNsl\\Vm\\Guest\xe2\x02\x18Nsl\\Vm\\Guest\\GPBMetadata\xea\x02\x0eNsl::Vm::Guestb\x06proto3"
+	"\x17KEY_ALGORITHM_ML_DSA_44\x10\x012\x9a\x02\n" +
+	"\fInstanceKeys\x12X\n" +
+	"\fGetPublicKey\x12'.namespace.workload.GetPublicKeyRequest\x1a\x1f.namespace.workload.InstanceKey\x12e\n" +
+	"\x11GetKeyCertificate\x12,.namespace.workload.GetKeyCertificateRequest\x1a\".namespace.workload.KeyCertificate\x12I\n" +
+	"\x04Sign\x12\x1f.namespace.workload.SignRequest\x1a .namespace.workload.SignResponse2~\n" +
+	"\x10WorkloadIdentity\x12j\n" +
+	"\x0fFetchCredential\x12*.namespace.workload.FetchCredentialRequest\x1a+.namespace.workload.FetchCredentialResponseB\xd4\x01\n" +
+	"\x16com.namespace.workloadB\rIdentityProtoP\x01Z@namespacelabs.dev/integrations/proto/namespace/workload;workload\xa2\x02\x03NWX\xaa\x02\x12Namespace.Workload\xca\x02\x13Namespace_\\Workload\xe2\x02\x1fNamespace_\\Workload\\GPBMetadata\xea\x02\x13Namespace::Workloadb\x06proto3"
 
 var (
 	file_identity_proto_rawDescOnce sync.Once
@@ -562,30 +562,30 @@ func file_identity_proto_rawDescGZIP() []byte {
 var file_identity_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_identity_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
 var file_identity_proto_goTypes = []any{
-	(KeyAlgorithm)(0),                // 0: nsl.vm.guest.KeyAlgorithm
-	(*GetPublicKeyRequest)(nil),      // 1: nsl.vm.guest.GetPublicKeyRequest
-	(*GetKeyCertificateRequest)(nil), // 2: nsl.vm.guest.GetKeyCertificateRequest
-	(*InstanceKey)(nil),              // 3: nsl.vm.guest.InstanceKey
-	(*KeyCertificate)(nil),           // 4: nsl.vm.guest.KeyCertificate
-	(*SignRequest)(nil),              // 5: nsl.vm.guest.SignRequest
-	(*SignResponse)(nil),             // 6: nsl.vm.guest.SignResponse
-	(*FetchCredentialRequest)(nil),   // 7: nsl.vm.guest.FetchCredentialRequest
-	(*FetchCredentialResponse)(nil),  // 8: nsl.vm.guest.FetchCredentialResponse
+	(KeyAlgorithm)(0),                // 0: namespace.workload.KeyAlgorithm
+	(*GetPublicKeyRequest)(nil),      // 1: namespace.workload.GetPublicKeyRequest
+	(*GetKeyCertificateRequest)(nil), // 2: namespace.workload.GetKeyCertificateRequest
+	(*InstanceKey)(nil),              // 3: namespace.workload.InstanceKey
+	(*KeyCertificate)(nil),           // 4: namespace.workload.KeyCertificate
+	(*SignRequest)(nil),              // 5: namespace.workload.SignRequest
+	(*SignResponse)(nil),             // 6: namespace.workload.SignResponse
+	(*FetchCredentialRequest)(nil),   // 7: namespace.workload.FetchCredentialRequest
+	(*FetchCredentialResponse)(nil),  // 8: namespace.workload.FetchCredentialResponse
 	(*timestamppb.Timestamp)(nil),    // 9: google.protobuf.Timestamp
 }
 var file_identity_proto_depIdxs = []int32{
-	0, // 0: nsl.vm.guest.InstanceKey.algorithm:type_name -> nsl.vm.guest.KeyAlgorithm
-	9, // 1: nsl.vm.guest.InstanceKey.created_at:type_name -> google.protobuf.Timestamp
-	3, // 2: nsl.vm.guest.KeyCertificate.key:type_name -> nsl.vm.guest.InstanceKey
-	9, // 3: nsl.vm.guest.FetchCredentialResponse.expires_at:type_name -> google.protobuf.Timestamp
-	1, // 4: nsl.vm.guest.InstanceKeys.GetPublicKey:input_type -> nsl.vm.guest.GetPublicKeyRequest
-	2, // 5: nsl.vm.guest.InstanceKeys.GetKeyCertificate:input_type -> nsl.vm.guest.GetKeyCertificateRequest
-	5, // 6: nsl.vm.guest.InstanceKeys.Sign:input_type -> nsl.vm.guest.SignRequest
-	7, // 7: nsl.vm.guest.WorkloadIdentity.FetchCredential:input_type -> nsl.vm.guest.FetchCredentialRequest
-	3, // 8: nsl.vm.guest.InstanceKeys.GetPublicKey:output_type -> nsl.vm.guest.InstanceKey
-	4, // 9: nsl.vm.guest.InstanceKeys.GetKeyCertificate:output_type -> nsl.vm.guest.KeyCertificate
-	6, // 10: nsl.vm.guest.InstanceKeys.Sign:output_type -> nsl.vm.guest.SignResponse
-	8, // 11: nsl.vm.guest.WorkloadIdentity.FetchCredential:output_type -> nsl.vm.guest.FetchCredentialResponse
+	0, // 0: namespace.workload.InstanceKey.algorithm:type_name -> namespace.workload.KeyAlgorithm
+	9, // 1: namespace.workload.InstanceKey.created_at:type_name -> google.protobuf.Timestamp
+	3, // 2: namespace.workload.KeyCertificate.key:type_name -> namespace.workload.InstanceKey
+	9, // 3: namespace.workload.FetchCredentialResponse.expires_at:type_name -> google.protobuf.Timestamp
+	1, // 4: namespace.workload.InstanceKeys.GetPublicKey:input_type -> namespace.workload.GetPublicKeyRequest
+	2, // 5: namespace.workload.InstanceKeys.GetKeyCertificate:input_type -> namespace.workload.GetKeyCertificateRequest
+	5, // 6: namespace.workload.InstanceKeys.Sign:input_type -> namespace.workload.SignRequest
+	7, // 7: namespace.workload.WorkloadIdentity.FetchCredential:input_type -> namespace.workload.FetchCredentialRequest
+	3, // 8: namespace.workload.InstanceKeys.GetPublicKey:output_type -> namespace.workload.InstanceKey
+	4, // 9: namespace.workload.InstanceKeys.GetKeyCertificate:output_type -> namespace.workload.KeyCertificate
+	6, // 10: namespace.workload.InstanceKeys.Sign:output_type -> namespace.workload.SignResponse
+	8, // 11: namespace.workload.WorkloadIdentity.FetchCredential:output_type -> namespace.workload.FetchCredentialResponse
 	8, // [8:12] is the sub-list for method output_type
 	4, // [4:8] is the sub-list for method input_type
 	4, // [4:4] is the sub-list for extension type_name

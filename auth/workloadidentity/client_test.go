@@ -23,12 +23,12 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/timestamppb"
 	"namespacelabs.dev/integrations/api"
-	guestpb "namespacelabs.dev/integrations/proto/nsl/vm/guest"
+	workloadpb "namespacelabs.dev/integrations/proto/namespace/workload"
 )
 
 type testHostServer struct {
-	guestpb.UnimplementedInstanceKeysServer
-	guestpb.UnimplementedWorkloadIdentityServer
+	workloadpb.UnimplementedInstanceKeysServer
+	workloadpb.UnimplementedWorkloadIdentityServer
 
 	mu          sync.Mutex
 	keyID       string
@@ -60,8 +60,8 @@ func newTestHostServer(t *testing.T, seed byte) (*testHostServer, *grpc.ClientCo
 	}
 
 	srv := grpc.NewServer()
-	guestpb.RegisterInstanceKeysServer(srv, h)
-	guestpb.RegisterWorkloadIdentityServer(srv, h)
+	workloadpb.RegisterInstanceKeysServer(srv, h)
+	workloadpb.RegisterWorkloadIdentityServer(srv, h)
 	go func() { _ = srv.Serve(lis) }()
 	t.Cleanup(srv.Stop)
 
@@ -82,16 +82,16 @@ func (h *testHostServer) rotateKey(seed byte) {
 	h.createdAt = time.Unix(1797000000, 123456000).UTC()
 }
 
-func (h *testHostServer) keyProtoLocked() *guestpb.InstanceKey {
-	return &guestpb.InstanceKey{
+func (h *testHostServer) keyProtoLocked() *workloadpb.InstanceKey {
+	return &workloadpb.InstanceKey{
 		KeyId:     h.keyID,
-		Algorithm: guestpb.KeyAlgorithm_KEY_ALGORITHM_ML_DSA_44,
+		Algorithm: workloadpb.KeyAlgorithm_KEY_ALGORITHM_ML_DSA_44,
 		PublicKey: append([]byte(nil), h.pubKey...),
 		CreatedAt: timestamppb.New(h.createdAt),
 	}
 }
 
-func (h *testHostServer) GetPublicKey(_ context.Context, req *guestpb.GetPublicKeyRequest) (*guestpb.InstanceKey, error) {
+func (h *testHostServer) GetPublicKey(_ context.Context, req *workloadpb.GetPublicKeyRequest) (*workloadpb.InstanceKey, error) {
 	h.mu.Lock()
 	defer h.mu.Unlock()
 	if req.GetKeyId() != "" && req.GetKeyId() != h.keyID {
@@ -100,21 +100,21 @@ func (h *testHostServer) GetPublicKey(_ context.Context, req *guestpb.GetPublicK
 	return h.keyProtoLocked(), nil
 }
 
-func (h *testHostServer) GetKeyCertificate(_ context.Context, req *guestpb.GetKeyCertificateRequest) (*guestpb.KeyCertificate, error) {
+func (h *testHostServer) GetKeyCertificate(_ context.Context, req *workloadpb.GetKeyCertificateRequest) (*workloadpb.KeyCertificate, error) {
 	h.mu.Lock()
 	defer h.mu.Unlock()
 	if req.GetKeyId() != "" && req.GetKeyId() != h.keyID {
 		return nil, status.Error(codes.NotFound, "instance key not found")
 	}
 	h.certCalls++
-	return &guestpb.KeyCertificate{
+	return &workloadpb.KeyCertificate{
 		Key:         h.keyProtoLocked(),
 		Certificate: h.keyCert,
 		Issuer:      h.issuerURL,
 	}, nil
 }
 
-func (h *testHostServer) Sign(_ context.Context, req *guestpb.SignRequest) (*guestpb.SignResponse, error) {
+func (h *testHostServer) Sign(_ context.Context, req *workloadpb.SignRequest) (*workloadpb.SignResponse, error) {
 	h.mu.Lock()
 	defer h.mu.Unlock()
 	if req.GetKeyId() != h.keyID {
@@ -122,12 +122,12 @@ func (h *testHostServer) Sign(_ context.Context, req *guestpb.SignRequest) (*gue
 	}
 	h.signCalls++
 	h.lastSignCtx = req.GetContext()
-	return &guestpb.SignResponse{
+	return &workloadpb.SignResponse{
 		Signature: deterministicSig(req.GetKeyId(), req.GetContext(), req.GetMessage()),
 	}, nil
 }
 
-func (h *testHostServer) FetchCredential(_ context.Context, req *guestpb.FetchCredentialRequest) (*guestpb.FetchCredentialResponse, error) {
+func (h *testHostServer) FetchCredential(_ context.Context, req *workloadpb.FetchCredentialRequest) (*workloadpb.FetchCredentialResponse, error) {
 	h.mu.Lock()
 	defer h.mu.Unlock()
 	if req.GetKeyId() != h.keyID {
@@ -138,7 +138,7 @@ func (h *testHostServer) FetchCredential(_ context.Context, req *guestpb.FetchCr
 	if err != nil {
 		return nil, err
 	}
-	return &guestpb.FetchCredentialResponse{
+	return &workloadpb.FetchCredentialResponse{
 		Credential: cred,
 		ExpiresAt:  timestamppb.New(exp),
 	}, nil

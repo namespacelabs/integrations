@@ -18,7 +18,7 @@ import (
 	"google.golang.org/grpc/credentials/insecure"
 	"google.golang.org/grpc/status"
 	"namespacelabs.dev/integrations/api"
-	guestpb "namespacelabs.dev/integrations/proto/nsl/vm/guest"
+	workloadpb "namespacelabs.dev/integrations/proto/namespace/workload"
 )
 
 const (
@@ -48,8 +48,8 @@ type IssuedCredential struct {
 }
 
 type Client struct {
-	Keys     guestpb.InstanceKeysClient
-	Identity guestpb.WorkloadIdentityClient
+	Keys     workloadpb.InstanceKeysClient
+	Identity workloadpb.WorkloadIdentityClient
 
 	closer func() error
 	now    func() time.Time
@@ -172,8 +172,8 @@ func DialEndpoint(_ context.Context, endpoint string, opts ...grpc.DialOption) (
 
 func NewClient(conn grpc.ClientConnInterface) *Client {
 	return &Client{
-		Keys:     guestpb.NewInstanceKeysClient(conn),
-		Identity: guestpb.NewWorkloadIdentityClient(conn),
+		Keys:     workloadpb.NewInstanceKeysClient(conn),
+		Identity: workloadpb.NewWorkloadIdentityClient(conn),
 		now:      func() time.Time { return time.Now().UTC() },
 	}
 }
@@ -186,7 +186,7 @@ func (c *Client) Close() error {
 }
 
 func (c *Client) GetPublicKey(ctx context.Context, keyID string) (InstanceKey, error) {
-	resp, err := c.Keys.GetPublicKey(ctx, &guestpb.GetPublicKeyRequest{KeyId: keyID})
+	resp, err := c.Keys.GetPublicKey(ctx, &workloadpb.GetPublicKeyRequest{KeyId: keyID})
 	if err != nil {
 		return InstanceKey{}, err
 	}
@@ -194,7 +194,7 @@ func (c *Client) GetPublicKey(ctx context.Context, keyID string) (InstanceKey, e
 }
 
 func (c *Client) GetKeyCertificate(ctx context.Context, keyID string) (KeyCertificate, error) {
-	resp, err := c.Keys.GetKeyCertificate(ctx, &guestpb.GetKeyCertificateRequest{KeyId: keyID})
+	resp, err := c.Keys.GetKeyCertificate(ctx, &workloadpb.GetKeyCertificateRequest{KeyId: keyID})
 	if err != nil {
 		return KeyCertificate{}, err
 	}
@@ -225,7 +225,7 @@ func (c *Client) Sign(ctx context.Context, keyID string, message []byte, sigCont
 	if isReservedIssuerContext(sigContext) {
 		return nil, fmt.Errorf("signature context %q is reserved for workload identity issuers", sigContext)
 	}
-	resp, err := c.Keys.Sign(ctx, &guestpb.SignRequest{
+	resp, err := c.Keys.Sign(ctx, &workloadpb.SignRequest{
 		KeyId:   keyID,
 		Message: message,
 		Context: sigContext,
@@ -294,7 +294,7 @@ func (c *Client) FetchCredential(ctx context.Context, audience, keyID string) (I
 	if audience == "" || len(audience) > MaxAudienceBytes || keyID == "" {
 		return IssuedCredential{}, errors.New("audience and key_id are required")
 	}
-	resp, err := c.Identity.FetchCredential(ctx, &guestpb.FetchCredentialRequest{
+	resp, err := c.Identity.FetchCredential(ctx, &workloadpb.FetchCredentialRequest{
 		Audience: audience,
 		KeyId:    keyID,
 	})
@@ -349,8 +349,8 @@ func (c *Client) SignPoP(ctx context.Context, keyID, grant string, binding api.R
 	return base64.RawURLEncoding.EncodeToString(envBytes), nil
 }
 
-func parseInstanceKeyResponse(resp *guestpb.InstanceKey) (InstanceKey, error) {
-	if resp.GetAlgorithm() != guestpb.KeyAlgorithm_KEY_ALGORITHM_ML_DSA_44 {
+func parseInstanceKeyResponse(resp *workloadpb.InstanceKey) (InstanceKey, error) {
+	if resp.GetAlgorithm() != workloadpb.KeyAlgorithm_KEY_ALGORITHM_ML_DSA_44 {
 		return InstanceKey{}, fmt.Errorf("unsupported host key algorithm %v", resp.GetAlgorithm())
 	}
 	if len(resp.GetPublicKey()) != MLDSA44PublicKeySize {

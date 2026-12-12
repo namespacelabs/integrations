@@ -15,4 +15,4 @@ buf generate "$INTERNAL/public" \
 
 exec buf generate "$INTERNAL/vm/guest/proto" \
 	--path "$INTERNAL/vm/guest/proto/identity.proto" \
-	--template '{"version":"v2","managed":{"enabled":true,"override":[{"file_option":"go_package","value":"namespacelabs.dev/integrations/proto/nsl/vm/guest;guest"}]},"plugins":[{"remote":"buf.build/protocolbuffers/go:v1.36.11","out":"proto/nsl/vm/guest","opt":"paths=source_relative"},{"remote":"buf.build/grpc/go:v1.6.1","out":"proto/nsl/vm/guest","opt":"paths=source_relative"}]}'
+	--template '{"version":"v2","managed":{"enabled":true,"override":[{"file_option":"go_package","value":"namespacelabs.dev/integrations/proto/namespace/workload;workload"}]},"plugins":[{"remote":"buf.build/protocolbuffers/go:v1.36.11","out":"proto/namespace/workload","opt":"paths=source_relative"},{"remote":"buf.build/grpc/go:v1.6.1","out":"proto/namespace/workload","opt":"paths=source_relative"}]}'
