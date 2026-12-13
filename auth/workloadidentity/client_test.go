@@ -227,6 +227,42 @@ func TestDiscoverEndpointPrecedence(t *testing.T) {
 	assert.Equal(t, "127.0.0.1:9999", ep)
 }
 
+func TestDiscoverMetadataAndAuthMode(t *testing.T) {
+	metadataSrv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		_, _ = w.Write([]byte(`{"host_control_endpoint":"169.254.1.1:2004","workload_auth_mode":"dpop"}`))
+	}))
+	defer metadataSrv.Close()
+
+	t.Setenv(EndpointEnvVar, "")
+
+	md, err := DiscoverMetadataWithOptions(context.Background(), DiscoverOptions{
+		MetadataPath: filepath.Join(t.TempDir(), "missing.json"),
+		MetadataURL:  metadataSrv.URL,
+		HTTPClient:   metadataSrv.Client(),
+	})
+	if assert.NoError(t, err) {
+		assert.Equal(t, "169.254.1.1:2004", md.HostControlEndpoint)
+		assert.Equal(t, WorkloadAuthModeDPoP, md.WorkloadAuthMode)
+	}
+
+	mdPath := filepath.Join(t.TempDir(), "metadata.json")
+	assert.NoError(t, os.WriteFile(mdPath, []byte(`{"host_control_endpoint":"169.254.2.2:2004","workload_auth_mode":"static"}`), 0o600))
+	md, err = DiscoverMetadataWithOptions(context.Background(), DiscoverOptions{
+		MetadataPath: mdPath,
+		MetadataURL:  metadataSrv.URL,
+		HTTPClient:   metadataSrv.Client(),
+	})
+	if assert.NoError(t, err) {
+		assert.Equal(t, "169.254.2.2:2004", md.HostControlEndpoint)
+		assert.Equal(t, WorkloadAuthModeStatic, md.WorkloadAuthMode)
+	}
+
+	badPath := filepath.Join(t.TempDir(), "bad.json")
+	assert.NoError(t, os.WriteFile(badPath, []byte(`{"workload_auth_mode":"unknown"}`), 0o600))
+	_, err = ReadMetadataFile(badPath)
+	assert.Error(t, err)
+}
+
 func TestClientKeysSignedEnvelopesAndPoP(t *testing.T) {
 	host, conn := newTestHostServer(t, 0x42)
 	client := NewClient(conn)
@@ -268,7 +304,7 @@ func TestClientKeysSignedEnvelopesAndPoP(t *testing.T) {
 	assert.Error(t, err)
 
 	// SignPoP produces an RFC 9449 DPoP proof bound to grant, method, target, and body hash.
-	grant := makeTestGrant("namespace:api", key.KeyID, time.Now().UTC().Add(5*time.Minute))
+	grant := makeTestGrant("namespaceapis.com", key.KeyID, time.Now().UTC().Add(5*time.Minute))
 	proof1, err := client.SignPoP(context.Background(), key.KeyID, grant, api.RequestAuthBinding{
 		Method:     "POST",
 		Target:     "https://api.example.com/v1/call?a=1",
@@ -307,7 +343,7 @@ func TestTokenSourceCachingRefreshFallbackAndHostRestart(t *testing.T) {
 		return makeTestGrant(audience, keyID, now.Add(5*time.Minute)), now.Add(5 * time.Minute), nil
 	}
 
-	ts := client.TokenSource("namespace:api")
+	ts := client.TokenSource("namespaceapis.com")
 
 	// Multiple calls with legacy 5m minDuration still reuse the cached 5m grant.
 	h1, err := ts.AuthenticateRequest(context.Background(), 5*time.Minute, false, api.RequestAuthBinding{
@@ -404,7 +440,7 @@ func TestPerRPCCredentialsAttachesDPoPMetadata(t *testing.T) {
 	conn, err := grpc.NewClient(
 		lis.Addr().String(),
 		grpc.WithTransportCredentials(insecure.NewCredentials()),
-		grpc.WithPerRPCCredentials(client.PerRPCCredentials("namespace:api", TransportSecurityOptional)),
+		grpc.WithPerRPCCredentials(client.PerRPCCredentials("namespaceapis.com", TransportSecurityOptional)),
 	)
 	if !assert.NoError(t, err) {
 		return
