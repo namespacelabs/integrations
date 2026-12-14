@@ -165,15 +165,14 @@ func TestTenantCertificateSourceWithDPoP(t *testing.T) {
 
 	source := tenantCertificateSource{
 		tokenSource: tokenSource,
-		endpoint:    server.URL,
 		client:      iamv1betaconnect.NewTenantServiceClient(server.Client(), server.URL),
 	}
 
 	cert, err := source.IssueCertificate(context.Background(), 15*time.Minute, false)
 	assert.NoError(t, err)
 	assert.Len(t, cert.Certificate, 1)
-	assert.Equal(t, "POST", tokenSource.lastBinding.Method)
-	assert.Equal(t, server.URL+iamv1betaconnect.TenantServiceExchangeTenantTokenForClientCertProcedure, tokenSource.lastBinding.Target)
+	assert.Equal(t, "GRPC", tokenSource.lastBinding.Method)
+	assert.Equal(t, iamv1betaconnect.TenantServiceExchangeTenantTokenForClientCertProcedure, tokenSource.lastBinding.Target)
 }
 
 func TestExtractClaimsPQCWorkloadGrant(t *testing.T) {

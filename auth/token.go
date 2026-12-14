@@ -31,20 +31,17 @@ import (
 )
 
 func TenantCertificateSource(tokenSource api.TokenSource) api.CertificateSource {
-	endpoint := apienv.IAMEndpoint()
 	return tenantCertificateSource{
 		tokenSource: tokenSource,
-		endpoint:    endpoint,
 		client: iamv1betaconnect.NewTenantServiceClient(
 			http.DefaultClient,
-			endpoint,
+			apienv.IAMEndpoint(),
 		),
 	}
 }
 
 type tenantCertificateSource struct {
 	tokenSource api.TokenSource
-	endpoint    string
 	client      iamv1betaconnect.TenantServiceClient
 }
 
@@ -64,14 +61,15 @@ func (ts tenantCertificateSource) IssueCertificate(ctx context.Context, minDurat
 		PublicKeyPem: string(publicKeyPEM),
 	})
 
-	endpoint := ts.endpoint
-	if endpoint == "" {
-		endpoint = apienv.IAMEndpoint()
-	}
-	target := strings.TrimRight(endpoint, "/") + iamv1betaconnect.TenantServiceExchangeTenantTokenForClientCertProcedure
-	if err := api.SetHTTPHeaderAuth(ctx, req.Header(), http.MethodPost, target, ts.tokenSource, minDuration, force); err != nil {
+	// ConnectRPC endpoints verify DPoP through gRPC-style procedure bindings ("GRPC" + "/service/Method").
+	hdrs, err := api.AuthenticateRequest(ctx, ts.tokenSource, minDuration, force, api.RequestAuthBinding{
+		Method: "GRPC",
+		Target: iamv1betaconnect.TenantServiceExchangeTenantTokenForClientCertProcedure,
+	})
+	if err != nil {
 		return tls.Certificate{}, err
 	}
+	hdrs.ApplyToHTTPHeader(req.Header())
 
 	resp, err := ts.client.ExchangeTenantTokenForClientCert(ctx, req)
 	if err != nil {
