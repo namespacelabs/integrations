@@ -260,7 +260,7 @@ func (x *ListEgressRulesetsResponse) GetRulesets() []*ListEgressRulesetsResponse
 
 type GetEgressRulesetRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Tags are case-insensitive. Surrounding whitespace is ignored.
+	// Canonical tag or alias. Matching ignores case and surrounding whitespace.
 	Tag           string `protobuf:"bytes,1,opt,name=tag,proto3" json:"tag,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -348,11 +348,13 @@ func (x *GetEgressRulesetResponse) GetRuleset() *EgressRuleset {
 }
 
 type EgressRuleset struct {
-	state       protoimpl.MessageState `protogen:"open.v1"`
-	Tag         string                 `protobuf:"bytes,1,opt,name=tag,proto3" json:"tag,omitempty"`
-	Description string                 `protobuf:"bytes,2,opt,name=description,proto3" json:"description,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The canonical tag, even when the request used an alias.
+	Tag         string `protobuf:"bytes,1,opt,name=tag,proto3" json:"tag,omitempty"`
+	Description string `protobuf:"bytes,2,opt,name=description,proto3" json:"description,omitempty"`
 	// Rules in evaluation order. INJECT rules omit values and their sources.
 	Rules         []*EgressPolicySpec_Rule `protobuf:"bytes,3,rep,name=rules,proto3" json:"rules,omitempty"`
+	Aliases       []string                 `protobuf:"bytes,4,rep,name=aliases,proto3" json:"aliases,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -404,6 +406,13 @@ func (x *EgressRuleset) GetDescription() string {
 func (x *EgressRuleset) GetRules() []*EgressPolicySpec_Rule {
 	if x != nil {
 		return x.Rules
+	}
+	return nil
+}
+
+func (x *EgressRuleset) GetAliases() []string {
+	if x != nil {
+		return x.Aliases
 	}
 	return nil
 }
@@ -931,7 +940,7 @@ type EgressPolicySpec struct {
 	DeepPacketInspection bool `protobuf:"varint,3,opt,name=deep_packet_inspection,json=deepPacketInspection,proto3" json:"deep_packet_inspection,omitempty"`
 	// Rules applied in order to outbound connections.
 	Rules []*EgressPolicySpec_Rule `protobuf:"bytes,4,rep,name=rules,proto3" json:"rules,omitempty"`
-	// Tags of Namespace-managed egress rulesets appended to rules.
+	// Tags or aliases of Namespace-managed egress rulesets appended to rules.
 	AdditionalRulesets []string `protobuf:"bytes,5,rep,name=additional_rulesets,json=additionalRulesets,proto3" json:"additional_rulesets,omitempty"`
 	// Deprecated. Only supported in inline egress policies during instance
 	// creation. Use `ALLOW` rules instead.
@@ -1012,6 +1021,7 @@ type ListEgressRulesetsResponse_EgressRulesetEntry struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Tag           string                 `protobuf:"bytes,1,opt,name=tag,proto3" json:"tag,omitempty"`
 	Description   string                 `protobuf:"bytes,2,opt,name=description,proto3" json:"description,omitempty"`
+	Aliases       []string               `protobuf:"bytes,3,rep,name=aliases,proto3" json:"aliases,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1058,6 +1068,13 @@ func (x *ListEgressRulesetsResponse_EgressRulesetEntry) GetDescription() string 
 		return x.Description
 	}
 	return ""
+}
+
+func (x *ListEgressRulesetsResponse_EgressRulesetEntry) GetAliases() []string {
+	if x != nil {
+		return x.Aliases
+	}
+	return nil
 }
 
 type ListEgressPoliciesResponse_EgressPolicyEntry struct {
@@ -1447,20 +1464,22 @@ var File_proto_namespace_cloud_network_v1beta_egress_proto protoreflect.FileDesc
 const file_proto_namespace_cloud_network_v1beta_egress_proto_rawDesc = "" +
 	"\n" +
 	"1proto/namespace/cloud/network/v1beta/egress.proto\x12\x1enamespace.cloud.network.v1beta\x1a%proto/namespace/stdlib/callback.proto\"\x1b\n" +
-	"\x19ListEgressRulesetsRequest\"\xd1\x01\n" +
+	"\x19ListEgressRulesetsRequest\"\xeb\x01\n" +
 	"\x1aListEgressRulesetsResponse\x12i\n" +
-	"\brulesets\x18\x01 \x03(\v2M.namespace.cloud.network.v1beta.ListEgressRulesetsResponse.EgressRulesetEntryR\brulesets\x1aH\n" +
+	"\brulesets\x18\x01 \x03(\v2M.namespace.cloud.network.v1beta.ListEgressRulesetsResponse.EgressRulesetEntryR\brulesets\x1ab\n" +
 	"\x12EgressRulesetEntry\x12\x10\n" +
 	"\x03tag\x18\x01 \x01(\tR\x03tag\x12 \n" +
-	"\vdescription\x18\x02 \x01(\tR\vdescription\"+\n" +
+	"\vdescription\x18\x02 \x01(\tR\vdescription\x12\x18\n" +
+	"\aaliases\x18\x03 \x03(\tR\aaliases\"+\n" +
 	"\x17GetEgressRulesetRequest\x12\x10\n" +
 	"\x03tag\x18\x01 \x01(\tR\x03tag\"c\n" +
 	"\x18GetEgressRulesetResponse\x12G\n" +
-	"\aruleset\x18\x01 \x01(\v2-.namespace.cloud.network.v1beta.EgressRulesetR\aruleset\"\x90\x01\n" +
+	"\aruleset\x18\x01 \x01(\v2-.namespace.cloud.network.v1beta.EgressRulesetR\aruleset\"\xaa\x01\n" +
 	"\rEgressRuleset\x12\x10\n" +
 	"\x03tag\x18\x01 \x01(\tR\x03tag\x12 \n" +
 	"\vdescription\x18\x02 \x01(\tR\vdescription\x12K\n" +
-	"\x05rules\x18\x03 \x03(\v25.namespace.cloud.network.v1beta.EgressPolicySpec.RuleR\x05rules\"a\n" +
+	"\x05rules\x18\x03 \x03(\v25.namespace.cloud.network.v1beta.EgressPolicySpec.RuleR\x05rules\x12\x18\n" +
+	"\aaliases\x18\x04 \x03(\tR\aaliases\"a\n" +
 	"\x19CreateEgressPolicyRequest\x12D\n" +
 	"\x06policy\x18\x01 \x01(\v2,.namespace.cloud.network.v1beta.EgressPolicyR\x06policy\"8\n" +
 	"\x1aCreateEgressPolicyResponse\x12\x1a\n" +
