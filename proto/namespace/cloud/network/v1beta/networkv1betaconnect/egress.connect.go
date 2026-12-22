@@ -48,6 +48,12 @@ const (
 	// EgressPolicyServiceDeleteEgressPolicyProcedure is the fully-qualified name of the
 	// EgressPolicyService's DeleteEgressPolicy RPC.
 	EgressPolicyServiceDeleteEgressPolicyProcedure = "/namespace.cloud.network.v1beta.EgressPolicyService/DeleteEgressPolicy"
+	// EgressPolicyServiceListEgressRulesetsProcedure is the fully-qualified name of the
+	// EgressPolicyService's ListEgressRulesets RPC.
+	EgressPolicyServiceListEgressRulesetsProcedure = "/namespace.cloud.network.v1beta.EgressPolicyService/ListEgressRulesets"
+	// EgressPolicyServiceGetEgressRulesetProcedure is the fully-qualified name of the
+	// EgressPolicyService's GetEgressRuleset RPC.
+	EgressPolicyServiceGetEgressRulesetProcedure = "/namespace.cloud.network.v1beta.EgressPolicyService/GetEgressRuleset"
 )
 
 // These variables are the protoreflect.Descriptor objects for the RPCs defined in this package.
@@ -58,6 +64,8 @@ var (
 	egressPolicyServiceGetEgressPolicyMethodDescriptor    = egressPolicyServiceServiceDescriptor.Methods().ByName("GetEgressPolicy")
 	egressPolicyServiceListEgressPoliciesMethodDescriptor = egressPolicyServiceServiceDescriptor.Methods().ByName("ListEgressPolicies")
 	egressPolicyServiceDeleteEgressPolicyMethodDescriptor = egressPolicyServiceServiceDescriptor.Methods().ByName("DeleteEgressPolicy")
+	egressPolicyServiceListEgressRulesetsMethodDescriptor = egressPolicyServiceServiceDescriptor.Methods().ByName("ListEgressRulesets")
+	egressPolicyServiceGetEgressRulesetMethodDescriptor   = egressPolicyServiceServiceDescriptor.Methods().ByName("GetEgressRuleset")
 )
 
 // EgressPolicyServiceClient is a client for the namespace.cloud.network.v1beta.EgressPolicyService
@@ -74,6 +82,10 @@ type EgressPolicyServiceClient interface {
 	ListEgressPolicies(context.Context, *connect.Request[v1beta.ListEgressPoliciesRequest]) (*connect.Response[v1beta.ListEgressPoliciesResponse], error)
 	// Deletes an egress policy by tag.
 	DeleteEgressPolicy(context.Context, *connect.Request[v1beta.DeleteEgressPolicyRequest]) (*connect.Response[v1beta.DeleteEgressPolicyResponse], error)
+	// Lists the Namespace-managed rulesets available in additional_rulesets.
+	ListEgressRulesets(context.Context, *connect.Request[v1beta.ListEgressRulesetsRequest]) (*connect.Response[v1beta.ListEgressRulesetsResponse], error)
+	// Returns the current rules in a Namespace-managed ruleset.
+	GetEgressRuleset(context.Context, *connect.Request[v1beta.GetEgressRulesetRequest]) (*connect.Response[v1beta.GetEgressRulesetResponse], error)
 }
 
 // NewEgressPolicyServiceClient constructs a client for the
@@ -117,6 +129,18 @@ func NewEgressPolicyServiceClient(httpClient connect.HTTPClient, baseURL string,
 			connect.WithSchema(egressPolicyServiceDeleteEgressPolicyMethodDescriptor),
 			connect.WithClientOptions(opts...),
 		),
+		listEgressRulesets: connect.NewClient[v1beta.ListEgressRulesetsRequest, v1beta.ListEgressRulesetsResponse](
+			httpClient,
+			baseURL+EgressPolicyServiceListEgressRulesetsProcedure,
+			connect.WithSchema(egressPolicyServiceListEgressRulesetsMethodDescriptor),
+			connect.WithClientOptions(opts...),
+		),
+		getEgressRuleset: connect.NewClient[v1beta.GetEgressRulesetRequest, v1beta.GetEgressRulesetResponse](
+			httpClient,
+			baseURL+EgressPolicyServiceGetEgressRulesetProcedure,
+			connect.WithSchema(egressPolicyServiceGetEgressRulesetMethodDescriptor),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -127,6 +151,8 @@ type egressPolicyServiceClient struct {
 	getEgressPolicy    *connect.Client[v1beta.GetEgressPolicyRequest, v1beta.GetEgressPolicyResponse]
 	listEgressPolicies *connect.Client[v1beta.ListEgressPoliciesRequest, v1beta.ListEgressPoliciesResponse]
 	deleteEgressPolicy *connect.Client[v1beta.DeleteEgressPolicyRequest, v1beta.DeleteEgressPolicyResponse]
+	listEgressRulesets *connect.Client[v1beta.ListEgressRulesetsRequest, v1beta.ListEgressRulesetsResponse]
+	getEgressRuleset   *connect.Client[v1beta.GetEgressRulesetRequest, v1beta.GetEgressRulesetResponse]
 }
 
 // CreateEgressPolicy calls namespace.cloud.network.v1beta.EgressPolicyService.CreateEgressPolicy.
@@ -154,6 +180,16 @@ func (c *egressPolicyServiceClient) DeleteEgressPolicy(ctx context.Context, req 
 	return c.deleteEgressPolicy.CallUnary(ctx, req)
 }
 
+// ListEgressRulesets calls namespace.cloud.network.v1beta.EgressPolicyService.ListEgressRulesets.
+func (c *egressPolicyServiceClient) ListEgressRulesets(ctx context.Context, req *connect.Request[v1beta.ListEgressRulesetsRequest]) (*connect.Response[v1beta.ListEgressRulesetsResponse], error) {
+	return c.listEgressRulesets.CallUnary(ctx, req)
+}
+
+// GetEgressRuleset calls namespace.cloud.network.v1beta.EgressPolicyService.GetEgressRuleset.
+func (c *egressPolicyServiceClient) GetEgressRuleset(ctx context.Context, req *connect.Request[v1beta.GetEgressRulesetRequest]) (*connect.Response[v1beta.GetEgressRulesetResponse], error) {
+	return c.getEgressRuleset.CallUnary(ctx, req)
+}
+
 // EgressPolicyServiceHandler is an implementation of the
 // namespace.cloud.network.v1beta.EgressPolicyService service.
 type EgressPolicyServiceHandler interface {
@@ -168,6 +204,10 @@ type EgressPolicyServiceHandler interface {
 	ListEgressPolicies(context.Context, *connect.Request[v1beta.ListEgressPoliciesRequest]) (*connect.Response[v1beta.ListEgressPoliciesResponse], error)
 	// Deletes an egress policy by tag.
 	DeleteEgressPolicy(context.Context, *connect.Request[v1beta.DeleteEgressPolicyRequest]) (*connect.Response[v1beta.DeleteEgressPolicyResponse], error)
+	// Lists the Namespace-managed rulesets available in additional_rulesets.
+	ListEgressRulesets(context.Context, *connect.Request[v1beta.ListEgressRulesetsRequest]) (*connect.Response[v1beta.ListEgressRulesetsResponse], error)
+	// Returns the current rules in a Namespace-managed ruleset.
+	GetEgressRuleset(context.Context, *connect.Request[v1beta.GetEgressRulesetRequest]) (*connect.Response[v1beta.GetEgressRulesetResponse], error)
 }
 
 // NewEgressPolicyServiceHandler builds an HTTP handler from the service implementation. It returns
@@ -206,6 +246,18 @@ func NewEgressPolicyServiceHandler(svc EgressPolicyServiceHandler, opts ...conne
 		connect.WithSchema(egressPolicyServiceDeleteEgressPolicyMethodDescriptor),
 		connect.WithHandlerOptions(opts...),
 	)
+	egressPolicyServiceListEgressRulesetsHandler := connect.NewUnaryHandler(
+		EgressPolicyServiceListEgressRulesetsProcedure,
+		svc.ListEgressRulesets,
+		connect.WithSchema(egressPolicyServiceListEgressRulesetsMethodDescriptor),
+		connect.WithHandlerOptions(opts...),
+	)
+	egressPolicyServiceGetEgressRulesetHandler := connect.NewUnaryHandler(
+		EgressPolicyServiceGetEgressRulesetProcedure,
+		svc.GetEgressRuleset,
+		connect.WithSchema(egressPolicyServiceGetEgressRulesetMethodDescriptor),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/namespace.cloud.network.v1beta.EgressPolicyService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case EgressPolicyServiceCreateEgressPolicyProcedure:
@@ -218,6 +270,10 @@ func NewEgressPolicyServiceHandler(svc EgressPolicyServiceHandler, opts ...conne
 			egressPolicyServiceListEgressPoliciesHandler.ServeHTTP(w, r)
 		case EgressPolicyServiceDeleteEgressPolicyProcedure:
 			egressPolicyServiceDeleteEgressPolicyHandler.ServeHTTP(w, r)
+		case EgressPolicyServiceListEgressRulesetsProcedure:
+			egressPolicyServiceListEgressRulesetsHandler.ServeHTTP(w, r)
+		case EgressPolicyServiceGetEgressRulesetProcedure:
+			egressPolicyServiceGetEgressRulesetHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -245,4 +301,12 @@ func (UnimplementedEgressPolicyServiceHandler) ListEgressPolicies(context.Contex
 
 func (UnimplementedEgressPolicyServiceHandler) DeleteEgressPolicy(context.Context, *connect.Request[v1beta.DeleteEgressPolicyRequest]) (*connect.Response[v1beta.DeleteEgressPolicyResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("namespace.cloud.network.v1beta.EgressPolicyService.DeleteEgressPolicy is not implemented"))
+}
+
+func (UnimplementedEgressPolicyServiceHandler) ListEgressRulesets(context.Context, *connect.Request[v1beta.ListEgressRulesetsRequest]) (*connect.Response[v1beta.ListEgressRulesetsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("namespace.cloud.network.v1beta.EgressPolicyService.ListEgressRulesets is not implemented"))
+}
+
+func (UnimplementedEgressPolicyServiceHandler) GetEgressRuleset(context.Context, *connect.Request[v1beta.GetEgressRulesetRequest]) (*connect.Response[v1beta.GetEgressRulesetResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("namespace.cloud.network.v1beta.EgressPolicyService.GetEgressRuleset is not implemented"))
 }
