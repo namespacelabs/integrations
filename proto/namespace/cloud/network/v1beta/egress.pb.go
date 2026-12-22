@@ -74,7 +74,7 @@ func (x EgressPolicySpec_Mode) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use EgressPolicySpec_Mode.Descriptor instead.
 func (EgressPolicySpec_Mode) EnumDescriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{11, 0}
+	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{16, 0}
 }
 
 type EgressPolicySpec_Rule_RuleOp int32
@@ -126,7 +126,7 @@ func (x EgressPolicySpec_Rule_RuleOp) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use EgressPolicySpec_Rule_RuleOp.Descriptor instead.
 func (EgressPolicySpec_Rule_RuleOp) EnumDescriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{11, 0, 0}
+	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{16, 0, 0}
 }
 
 type EgressPolicySpec_InjectOpts_ResolutionPolicy int32
@@ -175,7 +175,246 @@ func (x EgressPolicySpec_InjectOpts_ResolutionPolicy) Number() protoreflect.Enum
 
 // Deprecated: Use EgressPolicySpec_InjectOpts_ResolutionPolicy.Descriptor instead.
 func (EgressPolicySpec_InjectOpts_ResolutionPolicy) EnumDescriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{11, 4, 0}
+	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{16, 4, 0}
+}
+
+type ListEgressRulesetsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListEgressRulesetsRequest) Reset() {
+	*x = ListEgressRulesetsRequest{}
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListEgressRulesetsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListEgressRulesetsRequest) ProtoMessage() {}
+
+func (x *ListEgressRulesetsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListEgressRulesetsRequest.ProtoReflect.Descriptor instead.
+func (*ListEgressRulesetsRequest) Descriptor() ([]byte, []int) {
+	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{0}
+}
+
+type ListEgressRulesetsResponse struct {
+	state         protoimpl.MessageState                           `protogen:"open.v1"`
+	Rulesets      []*ListEgressRulesetsResponse_EgressRulesetEntry `protobuf:"bytes,1,rep,name=rulesets,proto3" json:"rulesets,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListEgressRulesetsResponse) Reset() {
+	*x = ListEgressRulesetsResponse{}
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListEgressRulesetsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListEgressRulesetsResponse) ProtoMessage() {}
+
+func (x *ListEgressRulesetsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListEgressRulesetsResponse.ProtoReflect.Descriptor instead.
+func (*ListEgressRulesetsResponse) Descriptor() ([]byte, []int) {
+	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *ListEgressRulesetsResponse) GetRulesets() []*ListEgressRulesetsResponse_EgressRulesetEntry {
+	if x != nil {
+		return x.Rulesets
+	}
+	return nil
+}
+
+type GetEgressRulesetRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Canonical tag or alias. Matching ignores case and surrounding whitespace.
+	Tag           string `protobuf:"bytes,1,opt,name=tag,proto3" json:"tag,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetEgressRulesetRequest) Reset() {
+	*x = GetEgressRulesetRequest{}
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetEgressRulesetRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetEgressRulesetRequest) ProtoMessage() {}
+
+func (x *GetEgressRulesetRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetEgressRulesetRequest.ProtoReflect.Descriptor instead.
+func (*GetEgressRulesetRequest) Descriptor() ([]byte, []int) {
+	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *GetEgressRulesetRequest) GetTag() string {
+	if x != nil {
+		return x.Tag
+	}
+	return ""
+}
+
+type GetEgressRulesetResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ruleset       *EgressRuleset         `protobuf:"bytes,1,opt,name=ruleset,proto3" json:"ruleset,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetEgressRulesetResponse) Reset() {
+	*x = GetEgressRulesetResponse{}
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetEgressRulesetResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetEgressRulesetResponse) ProtoMessage() {}
+
+func (x *GetEgressRulesetResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetEgressRulesetResponse.ProtoReflect.Descriptor instead.
+func (*GetEgressRulesetResponse) Descriptor() ([]byte, []int) {
+	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *GetEgressRulesetResponse) GetRuleset() *EgressRuleset {
+	if x != nil {
+		return x.Ruleset
+	}
+	return nil
+}
+
+type EgressRuleset struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The canonical tag, even when the request used an alias.
+	Tag         string `protobuf:"bytes,1,opt,name=tag,proto3" json:"tag,omitempty"`
+	Description string `protobuf:"bytes,2,opt,name=description,proto3" json:"description,omitempty"`
+	// Rules in evaluation order. INJECT rules omit values and their sources.
+	Rules         []*EgressPolicySpec_Rule `protobuf:"bytes,3,rep,name=rules,proto3" json:"rules,omitempty"`
+	Aliases       []string                 `protobuf:"bytes,4,rep,name=aliases,proto3" json:"aliases,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EgressRuleset) Reset() {
+	*x = EgressRuleset{}
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EgressRuleset) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EgressRuleset) ProtoMessage() {}
+
+func (x *EgressRuleset) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EgressRuleset.ProtoReflect.Descriptor instead.
+func (*EgressRuleset) Descriptor() ([]byte, []int) {
+	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *EgressRuleset) GetTag() string {
+	if x != nil {
+		return x.Tag
+	}
+	return ""
+}
+
+func (x *EgressRuleset) GetDescription() string {
+	if x != nil {
+		return x.Description
+	}
+	return ""
+}
+
+func (x *EgressRuleset) GetRules() []*EgressPolicySpec_Rule {
+	if x != nil {
+		return x.Rules
+	}
+	return nil
+}
+
+func (x *EgressRuleset) GetAliases() []string {
+	if x != nil {
+		return x.Aliases
+	}
+	return nil
 }
 
 type CreateEgressPolicyRequest struct {
@@ -187,7 +426,7 @@ type CreateEgressPolicyRequest struct {
 
 func (x *CreateEgressPolicyRequest) Reset() {
 	*x = CreateEgressPolicyRequest{}
-	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[0]
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -199,7 +438,7 @@ func (x *CreateEgressPolicyRequest) String() string {
 func (*CreateEgressPolicyRequest) ProtoMessage() {}
 
 func (x *CreateEgressPolicyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[0]
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -212,7 +451,7 @@ func (x *CreateEgressPolicyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateEgressPolicyRequest.ProtoReflect.Descriptor instead.
 func (*CreateEgressPolicyRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{0}
+	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *CreateEgressPolicyRequest) GetPolicy() *EgressPolicy {
@@ -232,7 +471,7 @@ type CreateEgressPolicyResponse struct {
 
 func (x *CreateEgressPolicyResponse) Reset() {
 	*x = CreateEgressPolicyResponse{}
-	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[1]
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -244,7 +483,7 @@ func (x *CreateEgressPolicyResponse) String() string {
 func (*CreateEgressPolicyResponse) ProtoMessage() {}
 
 func (x *CreateEgressPolicyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[1]
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -257,7 +496,7 @@ func (x *CreateEgressPolicyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateEgressPolicyResponse.ProtoReflect.Descriptor instead.
 func (*CreateEgressPolicyResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{1}
+	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *CreateEgressPolicyResponse) GetRevision() int64 {
@@ -279,7 +518,7 @@ type UpdateEgressPolicyRequest struct {
 
 func (x *UpdateEgressPolicyRequest) Reset() {
 	*x = UpdateEgressPolicyRequest{}
-	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[2]
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -291,7 +530,7 @@ func (x *UpdateEgressPolicyRequest) String() string {
 func (*UpdateEgressPolicyRequest) ProtoMessage() {}
 
 func (x *UpdateEgressPolicyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[2]
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -304,7 +543,7 @@ func (x *UpdateEgressPolicyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateEgressPolicyRequest.ProtoReflect.Descriptor instead.
 func (*UpdateEgressPolicyRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{2}
+	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *UpdateEgressPolicyRequest) GetPolicy() *EgressPolicy {
@@ -331,7 +570,7 @@ type UpdateEgressPolicyResponse struct {
 
 func (x *UpdateEgressPolicyResponse) Reset() {
 	*x = UpdateEgressPolicyResponse{}
-	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[3]
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -343,7 +582,7 @@ func (x *UpdateEgressPolicyResponse) String() string {
 func (*UpdateEgressPolicyResponse) ProtoMessage() {}
 
 func (x *UpdateEgressPolicyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[3]
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -356,7 +595,7 @@ func (x *UpdateEgressPolicyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateEgressPolicyResponse.ProtoReflect.Descriptor instead.
 func (*UpdateEgressPolicyResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{3}
+	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *UpdateEgressPolicyResponse) GetRevision() int64 {
@@ -375,7 +614,7 @@ type GetEgressPolicyRequest struct {
 
 func (x *GetEgressPolicyRequest) Reset() {
 	*x = GetEgressPolicyRequest{}
-	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[4]
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -387,7 +626,7 @@ func (x *GetEgressPolicyRequest) String() string {
 func (*GetEgressPolicyRequest) ProtoMessage() {}
 
 func (x *GetEgressPolicyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[4]
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -400,7 +639,7 @@ func (x *GetEgressPolicyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetEgressPolicyRequest.ProtoReflect.Descriptor instead.
 func (*GetEgressPolicyRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{4}
+	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *GetEgressPolicyRequest) GetTag() string {
@@ -421,7 +660,7 @@ type GetEgressPolicyResponse struct {
 
 func (x *GetEgressPolicyResponse) Reset() {
 	*x = GetEgressPolicyResponse{}
-	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[5]
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -433,7 +672,7 @@ func (x *GetEgressPolicyResponse) String() string {
 func (*GetEgressPolicyResponse) ProtoMessage() {}
 
 func (x *GetEgressPolicyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[5]
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -446,7 +685,7 @@ func (x *GetEgressPolicyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetEgressPolicyResponse.ProtoReflect.Descriptor instead.
 func (*GetEgressPolicyResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{5}
+	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *GetEgressPolicyResponse) GetPolicy() *EgressPolicy {
@@ -471,7 +710,7 @@ type ListEgressPoliciesRequest struct {
 
 func (x *ListEgressPoliciesRequest) Reset() {
 	*x = ListEgressPoliciesRequest{}
-	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[6]
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -483,7 +722,7 @@ func (x *ListEgressPoliciesRequest) String() string {
 func (*ListEgressPoliciesRequest) ProtoMessage() {}
 
 func (x *ListEgressPoliciesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[6]
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -496,7 +735,7 @@ func (x *ListEgressPoliciesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListEgressPoliciesRequest.ProtoReflect.Descriptor instead.
 func (*ListEgressPoliciesRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{6}
+	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{11}
 }
 
 type ListEgressPoliciesResponse struct {
@@ -508,7 +747,7 @@ type ListEgressPoliciesResponse struct {
 
 func (x *ListEgressPoliciesResponse) Reset() {
 	*x = ListEgressPoliciesResponse{}
-	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[7]
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -520,7 +759,7 @@ func (x *ListEgressPoliciesResponse) String() string {
 func (*ListEgressPoliciesResponse) ProtoMessage() {}
 
 func (x *ListEgressPoliciesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[7]
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -533,7 +772,7 @@ func (x *ListEgressPoliciesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListEgressPoliciesResponse.ProtoReflect.Descriptor instead.
 func (*ListEgressPoliciesResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{7}
+	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *ListEgressPoliciesResponse) GetPolicies() []*ListEgressPoliciesResponse_EgressPolicyEntry {
@@ -555,7 +794,7 @@ type DeleteEgressPolicyRequest struct {
 
 func (x *DeleteEgressPolicyRequest) Reset() {
 	*x = DeleteEgressPolicyRequest{}
-	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[8]
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -567,7 +806,7 @@ func (x *DeleteEgressPolicyRequest) String() string {
 func (*DeleteEgressPolicyRequest) ProtoMessage() {}
 
 func (x *DeleteEgressPolicyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[8]
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -580,7 +819,7 @@ func (x *DeleteEgressPolicyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteEgressPolicyRequest.ProtoReflect.Descriptor instead.
 func (*DeleteEgressPolicyRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{8}
+	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *DeleteEgressPolicyRequest) GetTag() string {
@@ -605,7 +844,7 @@ type DeleteEgressPolicyResponse struct {
 
 func (x *DeleteEgressPolicyResponse) Reset() {
 	*x = DeleteEgressPolicyResponse{}
-	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[9]
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -617,7 +856,7 @@ func (x *DeleteEgressPolicyResponse) String() string {
 func (*DeleteEgressPolicyResponse) ProtoMessage() {}
 
 func (x *DeleteEgressPolicyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[9]
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -630,7 +869,7 @@ func (x *DeleteEgressPolicyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteEgressPolicyResponse.ProtoReflect.Descriptor instead.
 func (*DeleteEgressPolicyResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{9}
+	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{14}
 }
 
 type EgressPolicy struct {
@@ -645,7 +884,7 @@ type EgressPolicy struct {
 
 func (x *EgressPolicy) Reset() {
 	*x = EgressPolicy{}
-	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[10]
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -657,7 +896,7 @@ func (x *EgressPolicy) String() string {
 func (*EgressPolicy) ProtoMessage() {}
 
 func (x *EgressPolicy) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[10]
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -670,7 +909,7 @@ func (x *EgressPolicy) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EgressPolicy.ProtoReflect.Descriptor instead.
 func (*EgressPolicy) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{10}
+	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *EgressPolicy) GetTag() string {
@@ -701,7 +940,7 @@ type EgressPolicySpec struct {
 	DeepPacketInspection bool `protobuf:"varint,3,opt,name=deep_packet_inspection,json=deepPacketInspection,proto3" json:"deep_packet_inspection,omitempty"`
 	// Rules applied in order to outbound connections.
 	Rules []*EgressPolicySpec_Rule `protobuf:"bytes,4,rep,name=rules,proto3" json:"rules,omitempty"`
-	// Tags of Namespace-managed egress rulesets appended to rules.
+	// Tags or aliases of Namespace-managed egress rulesets appended to rules.
 	AdditionalRulesets []string `protobuf:"bytes,5,rep,name=additional_rulesets,json=additionalRulesets,proto3" json:"additional_rulesets,omitempty"`
 	// Deprecated. Only supported in inline egress policies during instance
 	// creation. Use `ALLOW` rules instead.
@@ -714,7 +953,7 @@ type EgressPolicySpec struct {
 
 func (x *EgressPolicySpec) Reset() {
 	*x = EgressPolicySpec{}
-	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[11]
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -726,7 +965,7 @@ func (x *EgressPolicySpec) String() string {
 func (*EgressPolicySpec) ProtoMessage() {}
 
 func (x *EgressPolicySpec) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[11]
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -739,7 +978,7 @@ func (x *EgressPolicySpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EgressPolicySpec.ProtoReflect.Descriptor instead.
 func (*EgressPolicySpec) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{11}
+	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *EgressPolicySpec) GetMode() EgressPolicySpec_Mode {
@@ -778,6 +1017,66 @@ func (x *EgressPolicySpec) GetAllowedEgressDomains() []string {
 	return nil
 }
 
+type ListEgressRulesetsResponse_EgressRulesetEntry struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Tag           string                 `protobuf:"bytes,1,opt,name=tag,proto3" json:"tag,omitempty"`
+	Description   string                 `protobuf:"bytes,2,opt,name=description,proto3" json:"description,omitempty"`
+	Aliases       []string               `protobuf:"bytes,3,rep,name=aliases,proto3" json:"aliases,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListEgressRulesetsResponse_EgressRulesetEntry) Reset() {
+	*x = ListEgressRulesetsResponse_EgressRulesetEntry{}
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListEgressRulesetsResponse_EgressRulesetEntry) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListEgressRulesetsResponse_EgressRulesetEntry) ProtoMessage() {}
+
+func (x *ListEgressRulesetsResponse_EgressRulesetEntry) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListEgressRulesetsResponse_EgressRulesetEntry.ProtoReflect.Descriptor instead.
+func (*ListEgressRulesetsResponse_EgressRulesetEntry) Descriptor() ([]byte, []int) {
+	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{1, 0}
+}
+
+func (x *ListEgressRulesetsResponse_EgressRulesetEntry) GetTag() string {
+	if x != nil {
+		return x.Tag
+	}
+	return ""
+}
+
+func (x *ListEgressRulesetsResponse_EgressRulesetEntry) GetDescription() string {
+	if x != nil {
+		return x.Description
+	}
+	return ""
+}
+
+func (x *ListEgressRulesetsResponse_EgressRulesetEntry) GetAliases() []string {
+	if x != nil {
+		return x.Aliases
+	}
+	return nil
+}
+
 type ListEgressPoliciesResponse_EgressPolicyEntry struct {
 	state  protoimpl.MessageState `protogen:"open.v1"`
 	Policy *EgressPolicy          `protobuf:"bytes,1,opt,name=policy,proto3" json:"policy,omitempty"`
@@ -789,7 +1088,7 @@ type ListEgressPoliciesResponse_EgressPolicyEntry struct {
 
 func (x *ListEgressPoliciesResponse_EgressPolicyEntry) Reset() {
 	*x = ListEgressPoliciesResponse_EgressPolicyEntry{}
-	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[12]
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -801,7 +1100,7 @@ func (x *ListEgressPoliciesResponse_EgressPolicyEntry) String() string {
 func (*ListEgressPoliciesResponse_EgressPolicyEntry) ProtoMessage() {}
 
 func (x *ListEgressPoliciesResponse_EgressPolicyEntry) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[12]
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -814,7 +1113,7 @@ func (x *ListEgressPoliciesResponse_EgressPolicyEntry) ProtoReflect() protorefle
 
 // Deprecated: Use ListEgressPoliciesResponse_EgressPolicyEntry.ProtoReflect.Descriptor instead.
 func (*ListEgressPoliciesResponse_EgressPolicyEntry) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{7, 0}
+	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{12, 0}
 }
 
 func (x *ListEgressPoliciesResponse_EgressPolicyEntry) GetPolicy() *EgressPolicy {
@@ -844,7 +1143,7 @@ type EgressPolicySpec_Rule struct {
 
 func (x *EgressPolicySpec_Rule) Reset() {
 	*x = EgressPolicySpec_Rule{}
-	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[13]
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -856,7 +1155,7 @@ func (x *EgressPolicySpec_Rule) String() string {
 func (*EgressPolicySpec_Rule) ProtoMessage() {}
 
 func (x *EgressPolicySpec_Rule) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[13]
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -869,7 +1168,7 @@ func (x *EgressPolicySpec_Rule) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EgressPolicySpec_Rule.ProtoReflect.Descriptor instead.
 func (*EgressPolicySpec_Rule) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{11, 0}
+	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{16, 0}
 }
 
 func (x *EgressPolicySpec_Rule) GetOp() EgressPolicySpec_Rule_RuleOp {
@@ -916,7 +1215,7 @@ type EgressPolicySpec_Matcher struct {
 
 func (x *EgressPolicySpec_Matcher) Reset() {
 	*x = EgressPolicySpec_Matcher{}
-	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[14]
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -928,7 +1227,7 @@ func (x *EgressPolicySpec_Matcher) String() string {
 func (*EgressPolicySpec_Matcher) ProtoMessage() {}
 
 func (x *EgressPolicySpec_Matcher) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[14]
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -941,7 +1240,7 @@ func (x *EgressPolicySpec_Matcher) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EgressPolicySpec_Matcher.ProtoReflect.Descriptor instead.
 func (*EgressPolicySpec_Matcher) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{11, 1}
+	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{16, 1}
 }
 
 func (x *EgressPolicySpec_Matcher) GetMatchDomains() []string {
@@ -959,7 +1258,7 @@ type EgressPolicySpec_AllowOpts struct {
 
 func (x *EgressPolicySpec_AllowOpts) Reset() {
 	*x = EgressPolicySpec_AllowOpts{}
-	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[15]
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -971,7 +1270,7 @@ func (x *EgressPolicySpec_AllowOpts) String() string {
 func (*EgressPolicySpec_AllowOpts) ProtoMessage() {}
 
 func (x *EgressPolicySpec_AllowOpts) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[15]
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -984,7 +1283,7 @@ func (x *EgressPolicySpec_AllowOpts) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EgressPolicySpec_AllowOpts.ProtoReflect.Descriptor instead.
 func (*EgressPolicySpec_AllowOpts) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{11, 2}
+	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{16, 2}
 }
 
 type EgressPolicySpec_ProxyOpts struct {
@@ -996,7 +1295,7 @@ type EgressPolicySpec_ProxyOpts struct {
 
 func (x *EgressPolicySpec_ProxyOpts) Reset() {
 	*x = EgressPolicySpec_ProxyOpts{}
-	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[16]
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1008,7 +1307,7 @@ func (x *EgressPolicySpec_ProxyOpts) String() string {
 func (*EgressPolicySpec_ProxyOpts) ProtoMessage() {}
 
 func (x *EgressPolicySpec_ProxyOpts) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[16]
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1021,7 +1320,7 @@ func (x *EgressPolicySpec_ProxyOpts) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EgressPolicySpec_ProxyOpts.ProtoReflect.Descriptor instead.
 func (*EgressPolicySpec_ProxyOpts) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{11, 3}
+	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{16, 3}
 }
 
 func (x *EgressPolicySpec_ProxyOpts) GetViaDomain() string {
@@ -1045,7 +1344,7 @@ type EgressPolicySpec_InjectOpts struct {
 
 func (x *EgressPolicySpec_InjectOpts) Reset() {
 	*x = EgressPolicySpec_InjectOpts{}
-	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[17]
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1057,7 +1356,7 @@ func (x *EgressPolicySpec_InjectOpts) String() string {
 func (*EgressPolicySpec_InjectOpts) ProtoMessage() {}
 
 func (x *EgressPolicySpec_InjectOpts) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[17]
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1070,7 +1369,7 @@ func (x *EgressPolicySpec_InjectOpts) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EgressPolicySpec_InjectOpts.ProtoReflect.Descriptor instead.
 func (*EgressPolicySpec_InjectOpts) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{11, 4}
+	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{16, 4}
 }
 
 func (x *EgressPolicySpec_InjectOpts) GetHeaderName() string {
@@ -1118,7 +1417,7 @@ type EgressPolicySpec_InjectOpts_FromEndpoint struct {
 
 func (x *EgressPolicySpec_InjectOpts_FromEndpoint) Reset() {
 	*x = EgressPolicySpec_InjectOpts_FromEndpoint{}
-	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[18]
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1130,7 +1429,7 @@ func (x *EgressPolicySpec_InjectOpts_FromEndpoint) String() string {
 func (*EgressPolicySpec_InjectOpts_FromEndpoint) ProtoMessage() {}
 
 func (x *EgressPolicySpec_InjectOpts_FromEndpoint) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[18]
+	mi := &file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1143,7 +1442,7 @@ func (x *EgressPolicySpec_InjectOpts_FromEndpoint) ProtoReflect() protoreflect.M
 
 // Deprecated: Use EgressPolicySpec_InjectOpts_FromEndpoint.ProtoReflect.Descriptor instead.
 func (*EgressPolicySpec_InjectOpts_FromEndpoint) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{11, 4, 0}
+	return file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP(), []int{16, 4, 0}
 }
 
 func (x *EgressPolicySpec_InjectOpts_FromEndpoint) GetUrl() string {
@@ -1164,7 +1463,23 @@ var File_proto_namespace_cloud_network_v1beta_egress_proto protoreflect.FileDesc
 
 const file_proto_namespace_cloud_network_v1beta_egress_proto_rawDesc = "" +
 	"\n" +
-	"1proto/namespace/cloud/network/v1beta/egress.proto\x12\x1enamespace.cloud.network.v1beta\x1a%proto/namespace/stdlib/callback.proto\"a\n" +
+	"1proto/namespace/cloud/network/v1beta/egress.proto\x12\x1enamespace.cloud.network.v1beta\x1a%proto/namespace/stdlib/callback.proto\"\x1b\n" +
+	"\x19ListEgressRulesetsRequest\"\xeb\x01\n" +
+	"\x1aListEgressRulesetsResponse\x12i\n" +
+	"\brulesets\x18\x01 \x03(\v2M.namespace.cloud.network.v1beta.ListEgressRulesetsResponse.EgressRulesetEntryR\brulesets\x1ab\n" +
+	"\x12EgressRulesetEntry\x12\x10\n" +
+	"\x03tag\x18\x01 \x01(\tR\x03tag\x12 \n" +
+	"\vdescription\x18\x02 \x01(\tR\vdescription\x12\x18\n" +
+	"\aaliases\x18\x03 \x03(\tR\aaliases\"+\n" +
+	"\x17GetEgressRulesetRequest\x12\x10\n" +
+	"\x03tag\x18\x01 \x01(\tR\x03tag\"c\n" +
+	"\x18GetEgressRulesetResponse\x12G\n" +
+	"\aruleset\x18\x01 \x01(\v2-.namespace.cloud.network.v1beta.EgressRulesetR\aruleset\"\xaa\x01\n" +
+	"\rEgressRuleset\x12\x10\n" +
+	"\x03tag\x18\x01 \x01(\tR\x03tag\x12 \n" +
+	"\vdescription\x18\x02 \x01(\tR\vdescription\x12K\n" +
+	"\x05rules\x18\x03 \x03(\v25.namespace.cloud.network.v1beta.EgressPolicySpec.RuleR\x05rules\x12\x18\n" +
+	"\aaliases\x18\x04 \x03(\tR\aaliases\"a\n" +
 	"\x19CreateEgressPolicyRequest\x12D\n" +
 	"\x06policy\x18\x01 \x01(\v2,.namespace.cloud.network.v1beta.EgressPolicyR\x06policy\"8\n" +
 	"\x1aCreateEgressPolicyResponse\x12\x1a\n" +
@@ -1238,13 +1553,15 @@ const file_proto_namespace_cloud_network_v1beta_egress_proto_rawDesc = "" +
 	"\bDISABLED\x10\x01\x12\r\n" +
 	"\tALLOW_ALL\x10\x02\x12\f\n" +
 	"\bADVISORY\x10\x03\x12\t\n" +
-	"\x05BLOCK\x10\x042\xd2\x05\n" +
+	"\x05BLOCK\x10\x042\xe8\a\n" +
 	"\x13EgressPolicyService\x12\x8b\x01\n" +
 	"\x12CreateEgressPolicy\x129.namespace.cloud.network.v1beta.CreateEgressPolicyRequest\x1a:.namespace.cloud.network.v1beta.CreateEgressPolicyResponse\x12\x8b\x01\n" +
 	"\x12UpdateEgressPolicy\x129.namespace.cloud.network.v1beta.UpdateEgressPolicyRequest\x1a:.namespace.cloud.network.v1beta.UpdateEgressPolicyResponse\x12\x82\x01\n" +
 	"\x0fGetEgressPolicy\x126.namespace.cloud.network.v1beta.GetEgressPolicyRequest\x1a7.namespace.cloud.network.v1beta.GetEgressPolicyResponse\x12\x8b\x01\n" +
 	"\x12ListEgressPolicies\x129.namespace.cloud.network.v1beta.ListEgressPoliciesRequest\x1a:.namespace.cloud.network.v1beta.ListEgressPoliciesResponse\x12\x8b\x01\n" +
-	"\x12DeleteEgressPolicy\x129.namespace.cloud.network.v1beta.DeleteEgressPolicyRequest\x1a:.namespace.cloud.network.v1beta.DeleteEgressPolicyResponseB\xa1\x02\n" +
+	"\x12DeleteEgressPolicy\x129.namespace.cloud.network.v1beta.DeleteEgressPolicyRequest\x1a:.namespace.cloud.network.v1beta.DeleteEgressPolicyResponse\x12\x8b\x01\n" +
+	"\x12ListEgressRulesets\x129.namespace.cloud.network.v1beta.ListEgressRulesetsRequest\x1a:.namespace.cloud.network.v1beta.ListEgressRulesetsResponse\x12\x85\x01\n" +
+	"\x10GetEgressRuleset\x127.namespace.cloud.network.v1beta.GetEgressRulesetRequest\x1a8.namespace.cloud.network.v1beta.GetEgressRulesetResponseB\xa1\x02\n" +
 	"\"com.namespace.cloud.network.v1betaB\vEgressProtoP\x01ZQnamespacelabs.dev/integrations/proto/namespace/cloud/network/v1beta;networkv1beta\xa2\x02\x03NCN\xaa\x02\x1eNamespace.Cloud.Network.V1beta\xca\x02\x1fNamespace_\\Cloud\\Network\\V1beta\xe2\x02+Namespace_\\Cloud\\Network\\V1beta\\GPBMetadata\xea\x02!Namespace::Cloud::Network::V1betab\x06proto3"
 
 var (
@@ -1260,64 +1577,77 @@ func file_proto_namespace_cloud_network_v1beta_egress_proto_rawDescGZIP() []byte
 }
 
 var file_proto_namespace_cloud_network_v1beta_egress_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
-var file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes = make([]protoimpl.MessageInfo, 19)
+var file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes = make([]protoimpl.MessageInfo, 25)
 var file_proto_namespace_cloud_network_v1beta_egress_proto_goTypes = []any{
-	(EgressPolicySpec_Mode)(0),                           // 0: namespace.cloud.network.v1beta.EgressPolicySpec.Mode
-	(EgressPolicySpec_Rule_RuleOp)(0),                    // 1: namespace.cloud.network.v1beta.EgressPolicySpec.Rule.RuleOp
-	(EgressPolicySpec_InjectOpts_ResolutionPolicy)(0),    // 2: namespace.cloud.network.v1beta.EgressPolicySpec.InjectOpts.ResolutionPolicy
-	(*CreateEgressPolicyRequest)(nil),                    // 3: namespace.cloud.network.v1beta.CreateEgressPolicyRequest
-	(*CreateEgressPolicyResponse)(nil),                   // 4: namespace.cloud.network.v1beta.CreateEgressPolicyResponse
-	(*UpdateEgressPolicyRequest)(nil),                    // 5: namespace.cloud.network.v1beta.UpdateEgressPolicyRequest
-	(*UpdateEgressPolicyResponse)(nil),                   // 6: namespace.cloud.network.v1beta.UpdateEgressPolicyResponse
-	(*GetEgressPolicyRequest)(nil),                       // 7: namespace.cloud.network.v1beta.GetEgressPolicyRequest
-	(*GetEgressPolicyResponse)(nil),                      // 8: namespace.cloud.network.v1beta.GetEgressPolicyResponse
-	(*ListEgressPoliciesRequest)(nil),                    // 9: namespace.cloud.network.v1beta.ListEgressPoliciesRequest
-	(*ListEgressPoliciesResponse)(nil),                   // 10: namespace.cloud.network.v1beta.ListEgressPoliciesResponse
-	(*DeleteEgressPolicyRequest)(nil),                    // 11: namespace.cloud.network.v1beta.DeleteEgressPolicyRequest
-	(*DeleteEgressPolicyResponse)(nil),                   // 12: namespace.cloud.network.v1beta.DeleteEgressPolicyResponse
-	(*EgressPolicy)(nil),                                 // 13: namespace.cloud.network.v1beta.EgressPolicy
-	(*EgressPolicySpec)(nil),                             // 14: namespace.cloud.network.v1beta.EgressPolicySpec
-	(*ListEgressPoliciesResponse_EgressPolicyEntry)(nil), // 15: namespace.cloud.network.v1beta.ListEgressPoliciesResponse.EgressPolicyEntry
-	(*EgressPolicySpec_Rule)(nil),                        // 16: namespace.cloud.network.v1beta.EgressPolicySpec.Rule
-	(*EgressPolicySpec_Matcher)(nil),                     // 17: namespace.cloud.network.v1beta.EgressPolicySpec.Matcher
-	(*EgressPolicySpec_AllowOpts)(nil),                   // 18: namespace.cloud.network.v1beta.EgressPolicySpec.AllowOpts
-	(*EgressPolicySpec_ProxyOpts)(nil),                   // 19: namespace.cloud.network.v1beta.EgressPolicySpec.ProxyOpts
-	(*EgressPolicySpec_InjectOpts)(nil),                  // 20: namespace.cloud.network.v1beta.EgressPolicySpec.InjectOpts
-	(*EgressPolicySpec_InjectOpts_FromEndpoint)(nil),     // 21: namespace.cloud.network.v1beta.EgressPolicySpec.InjectOpts.FromEndpoint
-	(*stdlib.HttpHeader)(nil),                            // 22: namespace.stdlib.HttpHeader
+	(EgressPolicySpec_Mode)(0),                            // 0: namespace.cloud.network.v1beta.EgressPolicySpec.Mode
+	(EgressPolicySpec_Rule_RuleOp)(0),                     // 1: namespace.cloud.network.v1beta.EgressPolicySpec.Rule.RuleOp
+	(EgressPolicySpec_InjectOpts_ResolutionPolicy)(0),     // 2: namespace.cloud.network.v1beta.EgressPolicySpec.InjectOpts.ResolutionPolicy
+	(*ListEgressRulesetsRequest)(nil),                     // 3: namespace.cloud.network.v1beta.ListEgressRulesetsRequest
+	(*ListEgressRulesetsResponse)(nil),                    // 4: namespace.cloud.network.v1beta.ListEgressRulesetsResponse
+	(*GetEgressRulesetRequest)(nil),                       // 5: namespace.cloud.network.v1beta.GetEgressRulesetRequest
+	(*GetEgressRulesetResponse)(nil),                      // 6: namespace.cloud.network.v1beta.GetEgressRulesetResponse
+	(*EgressRuleset)(nil),                                 // 7: namespace.cloud.network.v1beta.EgressRuleset
+	(*CreateEgressPolicyRequest)(nil),                     // 8: namespace.cloud.network.v1beta.CreateEgressPolicyRequest
+	(*CreateEgressPolicyResponse)(nil),                    // 9: namespace.cloud.network.v1beta.CreateEgressPolicyResponse
+	(*UpdateEgressPolicyRequest)(nil),                     // 10: namespace.cloud.network.v1beta.UpdateEgressPolicyRequest
+	(*UpdateEgressPolicyResponse)(nil),                    // 11: namespace.cloud.network.v1beta.UpdateEgressPolicyResponse
+	(*GetEgressPolicyRequest)(nil),                        // 12: namespace.cloud.network.v1beta.GetEgressPolicyRequest
+	(*GetEgressPolicyResponse)(nil),                       // 13: namespace.cloud.network.v1beta.GetEgressPolicyResponse
+	(*ListEgressPoliciesRequest)(nil),                     // 14: namespace.cloud.network.v1beta.ListEgressPoliciesRequest
+	(*ListEgressPoliciesResponse)(nil),                    // 15: namespace.cloud.network.v1beta.ListEgressPoliciesResponse
+	(*DeleteEgressPolicyRequest)(nil),                     // 16: namespace.cloud.network.v1beta.DeleteEgressPolicyRequest
+	(*DeleteEgressPolicyResponse)(nil),                    // 17: namespace.cloud.network.v1beta.DeleteEgressPolicyResponse
+	(*EgressPolicy)(nil),                                  // 18: namespace.cloud.network.v1beta.EgressPolicy
+	(*EgressPolicySpec)(nil),                              // 19: namespace.cloud.network.v1beta.EgressPolicySpec
+	(*ListEgressRulesetsResponse_EgressRulesetEntry)(nil), // 20: namespace.cloud.network.v1beta.ListEgressRulesetsResponse.EgressRulesetEntry
+	(*ListEgressPoliciesResponse_EgressPolicyEntry)(nil),  // 21: namespace.cloud.network.v1beta.ListEgressPoliciesResponse.EgressPolicyEntry
+	(*EgressPolicySpec_Rule)(nil),                         // 22: namespace.cloud.network.v1beta.EgressPolicySpec.Rule
+	(*EgressPolicySpec_Matcher)(nil),                      // 23: namespace.cloud.network.v1beta.EgressPolicySpec.Matcher
+	(*EgressPolicySpec_AllowOpts)(nil),                    // 24: namespace.cloud.network.v1beta.EgressPolicySpec.AllowOpts
+	(*EgressPolicySpec_ProxyOpts)(nil),                    // 25: namespace.cloud.network.v1beta.EgressPolicySpec.ProxyOpts
+	(*EgressPolicySpec_InjectOpts)(nil),                   // 26: namespace.cloud.network.v1beta.EgressPolicySpec.InjectOpts
+	(*EgressPolicySpec_InjectOpts_FromEndpoint)(nil),      // 27: namespace.cloud.network.v1beta.EgressPolicySpec.InjectOpts.FromEndpoint
+	(*stdlib.HttpHeader)(nil),                             // 28: namespace.stdlib.HttpHeader
 }
 var file_proto_namespace_cloud_network_v1beta_egress_proto_depIdxs = []int32{
-	13, // 0: namespace.cloud.network.v1beta.CreateEgressPolicyRequest.policy:type_name -> namespace.cloud.network.v1beta.EgressPolicy
-	13, // 1: namespace.cloud.network.v1beta.UpdateEgressPolicyRequest.policy:type_name -> namespace.cloud.network.v1beta.EgressPolicy
-	13, // 2: namespace.cloud.network.v1beta.GetEgressPolicyResponse.policy:type_name -> namespace.cloud.network.v1beta.EgressPolicy
-	15, // 3: namespace.cloud.network.v1beta.ListEgressPoliciesResponse.policies:type_name -> namespace.cloud.network.v1beta.ListEgressPoliciesResponse.EgressPolicyEntry
-	14, // 4: namespace.cloud.network.v1beta.EgressPolicy.spec:type_name -> namespace.cloud.network.v1beta.EgressPolicySpec
-	0,  // 5: namespace.cloud.network.v1beta.EgressPolicySpec.mode:type_name -> namespace.cloud.network.v1beta.EgressPolicySpec.Mode
-	16, // 6: namespace.cloud.network.v1beta.EgressPolicySpec.rules:type_name -> namespace.cloud.network.v1beta.EgressPolicySpec.Rule
-	13, // 7: namespace.cloud.network.v1beta.ListEgressPoliciesResponse.EgressPolicyEntry.policy:type_name -> namespace.cloud.network.v1beta.EgressPolicy
-	1,  // 8: namespace.cloud.network.v1beta.EgressPolicySpec.Rule.op:type_name -> namespace.cloud.network.v1beta.EgressPolicySpec.Rule.RuleOp
-	17, // 9: namespace.cloud.network.v1beta.EgressPolicySpec.Rule.matcher:type_name -> namespace.cloud.network.v1beta.EgressPolicySpec.Matcher
-	18, // 10: namespace.cloud.network.v1beta.EgressPolicySpec.Rule.allow:type_name -> namespace.cloud.network.v1beta.EgressPolicySpec.AllowOpts
-	19, // 11: namespace.cloud.network.v1beta.EgressPolicySpec.Rule.proxy:type_name -> namespace.cloud.network.v1beta.EgressPolicySpec.ProxyOpts
-	20, // 12: namespace.cloud.network.v1beta.EgressPolicySpec.Rule.inject:type_name -> namespace.cloud.network.v1beta.EgressPolicySpec.InjectOpts
-	21, // 13: namespace.cloud.network.v1beta.EgressPolicySpec.InjectOpts.from_endpoint:type_name -> namespace.cloud.network.v1beta.EgressPolicySpec.InjectOpts.FromEndpoint
-	2,  // 14: namespace.cloud.network.v1beta.EgressPolicySpec.InjectOpts.resolution_policy:type_name -> namespace.cloud.network.v1beta.EgressPolicySpec.InjectOpts.ResolutionPolicy
-	22, // 15: namespace.cloud.network.v1beta.EgressPolicySpec.InjectOpts.FromEndpoint.headers:type_name -> namespace.stdlib.HttpHeader
-	3,  // 16: namespace.cloud.network.v1beta.EgressPolicyService.CreateEgressPolicy:input_type -> namespace.cloud.network.v1beta.CreateEgressPolicyRequest
-	5,  // 17: namespace.cloud.network.v1beta.EgressPolicyService.UpdateEgressPolicy:input_type -> namespace.cloud.network.v1beta.UpdateEgressPolicyRequest
-	7,  // 18: namespace.cloud.network.v1beta.EgressPolicyService.GetEgressPolicy:input_type -> namespace.cloud.network.v1beta.GetEgressPolicyRequest
-	9,  // 19: namespace.cloud.network.v1beta.EgressPolicyService.ListEgressPolicies:input_type -> namespace.cloud.network.v1beta.ListEgressPoliciesRequest
-	11, // 20: namespace.cloud.network.v1beta.EgressPolicyService.DeleteEgressPolicy:input_type -> namespace.cloud.network.v1beta.DeleteEgressPolicyRequest
-	4,  // 21: namespace.cloud.network.v1beta.EgressPolicyService.CreateEgressPolicy:output_type -> namespace.cloud.network.v1beta.CreateEgressPolicyResponse
-	6,  // 22: namespace.cloud.network.v1beta.EgressPolicyService.UpdateEgressPolicy:output_type -> namespace.cloud.network.v1beta.UpdateEgressPolicyResponse
-	8,  // 23: namespace.cloud.network.v1beta.EgressPolicyService.GetEgressPolicy:output_type -> namespace.cloud.network.v1beta.GetEgressPolicyResponse
-	10, // 24: namespace.cloud.network.v1beta.EgressPolicyService.ListEgressPolicies:output_type -> namespace.cloud.network.v1beta.ListEgressPoliciesResponse
-	12, // 25: namespace.cloud.network.v1beta.EgressPolicyService.DeleteEgressPolicy:output_type -> namespace.cloud.network.v1beta.DeleteEgressPolicyResponse
-	21, // [21:26] is the sub-list for method output_type
-	16, // [16:21] is the sub-list for method input_type
-	16, // [16:16] is the sub-list for extension type_name
-	16, // [16:16] is the sub-list for extension extendee
-	0,  // [0:16] is the sub-list for field type_name
+	20, // 0: namespace.cloud.network.v1beta.ListEgressRulesetsResponse.rulesets:type_name -> namespace.cloud.network.v1beta.ListEgressRulesetsResponse.EgressRulesetEntry
+	7,  // 1: namespace.cloud.network.v1beta.GetEgressRulesetResponse.ruleset:type_name -> namespace.cloud.network.v1beta.EgressRuleset
+	22, // 2: namespace.cloud.network.v1beta.EgressRuleset.rules:type_name -> namespace.cloud.network.v1beta.EgressPolicySpec.Rule
+	18, // 3: namespace.cloud.network.v1beta.CreateEgressPolicyRequest.policy:type_name -> namespace.cloud.network.v1beta.EgressPolicy
+	18, // 4: namespace.cloud.network.v1beta.UpdateEgressPolicyRequest.policy:type_name -> namespace.cloud.network.v1beta.EgressPolicy
+	18, // 5: namespace.cloud.network.v1beta.GetEgressPolicyResponse.policy:type_name -> namespace.cloud.network.v1beta.EgressPolicy
+	21, // 6: namespace.cloud.network.v1beta.ListEgressPoliciesResponse.policies:type_name -> namespace.cloud.network.v1beta.ListEgressPoliciesResponse.EgressPolicyEntry
+	19, // 7: namespace.cloud.network.v1beta.EgressPolicy.spec:type_name -> namespace.cloud.network.v1beta.EgressPolicySpec
+	0,  // 8: namespace.cloud.network.v1beta.EgressPolicySpec.mode:type_name -> namespace.cloud.network.v1beta.EgressPolicySpec.Mode
+	22, // 9: namespace.cloud.network.v1beta.EgressPolicySpec.rules:type_name -> namespace.cloud.network.v1beta.EgressPolicySpec.Rule
+	18, // 10: namespace.cloud.network.v1beta.ListEgressPoliciesResponse.EgressPolicyEntry.policy:type_name -> namespace.cloud.network.v1beta.EgressPolicy
+	1,  // 11: namespace.cloud.network.v1beta.EgressPolicySpec.Rule.op:type_name -> namespace.cloud.network.v1beta.EgressPolicySpec.Rule.RuleOp
+	23, // 12: namespace.cloud.network.v1beta.EgressPolicySpec.Rule.matcher:type_name -> namespace.cloud.network.v1beta.EgressPolicySpec.Matcher
+	24, // 13: namespace.cloud.network.v1beta.EgressPolicySpec.Rule.allow:type_name -> namespace.cloud.network.v1beta.EgressPolicySpec.AllowOpts
+	25, // 14: namespace.cloud.network.v1beta.EgressPolicySpec.Rule.proxy:type_name -> namespace.cloud.network.v1beta.EgressPolicySpec.ProxyOpts
+	26, // 15: namespace.cloud.network.v1beta.EgressPolicySpec.Rule.inject:type_name -> namespace.cloud.network.v1beta.EgressPolicySpec.InjectOpts
+	27, // 16: namespace.cloud.network.v1beta.EgressPolicySpec.InjectOpts.from_endpoint:type_name -> namespace.cloud.network.v1beta.EgressPolicySpec.InjectOpts.FromEndpoint
+	2,  // 17: namespace.cloud.network.v1beta.EgressPolicySpec.InjectOpts.resolution_policy:type_name -> namespace.cloud.network.v1beta.EgressPolicySpec.InjectOpts.ResolutionPolicy
+	28, // 18: namespace.cloud.network.v1beta.EgressPolicySpec.InjectOpts.FromEndpoint.headers:type_name -> namespace.stdlib.HttpHeader
+	8,  // 19: namespace.cloud.network.v1beta.EgressPolicyService.CreateEgressPolicy:input_type -> namespace.cloud.network.v1beta.CreateEgressPolicyRequest
+	10, // 20: namespace.cloud.network.v1beta.EgressPolicyService.UpdateEgressPolicy:input_type -> namespace.cloud.network.v1beta.UpdateEgressPolicyRequest
+	12, // 21: namespace.cloud.network.v1beta.EgressPolicyService.GetEgressPolicy:input_type -> namespace.cloud.network.v1beta.GetEgressPolicyRequest
+	14, // 22: namespace.cloud.network.v1beta.EgressPolicyService.ListEgressPolicies:input_type -> namespace.cloud.network.v1beta.ListEgressPoliciesRequest
+	16, // 23: namespace.cloud.network.v1beta.EgressPolicyService.DeleteEgressPolicy:input_type -> namespace.cloud.network.v1beta.DeleteEgressPolicyRequest
+	3,  // 24: namespace.cloud.network.v1beta.EgressPolicyService.ListEgressRulesets:input_type -> namespace.cloud.network.v1beta.ListEgressRulesetsRequest
+	5,  // 25: namespace.cloud.network.v1beta.EgressPolicyService.GetEgressRuleset:input_type -> namespace.cloud.network.v1beta.GetEgressRulesetRequest
+	9,  // 26: namespace.cloud.network.v1beta.EgressPolicyService.CreateEgressPolicy:output_type -> namespace.cloud.network.v1beta.CreateEgressPolicyResponse
+	11, // 27: namespace.cloud.network.v1beta.EgressPolicyService.UpdateEgressPolicy:output_type -> namespace.cloud.network.v1beta.UpdateEgressPolicyResponse
+	13, // 28: namespace.cloud.network.v1beta.EgressPolicyService.GetEgressPolicy:output_type -> namespace.cloud.network.v1beta.GetEgressPolicyResponse
+	15, // 29: namespace.cloud.network.v1beta.EgressPolicyService.ListEgressPolicies:output_type -> namespace.cloud.network.v1beta.ListEgressPoliciesResponse
+	17, // 30: namespace.cloud.network.v1beta.EgressPolicyService.DeleteEgressPolicy:output_type -> namespace.cloud.network.v1beta.DeleteEgressPolicyResponse
+	4,  // 31: namespace.cloud.network.v1beta.EgressPolicyService.ListEgressRulesets:output_type -> namespace.cloud.network.v1beta.ListEgressRulesetsResponse
+	6,  // 32: namespace.cloud.network.v1beta.EgressPolicyService.GetEgressRuleset:output_type -> namespace.cloud.network.v1beta.GetEgressRulesetResponse
+	26, // [26:33] is the sub-list for method output_type
+	19, // [19:26] is the sub-list for method input_type
+	19, // [19:19] is the sub-list for extension type_name
+	19, // [19:19] is the sub-list for extension extendee
+	0,  // [0:19] is the sub-list for field type_name
 }
 
 func init() { file_proto_namespace_cloud_network_v1beta_egress_proto_init() }
@@ -1325,14 +1655,14 @@ func file_proto_namespace_cloud_network_v1beta_egress_proto_init() {
 	if File_proto_namespace_cloud_network_v1beta_egress_proto != nil {
 		return
 	}
-	file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[8].OneofWrappers = []any{}
+	file_proto_namespace_cloud_network_v1beta_egress_proto_msgTypes[13].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_namespace_cloud_network_v1beta_egress_proto_rawDesc), len(file_proto_namespace_cloud_network_v1beta_egress_proto_rawDesc)),
 			NumEnums:      3,
-			NumMessages:   19,
+			NumMessages:   25,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

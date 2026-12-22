@@ -24,6 +24,8 @@ const (
 	EgressPolicyService_GetEgressPolicy_FullMethodName    = "/namespace.cloud.network.v1beta.EgressPolicyService/GetEgressPolicy"
 	EgressPolicyService_ListEgressPolicies_FullMethodName = "/namespace.cloud.network.v1beta.EgressPolicyService/ListEgressPolicies"
 	EgressPolicyService_DeleteEgressPolicy_FullMethodName = "/namespace.cloud.network.v1beta.EgressPolicyService/DeleteEgressPolicy"
+	EgressPolicyService_ListEgressRulesets_FullMethodName = "/namespace.cloud.network.v1beta.EgressPolicyService/ListEgressRulesets"
+	EgressPolicyService_GetEgressRuleset_FullMethodName   = "/namespace.cloud.network.v1beta.EgressPolicyService/GetEgressRuleset"
 )
 
 // EgressPolicyServiceClient is the client API for EgressPolicyService service.
@@ -55,6 +57,10 @@ type EgressPolicyServiceClient interface {
 	ListEgressPolicies(ctx context.Context, in *ListEgressPoliciesRequest, opts ...grpc.CallOption) (*ListEgressPoliciesResponse, error)
 	// Deletes an egress policy by tag.
 	DeleteEgressPolicy(ctx context.Context, in *DeleteEgressPolicyRequest, opts ...grpc.CallOption) (*DeleteEgressPolicyResponse, error)
+	// Lists the Namespace-managed rulesets available in additional_rulesets.
+	ListEgressRulesets(ctx context.Context, in *ListEgressRulesetsRequest, opts ...grpc.CallOption) (*ListEgressRulesetsResponse, error)
+	// Returns the current rules in a Namespace-managed ruleset.
+	GetEgressRuleset(ctx context.Context, in *GetEgressRulesetRequest, opts ...grpc.CallOption) (*GetEgressRulesetResponse, error)
 }
 
 type egressPolicyServiceClient struct {
@@ -115,6 +121,26 @@ func (c *egressPolicyServiceClient) DeleteEgressPolicy(ctx context.Context, in *
 	return out, nil
 }
 
+func (c *egressPolicyServiceClient) ListEgressRulesets(ctx context.Context, in *ListEgressRulesetsRequest, opts ...grpc.CallOption) (*ListEgressRulesetsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListEgressRulesetsResponse)
+	err := c.cc.Invoke(ctx, EgressPolicyService_ListEgressRulesets_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *egressPolicyServiceClient) GetEgressRuleset(ctx context.Context, in *GetEgressRulesetRequest, opts ...grpc.CallOption) (*GetEgressRulesetResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetEgressRulesetResponse)
+	err := c.cc.Invoke(ctx, EgressPolicyService_GetEgressRuleset_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // EgressPolicyServiceServer is the server API for EgressPolicyService service.
 // All implementations must embed UnimplementedEgressPolicyServiceServer
 // for forward compatibility.
@@ -144,6 +170,10 @@ type EgressPolicyServiceServer interface {
 	ListEgressPolicies(context.Context, *ListEgressPoliciesRequest) (*ListEgressPoliciesResponse, error)
 	// Deletes an egress policy by tag.
 	DeleteEgressPolicy(context.Context, *DeleteEgressPolicyRequest) (*DeleteEgressPolicyResponse, error)
+	// Lists the Namespace-managed rulesets available in additional_rulesets.
+	ListEgressRulesets(context.Context, *ListEgressRulesetsRequest) (*ListEgressRulesetsResponse, error)
+	// Returns the current rules in a Namespace-managed ruleset.
+	GetEgressRuleset(context.Context, *GetEgressRulesetRequest) (*GetEgressRulesetResponse, error)
 	mustEmbedUnimplementedEgressPolicyServiceServer()
 }
 
@@ -168,6 +198,12 @@ func (UnimplementedEgressPolicyServiceServer) ListEgressPolicies(context.Context
 }
 func (UnimplementedEgressPolicyServiceServer) DeleteEgressPolicy(context.Context, *DeleteEgressPolicyRequest) (*DeleteEgressPolicyResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method DeleteEgressPolicy not implemented")
+}
+func (UnimplementedEgressPolicyServiceServer) ListEgressRulesets(context.Context, *ListEgressRulesetsRequest) (*ListEgressRulesetsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListEgressRulesets not implemented")
+}
+func (UnimplementedEgressPolicyServiceServer) GetEgressRuleset(context.Context, *GetEgressRulesetRequest) (*GetEgressRulesetResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetEgressRuleset not implemented")
 }
 func (UnimplementedEgressPolicyServiceServer) mustEmbedUnimplementedEgressPolicyServiceServer() {}
 func (UnimplementedEgressPolicyServiceServer) testEmbeddedByValue()                             {}
@@ -280,6 +316,42 @@ func _EgressPolicyService_DeleteEgressPolicy_Handler(srv interface{}, ctx contex
 	return interceptor(ctx, in, info, handler)
 }
 
+func _EgressPolicyService_ListEgressRulesets_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListEgressRulesetsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(EgressPolicyServiceServer).ListEgressRulesets(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: EgressPolicyService_ListEgressRulesets_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(EgressPolicyServiceServer).ListEgressRulesets(ctx, req.(*ListEgressRulesetsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _EgressPolicyService_GetEgressRuleset_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetEgressRulesetRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(EgressPolicyServiceServer).GetEgressRuleset(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: EgressPolicyService_GetEgressRuleset_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(EgressPolicyServiceServer).GetEgressRuleset(ctx, req.(*GetEgressRulesetRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // EgressPolicyService_ServiceDesc is the grpc.ServiceDesc for EgressPolicyService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -306,6 +378,14 @@ var EgressPolicyService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DeleteEgressPolicy",
 			Handler:    _EgressPolicyService_DeleteEgressPolicy_Handler,
+		},
+		{
+			MethodName: "ListEgressRulesets",
+			Handler:    _EgressPolicyService_ListEgressRulesets_Handler,
+		},
+		{
+			MethodName: "GetEgressRuleset",
+			Handler:    _EgressPolicyService_GetEgressRuleset_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
