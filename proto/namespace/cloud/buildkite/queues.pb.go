@@ -72,6 +72,110 @@ func (PermissionsType) EnumDescriptor() ([]byte, []int) {
 	return file_proto_namespace_cloud_buildkite_queues_proto_rawDescGZIP(), []int{0}
 }
 
+type CheckoutSettings_OverrideMode int32
+
+const (
+	CheckoutSettings_OVERRIDE_MODE_UNSPECIFIED CheckoutSettings_OverrideMode = 0
+	CheckoutSettings_OVERRIDE_MODE_FROM_JOB    CheckoutSettings_OverrideMode = 1
+	CheckoutSettings_OVERRIDE_MODE_NONE        CheckoutSettings_OverrideMode = 2
+	CheckoutSettings_OVERRIDE_MODE_STRICT      CheckoutSettings_OverrideMode = 3
+)
+
+// Enum value maps for CheckoutSettings_OverrideMode.
+var (
+	CheckoutSettings_OverrideMode_name = map[int32]string{
+		0: "OVERRIDE_MODE_UNSPECIFIED",
+		1: "OVERRIDE_MODE_FROM_JOB",
+		2: "OVERRIDE_MODE_NONE",
+		3: "OVERRIDE_MODE_STRICT",
+	}
+	CheckoutSettings_OverrideMode_value = map[string]int32{
+		"OVERRIDE_MODE_UNSPECIFIED": 0,
+		"OVERRIDE_MODE_FROM_JOB":    1,
+		"OVERRIDE_MODE_NONE":        2,
+		"OVERRIDE_MODE_STRICT":      3,
+	}
+)
+
+func (x CheckoutSettings_OverrideMode) Enum() *CheckoutSettings_OverrideMode {
+	p := new(CheckoutSettings_OverrideMode)
+	*p = x
+	return p
+}
+
+func (x CheckoutSettings_OverrideMode) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (CheckoutSettings_OverrideMode) Descriptor() protoreflect.EnumDescriptor {
+	return file_proto_namespace_cloud_buildkite_queues_proto_enumTypes[1].Descriptor()
+}
+
+func (CheckoutSettings_OverrideMode) Type() protoreflect.EnumType {
+	return &file_proto_namespace_cloud_buildkite_queues_proto_enumTypes[1]
+}
+
+func (x CheckoutSettings_OverrideMode) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use CheckoutSettings_OverrideMode.Descriptor instead.
+func (CheckoutSettings_OverrideMode) EnumDescriptor() ([]byte, []int) {
+	return file_proto_namespace_cloud_buildkite_queues_proto_rawDescGZIP(), []int{6, 0}
+}
+
+type CheckoutSettings_CommitVerification int32
+
+const (
+	CheckoutSettings_COMMIT_VERIFICATION_UNSPECIFIED CheckoutSettings_CommitVerification = 0
+	CheckoutSettings_COMMIT_VERIFICATION_OFF         CheckoutSettings_CommitVerification = 1
+	CheckoutSettings_COMMIT_VERIFICATION_STRICT      CheckoutSettings_CommitVerification = 2
+	CheckoutSettings_COMMIT_VERIFICATION_FAIL_CLOSED CheckoutSettings_CommitVerification = 3
+)
+
+// Enum value maps for CheckoutSettings_CommitVerification.
+var (
+	CheckoutSettings_CommitVerification_name = map[int32]string{
+		0: "COMMIT_VERIFICATION_UNSPECIFIED",
+		1: "COMMIT_VERIFICATION_OFF",
+		2: "COMMIT_VERIFICATION_STRICT",
+		3: "COMMIT_VERIFICATION_FAIL_CLOSED",
+	}
+	CheckoutSettings_CommitVerification_value = map[string]int32{
+		"COMMIT_VERIFICATION_UNSPECIFIED": 0,
+		"COMMIT_VERIFICATION_OFF":         1,
+		"COMMIT_VERIFICATION_STRICT":      2,
+		"COMMIT_VERIFICATION_FAIL_CLOSED": 3,
+	}
+)
+
+func (x CheckoutSettings_CommitVerification) Enum() *CheckoutSettings_CommitVerification {
+	p := new(CheckoutSettings_CommitVerification)
+	*p = x
+	return p
+}
+
+func (x CheckoutSettings_CommitVerification) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (CheckoutSettings_CommitVerification) Descriptor() protoreflect.EnumDescriptor {
+	return file_proto_namespace_cloud_buildkite_queues_proto_enumTypes[2].Descriptor()
+}
+
+func (CheckoutSettings_CommitVerification) Type() protoreflect.EnumType {
+	return &file_proto_namespace_cloud_buildkite_queues_proto_enumTypes[2]
+}
+
+func (x CheckoutSettings_CommitVerification) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use CheckoutSettings_CommitVerification.Descriptor instead.
+func (CheckoutSettings_CommitVerification) EnumDescriptor() ([]byte, []int) {
+	return file_proto_namespace_cloud_buildkite_queues_proto_rawDescGZIP(), []int{6, 1}
+}
+
 type OpenTelemetrySettings_OTLPProtocol int32
 
 const (
@@ -105,11 +209,11 @@ func (x OpenTelemetrySettings_OTLPProtocol) String() string {
 }
 
 func (OpenTelemetrySettings_OTLPProtocol) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_namespace_cloud_buildkite_queues_proto_enumTypes[1].Descriptor()
+	return file_proto_namespace_cloud_buildkite_queues_proto_enumTypes[3].Descriptor()
 }
 
 func (OpenTelemetrySettings_OTLPProtocol) Type() protoreflect.EnumType {
-	return &file_proto_namespace_cloud_buildkite_queues_proto_enumTypes[1]
+	return &file_proto_namespace_cloud_buildkite_queues_proto_enumTypes[3]
 }
 
 func (x OpenTelemetrySettings_OTLPProtocol) Number() protoreflect.EnumNumber {
@@ -118,7 +222,7 @@ func (x OpenTelemetrySettings_OTLPProtocol) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use OpenTelemetrySettings_OTLPProtocol.Descriptor instead.
 func (OpenTelemetrySettings_OTLPProtocol) EnumDescriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_buildkite_queues_proto_rawDescGZIP(), []int{6, 0}
+	return file_proto_namespace_cloud_buildkite_queues_proto_rawDescGZIP(), []int{7, 0}
 }
 
 type CacheVolumeSettings_CacheVolumeCommit int32
@@ -154,11 +258,11 @@ func (x CacheVolumeSettings_CacheVolumeCommit) String() string {
 }
 
 func (CacheVolumeSettings_CacheVolumeCommit) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_namespace_cloud_buildkite_queues_proto_enumTypes[2].Descriptor()
+	return file_proto_namespace_cloud_buildkite_queues_proto_enumTypes[4].Descriptor()
 }
 
 func (CacheVolumeSettings_CacheVolumeCommit) Type() protoreflect.EnumType {
-	return &file_proto_namespace_cloud_buildkite_queues_proto_enumTypes[2]
+	return &file_proto_namespace_cloud_buildkite_queues_proto_enumTypes[4]
 }
 
 func (x CacheVolumeSettings_CacheVolumeCommit) Number() protoreflect.EnumNumber {
@@ -167,7 +271,7 @@ func (x CacheVolumeSettings_CacheVolumeCommit) Number() protoreflect.EnumNumber 
 
 // Deprecated: Use CacheVolumeSettings_CacheVolumeCommit.Descriptor instead.
 func (CacheVolumeSettings_CacheVolumeCommit) EnumDescriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_buildkite_queues_proto_rawDescGZIP(), []int{8, 0}
+	return file_proto_namespace_cloud_buildkite_queues_proto_rawDescGZIP(), []int{9, 0}
 }
 
 type ListQueuesRequest struct {
@@ -407,7 +511,8 @@ type QueueSettings struct {
 	// Names or trailing-* prefixes protected from job-supplied environment overrides.
 	// Takes precedence over BUILDKITE_PROTECTED_ENVIRONMENT_VARIABLES when non-empty.
 	// Hooks, plugins, and agent-inherited values remain allowed.
-	ProtectedEnvironmentVariables []string `protobuf:"bytes,5,rep,name=protected_environment_variables,json=protectedEnvironmentVariables,proto3" json:"protected_environment_variables,omitempty"`
+	ProtectedEnvironmentVariables []string          `protobuf:"bytes,5,rep,name=protected_environment_variables,json=protectedEnvironmentVariables,proto3" json:"protected_environment_variables,omitempty"`
+	CheckoutSettings              *CheckoutSettings `protobuf:"bytes,6,opt,name=checkout_settings,json=checkoutSettings,proto3" json:"checkout_settings,omitempty"`
 	unknownFields                 protoimpl.UnknownFields
 	sizeCache                     protoimpl.SizeCache
 }
@@ -477,6 +582,73 @@ func (x *QueueSettings) GetProtectedEnvironmentVariables() []string {
 	return nil
 }
 
+func (x *QueueSettings) GetCheckoutSettings() *CheckoutSettings {
+	if x != nil {
+		return x.CheckoutSettings
+	}
+	return nil
+}
+
+// Applied as agent startup flags, independently of protected_environment_variables.
+// Unspecified fields retain the agent's defaults and inherited configuration.
+type CheckoutSettings struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// FROM_JOB allows hooks, plugins, and the Job API to override checkout settings.
+	// NONE also allows pipeline/step environment overrides. STRICT blocks all of them.
+	// Mirror settings and submodule clone config remain agent-authoritative in every mode.
+	// Environment protection remains active in every mode.
+	OverrideMode CheckoutSettings_OverrideMode `protobuf:"varint,1,opt,name=override_mode,json=overrideMode,proto3,enum=namespace.cloud.buildkite.CheckoutSettings_OverrideMode" json:"override_mode,omitempty"`
+	// Verifies branch membership, not commit signatures. OFF skips verification and
+	// its history-deepening fetches, including the full-history fallback.
+	CommitVerification CheckoutSettings_CommitVerification `protobuf:"varint,2,opt,name=commit_verification,json=commitVerification,proto3,enum=namespace.cloud.buildkite.CheckoutSettings_CommitVerification" json:"commit_verification,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *CheckoutSettings) Reset() {
+	*x = CheckoutSettings{}
+	mi := &file_proto_namespace_cloud_buildkite_queues_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CheckoutSettings) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CheckoutSettings) ProtoMessage() {}
+
+func (x *CheckoutSettings) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_namespace_cloud_buildkite_queues_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CheckoutSettings.ProtoReflect.Descriptor instead.
+func (*CheckoutSettings) Descriptor() ([]byte, []int) {
+	return file_proto_namespace_cloud_buildkite_queues_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *CheckoutSettings) GetOverrideMode() CheckoutSettings_OverrideMode {
+	if x != nil {
+		return x.OverrideMode
+	}
+	return CheckoutSettings_OVERRIDE_MODE_UNSPECIFIED
+}
+
+func (x *CheckoutSettings) GetCommitVerification() CheckoutSettings_CommitVerification {
+	if x != nil {
+		return x.CommitVerification
+	}
+	return CheckoutSettings_COMMIT_VERIFICATION_UNSPECIFIED
+}
+
 type OpenTelemetrySettings struct {
 	state        protoimpl.MessageState `protogen:"open.v1"`
 	OtlpEndpoint string                 `protobuf:"bytes,1,opt,name=otlp_endpoint,json=otlpEndpoint,proto3" json:"otlp_endpoint,omitempty"`
@@ -495,7 +667,7 @@ type OpenTelemetrySettings struct {
 
 func (x *OpenTelemetrySettings) Reset() {
 	*x = OpenTelemetrySettings{}
-	mi := &file_proto_namespace_cloud_buildkite_queues_proto_msgTypes[6]
+	mi := &file_proto_namespace_cloud_buildkite_queues_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -507,7 +679,7 @@ func (x *OpenTelemetrySettings) String() string {
 func (*OpenTelemetrySettings) ProtoMessage() {}
 
 func (x *OpenTelemetrySettings) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_buildkite_queues_proto_msgTypes[6]
+	mi := &file_proto_namespace_cloud_buildkite_queues_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -520,7 +692,7 @@ func (x *OpenTelemetrySettings) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OpenTelemetrySettings.ProtoReflect.Descriptor instead.
 func (*OpenTelemetrySettings) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_buildkite_queues_proto_rawDescGZIP(), []int{6}
+	return file_proto_namespace_cloud_buildkite_queues_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *OpenTelemetrySettings) GetOtlpEndpoint() string {
@@ -562,7 +734,7 @@ type Permissions struct {
 
 func (x *Permissions) Reset() {
 	*x = Permissions{}
-	mi := &file_proto_namespace_cloud_buildkite_queues_proto_msgTypes[7]
+	mi := &file_proto_namespace_cloud_buildkite_queues_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -574,7 +746,7 @@ func (x *Permissions) String() string {
 func (*Permissions) ProtoMessage() {}
 
 func (x *Permissions) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_buildkite_queues_proto_msgTypes[7]
+	mi := &file_proto_namespace_cloud_buildkite_queues_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -587,7 +759,7 @@ func (x *Permissions) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Permissions.ProtoReflect.Descriptor instead.
 func (*Permissions) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_buildkite_queues_proto_rawDescGZIP(), []int{7}
+	return file_proto_namespace_cloud_buildkite_queues_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *Permissions) GetPermissionsType() PermissionsType {
@@ -613,7 +785,7 @@ type CacheVolumeSettings struct {
 
 func (x *CacheVolumeSettings) Reset() {
 	*x = CacheVolumeSettings{}
-	mi := &file_proto_namespace_cloud_buildkite_queues_proto_msgTypes[8]
+	mi := &file_proto_namespace_cloud_buildkite_queues_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -625,7 +797,7 @@ func (x *CacheVolumeSettings) String() string {
 func (*CacheVolumeSettings) ProtoMessage() {}
 
 func (x *CacheVolumeSettings) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_buildkite_queues_proto_msgTypes[8]
+	mi := &file_proto_namespace_cloud_buildkite_queues_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -638,7 +810,7 @@ func (x *CacheVolumeSettings) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CacheVolumeSettings.ProtoReflect.Descriptor instead.
 func (*CacheVolumeSettings) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_buildkite_queues_proto_rawDescGZIP(), []int{8}
+	return file_proto_namespace_cloud_buildkite_queues_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *CacheVolumeSettings) GetCommit() CacheVolumeSettings_CacheVolumeCommit {
@@ -666,7 +838,7 @@ type BuildkiteQueue struct {
 
 func (x *BuildkiteQueue) Reset() {
 	*x = BuildkiteQueue{}
-	mi := &file_proto_namespace_cloud_buildkite_queues_proto_msgTypes[9]
+	mi := &file_proto_namespace_cloud_buildkite_queues_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -678,7 +850,7 @@ func (x *BuildkiteQueue) String() string {
 func (*BuildkiteQueue) ProtoMessage() {}
 
 func (x *BuildkiteQueue) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_buildkite_queues_proto_msgTypes[9]
+	mi := &file_proto_namespace_cloud_buildkite_queues_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -691,7 +863,7 @@ func (x *BuildkiteQueue) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BuildkiteQueue.ProtoReflect.Descriptor instead.
 func (*BuildkiteQueue) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_buildkite_queues_proto_rawDescGZIP(), []int{9}
+	return file_proto_namespace_cloud_buildkite_queues_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *BuildkiteQueue) GetId() string {
@@ -741,7 +913,7 @@ type Organization struct {
 
 func (x *Organization) Reset() {
 	*x = Organization{}
-	mi := &file_proto_namespace_cloud_buildkite_queues_proto_msgTypes[10]
+	mi := &file_proto_namespace_cloud_buildkite_queues_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -753,7 +925,7 @@ func (x *Organization) String() string {
 func (*Organization) ProtoMessage() {}
 
 func (x *Organization) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_buildkite_queues_proto_msgTypes[10]
+	mi := &file_proto_namespace_cloud_buildkite_queues_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -766,7 +938,7 @@ func (x *Organization) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Organization.ProtoReflect.Descriptor instead.
 func (*Organization) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_buildkite_queues_proto_rawDescGZIP(), []int{10}
+	return file_proto_namespace_cloud_buildkite_queues_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *Organization) GetOrgSlug() string {
@@ -797,13 +969,27 @@ const file_proto_namespace_cloud_buildkite_queues_proto_rawDesc = "" +
 	"\x05queue\x18\x01 \x01(\v2).namespace.cloud.buildkite.BuildkiteQueueR\x05queue\"u\n" +
 	"\x12UpdateQueueRequest\x12\x19\n" +
 	"\bqueue_id\x18\x01 \x01(\tR\aqueueId\x12D\n" +
-	"\bsettings\x18\x02 \x01(\v2(.namespace.cloud.buildkite.QueueSettingsR\bsettings\"\x9b\x03\n" +
+	"\bsettings\x18\x02 \x01(\v2(.namespace.cloud.buildkite.QueueSettingsR\bsettings\"\xf5\x03\n" +
 	"\rQueueSettings\x12H\n" +
 	"\vpermissions\x18\x01 \x01(\v2&.namespace.cloud.buildkite.PermissionsR\vpermissions\x12*\n" +
 	"\x11egress_policy_tag\x18\x02 \x01(\tR\x0fegressPolicyTag\x12h\n" +
 	"\x17open_telemetry_settings\x18\x03 \x01(\v20.namespace.cloud.buildkite.OpenTelemetrySettingsR\x15openTelemetrySettings\x12b\n" +
 	"\x15cache_volume_settings\x18\x04 \x01(\v2..namespace.cloud.buildkite.CacheVolumeSettingsR\x13cacheVolumeSettings\x12F\n" +
-	"\x1fprotected_environment_variables\x18\x05 \x03(\tR\x1dprotectedEnvironmentVariables\"\x82\x04\n" +
+	"\x1fprotected_environment_variables\x18\x05 \x03(\tR\x1dprotectedEnvironmentVariables\x12X\n" +
+	"\x11checkout_settings\x18\x06 \x01(\v2+.namespace.cloud.buildkite.CheckoutSettingsR\x10checkoutSettings\"\xfd\x03\n" +
+	"\x10CheckoutSettings\x12]\n" +
+	"\roverride_mode\x18\x01 \x01(\x0e28.namespace.cloud.buildkite.CheckoutSettings.OverrideModeR\foverrideMode\x12o\n" +
+	"\x13commit_verification\x18\x02 \x01(\x0e2>.namespace.cloud.buildkite.CheckoutSettings.CommitVerificationR\x12commitVerification\"{\n" +
+	"\fOverrideMode\x12\x1d\n" +
+	"\x19OVERRIDE_MODE_UNSPECIFIED\x10\x00\x12\x1a\n" +
+	"\x16OVERRIDE_MODE_FROM_JOB\x10\x01\x12\x16\n" +
+	"\x12OVERRIDE_MODE_NONE\x10\x02\x12\x18\n" +
+	"\x14OVERRIDE_MODE_STRICT\x10\x03\"\x9b\x01\n" +
+	"\x12CommitVerification\x12#\n" +
+	"\x1fCOMMIT_VERIFICATION_UNSPECIFIED\x10\x00\x12\x1b\n" +
+	"\x17COMMIT_VERIFICATION_OFF\x10\x01\x12\x1e\n" +
+	"\x1aCOMMIT_VERIFICATION_STRICT\x10\x02\x12#\n" +
+	"\x1fCOMMIT_VERIFICATION_FAIL_CLOSED\x10\x03\"\x82\x04\n" +
 	"\x15OpenTelemetrySettings\x12#\n" +
 	"\rotlp_endpoint\x18\x01 \x01(\tR\fotlpEndpoint\x126\n" +
 	"\aheaders\x18\x02 \x03(\v2\x1c.namespace.stdlib.HttpHeaderR\aheaders\x12b\n" +
@@ -859,53 +1045,59 @@ func file_proto_namespace_cloud_buildkite_queues_proto_rawDescGZIP() []byte {
 	return file_proto_namespace_cloud_buildkite_queues_proto_rawDescData
 }
 
-var file_proto_namespace_cloud_buildkite_queues_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
-var file_proto_namespace_cloud_buildkite_queues_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
+var file_proto_namespace_cloud_buildkite_queues_proto_enumTypes = make([]protoimpl.EnumInfo, 5)
+var file_proto_namespace_cloud_buildkite_queues_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
 var file_proto_namespace_cloud_buildkite_queues_proto_goTypes = []any{
 	(PermissionsType)(0),                       // 0: namespace.cloud.buildkite.PermissionsType
-	(OpenTelemetrySettings_OTLPProtocol)(0),    // 1: namespace.cloud.buildkite.OpenTelemetrySettings.OTLPProtocol
-	(CacheVolumeSettings_CacheVolumeCommit)(0), // 2: namespace.cloud.buildkite.CacheVolumeSettings.CacheVolumeCommit
-	(*ListQueuesRequest)(nil),                  // 3: namespace.cloud.buildkite.ListQueuesRequest
-	(*ListQueuesResponse)(nil),                 // 4: namespace.cloud.buildkite.ListQueuesResponse
-	(*GetQueueRequest)(nil),                    // 5: namespace.cloud.buildkite.GetQueueRequest
-	(*QueueResponse)(nil),                      // 6: namespace.cloud.buildkite.QueueResponse
-	(*UpdateQueueRequest)(nil),                 // 7: namespace.cloud.buildkite.UpdateQueueRequest
-	(*QueueSettings)(nil),                      // 8: namespace.cloud.buildkite.QueueSettings
-	(*OpenTelemetrySettings)(nil),              // 9: namespace.cloud.buildkite.OpenTelemetrySettings
-	(*Permissions)(nil),                        // 10: namespace.cloud.buildkite.Permissions
-	(*CacheVolumeSettings)(nil),                // 11: namespace.cloud.buildkite.CacheVolumeSettings
-	(*BuildkiteQueue)(nil),                     // 12: namespace.cloud.buildkite.BuildkiteQueue
-	(*Organization)(nil),                       // 13: namespace.cloud.buildkite.Organization
-	nil,                                        // 14: namespace.cloud.buildkite.OpenTelemetrySettings.ResourceAttributesEntry
-	(*stdlib.HttpHeader)(nil),                  // 15: namespace.stdlib.HttpHeader
-	(*v1beta.Permission)(nil),                  // 16: namespace.cloud.iam.v1beta.Permission
+	(CheckoutSettings_OverrideMode)(0),         // 1: namespace.cloud.buildkite.CheckoutSettings.OverrideMode
+	(CheckoutSettings_CommitVerification)(0),   // 2: namespace.cloud.buildkite.CheckoutSettings.CommitVerification
+	(OpenTelemetrySettings_OTLPProtocol)(0),    // 3: namespace.cloud.buildkite.OpenTelemetrySettings.OTLPProtocol
+	(CacheVolumeSettings_CacheVolumeCommit)(0), // 4: namespace.cloud.buildkite.CacheVolumeSettings.CacheVolumeCommit
+	(*ListQueuesRequest)(nil),                  // 5: namespace.cloud.buildkite.ListQueuesRequest
+	(*ListQueuesResponse)(nil),                 // 6: namespace.cloud.buildkite.ListQueuesResponse
+	(*GetQueueRequest)(nil),                    // 7: namespace.cloud.buildkite.GetQueueRequest
+	(*QueueResponse)(nil),                      // 8: namespace.cloud.buildkite.QueueResponse
+	(*UpdateQueueRequest)(nil),                 // 9: namespace.cloud.buildkite.UpdateQueueRequest
+	(*QueueSettings)(nil),                      // 10: namespace.cloud.buildkite.QueueSettings
+	(*CheckoutSettings)(nil),                   // 11: namespace.cloud.buildkite.CheckoutSettings
+	(*OpenTelemetrySettings)(nil),              // 12: namespace.cloud.buildkite.OpenTelemetrySettings
+	(*Permissions)(nil),                        // 13: namespace.cloud.buildkite.Permissions
+	(*CacheVolumeSettings)(nil),                // 14: namespace.cloud.buildkite.CacheVolumeSettings
+	(*BuildkiteQueue)(nil),                     // 15: namespace.cloud.buildkite.BuildkiteQueue
+	(*Organization)(nil),                       // 16: namespace.cloud.buildkite.Organization
+	nil,                                        // 17: namespace.cloud.buildkite.OpenTelemetrySettings.ResourceAttributesEntry
+	(*stdlib.HttpHeader)(nil),                  // 18: namespace.stdlib.HttpHeader
+	(*v1beta.Permission)(nil),                  // 19: namespace.cloud.iam.v1beta.Permission
 }
 var file_proto_namespace_cloud_buildkite_queues_proto_depIdxs = []int32{
-	12, // 0: namespace.cloud.buildkite.ListQueuesResponse.queues:type_name -> namespace.cloud.buildkite.BuildkiteQueue
-	12, // 1: namespace.cloud.buildkite.QueueResponse.queue:type_name -> namespace.cloud.buildkite.BuildkiteQueue
-	8,  // 2: namespace.cloud.buildkite.UpdateQueueRequest.settings:type_name -> namespace.cloud.buildkite.QueueSettings
-	10, // 3: namespace.cloud.buildkite.QueueSettings.permissions:type_name -> namespace.cloud.buildkite.Permissions
-	9,  // 4: namespace.cloud.buildkite.QueueSettings.open_telemetry_settings:type_name -> namespace.cloud.buildkite.OpenTelemetrySettings
-	11, // 5: namespace.cloud.buildkite.QueueSettings.cache_volume_settings:type_name -> namespace.cloud.buildkite.CacheVolumeSettings
-	15, // 6: namespace.cloud.buildkite.OpenTelemetrySettings.headers:type_name -> namespace.stdlib.HttpHeader
-	1,  // 7: namespace.cloud.buildkite.OpenTelemetrySettings.otlp_protocol:type_name -> namespace.cloud.buildkite.OpenTelemetrySettings.OTLPProtocol
-	14, // 8: namespace.cloud.buildkite.OpenTelemetrySettings.resource_attributes:type_name -> namespace.cloud.buildkite.OpenTelemetrySettings.ResourceAttributesEntry
-	0,  // 9: namespace.cloud.buildkite.Permissions.permissions_type:type_name -> namespace.cloud.buildkite.PermissionsType
-	16, // 10: namespace.cloud.buildkite.Permissions.workload_permissions:type_name -> namespace.cloud.iam.v1beta.Permission
-	2,  // 11: namespace.cloud.buildkite.CacheVolumeSettings.commit:type_name -> namespace.cloud.buildkite.CacheVolumeSettings.CacheVolumeCommit
-	13, // 12: namespace.cloud.buildkite.BuildkiteQueue.organization:type_name -> namespace.cloud.buildkite.Organization
-	8,  // 13: namespace.cloud.buildkite.BuildkiteQueue.settings:type_name -> namespace.cloud.buildkite.QueueSettings
-	3,  // 14: namespace.cloud.buildkite.QueueService.ListQueues:input_type -> namespace.cloud.buildkite.ListQueuesRequest
-	5,  // 15: namespace.cloud.buildkite.QueueService.GetQueue:input_type -> namespace.cloud.buildkite.GetQueueRequest
-	7,  // 16: namespace.cloud.buildkite.QueueService.UpdateQueue:input_type -> namespace.cloud.buildkite.UpdateQueueRequest
-	4,  // 17: namespace.cloud.buildkite.QueueService.ListQueues:output_type -> namespace.cloud.buildkite.ListQueuesResponse
-	6,  // 18: namespace.cloud.buildkite.QueueService.GetQueue:output_type -> namespace.cloud.buildkite.QueueResponse
-	6,  // 19: namespace.cloud.buildkite.QueueService.UpdateQueue:output_type -> namespace.cloud.buildkite.QueueResponse
-	17, // [17:20] is the sub-list for method output_type
-	14, // [14:17] is the sub-list for method input_type
-	14, // [14:14] is the sub-list for extension type_name
-	14, // [14:14] is the sub-list for extension extendee
-	0,  // [0:14] is the sub-list for field type_name
+	15, // 0: namespace.cloud.buildkite.ListQueuesResponse.queues:type_name -> namespace.cloud.buildkite.BuildkiteQueue
+	15, // 1: namespace.cloud.buildkite.QueueResponse.queue:type_name -> namespace.cloud.buildkite.BuildkiteQueue
+	10, // 2: namespace.cloud.buildkite.UpdateQueueRequest.settings:type_name -> namespace.cloud.buildkite.QueueSettings
+	13, // 3: namespace.cloud.buildkite.QueueSettings.permissions:type_name -> namespace.cloud.buildkite.Permissions
+	12, // 4: namespace.cloud.buildkite.QueueSettings.open_telemetry_settings:type_name -> namespace.cloud.buildkite.OpenTelemetrySettings
+	14, // 5: namespace.cloud.buildkite.QueueSettings.cache_volume_settings:type_name -> namespace.cloud.buildkite.CacheVolumeSettings
+	11, // 6: namespace.cloud.buildkite.QueueSettings.checkout_settings:type_name -> namespace.cloud.buildkite.CheckoutSettings
+	1,  // 7: namespace.cloud.buildkite.CheckoutSettings.override_mode:type_name -> namespace.cloud.buildkite.CheckoutSettings.OverrideMode
+	2,  // 8: namespace.cloud.buildkite.CheckoutSettings.commit_verification:type_name -> namespace.cloud.buildkite.CheckoutSettings.CommitVerification
+	18, // 9: namespace.cloud.buildkite.OpenTelemetrySettings.headers:type_name -> namespace.stdlib.HttpHeader
+	3,  // 10: namespace.cloud.buildkite.OpenTelemetrySettings.otlp_protocol:type_name -> namespace.cloud.buildkite.OpenTelemetrySettings.OTLPProtocol
+	17, // 11: namespace.cloud.buildkite.OpenTelemetrySettings.resource_attributes:type_name -> namespace.cloud.buildkite.OpenTelemetrySettings.ResourceAttributesEntry
+	0,  // 12: namespace.cloud.buildkite.Permissions.permissions_type:type_name -> namespace.cloud.buildkite.PermissionsType
+	19, // 13: namespace.cloud.buildkite.Permissions.workload_permissions:type_name -> namespace.cloud.iam.v1beta.Permission
+	4,  // 14: namespace.cloud.buildkite.CacheVolumeSettings.commit:type_name -> namespace.cloud.buildkite.CacheVolumeSettings.CacheVolumeCommit
+	16, // 15: namespace.cloud.buildkite.BuildkiteQueue.organization:type_name -> namespace.cloud.buildkite.Organization
+	10, // 16: namespace.cloud.buildkite.BuildkiteQueue.settings:type_name -> namespace.cloud.buildkite.QueueSettings
+	5,  // 17: namespace.cloud.buildkite.QueueService.ListQueues:input_type -> namespace.cloud.buildkite.ListQueuesRequest
+	7,  // 18: namespace.cloud.buildkite.QueueService.GetQueue:input_type -> namespace.cloud.buildkite.GetQueueRequest
+	9,  // 19: namespace.cloud.buildkite.QueueService.UpdateQueue:input_type -> namespace.cloud.buildkite.UpdateQueueRequest
+	6,  // 20: namespace.cloud.buildkite.QueueService.ListQueues:output_type -> namespace.cloud.buildkite.ListQueuesResponse
+	8,  // 21: namespace.cloud.buildkite.QueueService.GetQueue:output_type -> namespace.cloud.buildkite.QueueResponse
+	8,  // 22: namespace.cloud.buildkite.QueueService.UpdateQueue:output_type -> namespace.cloud.buildkite.QueueResponse
+	20, // [20:23] is the sub-list for method output_type
+	17, // [17:20] is the sub-list for method input_type
+	17, // [17:17] is the sub-list for extension type_name
+	17, // [17:17] is the sub-list for extension extendee
+	0,  // [0:17] is the sub-list for field type_name
 }
 
 func init() { file_proto_namespace_cloud_buildkite_queues_proto_init() }
@@ -918,8 +1110,8 @@ func file_proto_namespace_cloud_buildkite_queues_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_namespace_cloud_buildkite_queues_proto_rawDesc), len(file_proto_namespace_cloud_buildkite_queues_proto_rawDesc)),
-			NumEnums:      3,
-			NumMessages:   12,
+			NumEnums:      5,
+			NumMessages:   13,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
