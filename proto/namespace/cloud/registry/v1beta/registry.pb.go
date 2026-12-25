@@ -25,6 +25,53 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type RegistryAuthType int32
+
+const (
+	RegistryAuthType_REGISTRY_AUTH_TYPE_UNSPECIFIED RegistryAuthType = 0
+	// HTTP basic authentication with a username and password.
+	RegistryAuthType_REGISTRY_AUTH_TYPE_BASIC RegistryAuthType = 1
+)
+
+// Enum value maps for RegistryAuthType.
+var (
+	RegistryAuthType_name = map[int32]string{
+		0: "REGISTRY_AUTH_TYPE_UNSPECIFIED",
+		1: "REGISTRY_AUTH_TYPE_BASIC",
+	}
+	RegistryAuthType_value = map[string]int32{
+		"REGISTRY_AUTH_TYPE_UNSPECIFIED": 0,
+		"REGISTRY_AUTH_TYPE_BASIC":       1,
+	}
+)
+
+func (x RegistryAuthType) Enum() *RegistryAuthType {
+	p := new(RegistryAuthType)
+	*p = x
+	return p
+}
+
+func (x RegistryAuthType) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (RegistryAuthType) Descriptor() protoreflect.EnumDescriptor {
+	return file_proto_namespace_cloud_registry_v1beta_registry_proto_enumTypes[0].Descriptor()
+}
+
+func (RegistryAuthType) Type() protoreflect.EnumType {
+	return &file_proto_namespace_cloud_registry_v1beta_registry_proto_enumTypes[0]
+}
+
+func (x RegistryAuthType) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use RegistryAuthType.Descriptor instead.
+func (RegistryAuthType) EnumDescriptor() ([]byte, []int) {
+	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{0}
+}
+
 type Visibility int32
 
 const (
@@ -60,11 +107,11 @@ func (x Visibility) String() string {
 }
 
 func (Visibility) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_namespace_cloud_registry_v1beta_registry_proto_enumTypes[0].Descriptor()
+	return file_proto_namespace_cloud_registry_v1beta_registry_proto_enumTypes[1].Descriptor()
 }
 
 func (Visibility) Type() protoreflect.EnumType {
-	return &file_proto_namespace_cloud_registry_v1beta_registry_proto_enumTypes[0]
+	return &file_proto_namespace_cloud_registry_v1beta_registry_proto_enumTypes[1]
 }
 
 func (x Visibility) Number() protoreflect.EnumNumber {
@@ -73,7 +120,7 @@ func (x Visibility) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use Visibility.Descriptor instead.
 func (Visibility) EnumDescriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{0}
+	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{1}
 }
 
 // Controls whether image expiration is enforced.
@@ -116,11 +163,11 @@ func (x ExpirationEnforcement) String() string {
 }
 
 func (ExpirationEnforcement) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_namespace_cloud_registry_v1beta_registry_proto_enumTypes[1].Descriptor()
+	return file_proto_namespace_cloud_registry_v1beta_registry_proto_enumTypes[2].Descriptor()
 }
 
 func (ExpirationEnforcement) Type() protoreflect.EnumType {
-	return &file_proto_namespace_cloud_registry_v1beta_registry_proto_enumTypes[1]
+	return &file_proto_namespace_cloud_registry_v1beta_registry_proto_enumTypes[2]
 }
 
 func (x ExpirationEnforcement) Number() protoreflect.EnumNumber {
@@ -129,7 +176,7 @@ func (x ExpirationEnforcement) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ExpirationEnforcement.Descriptor instead.
 func (ExpirationEnforcement) EnumDescriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{1}
+	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{2}
 }
 
 type ListImagesRequest_DeletionFilter int32
@@ -166,11 +213,11 @@ func (x ListImagesRequest_DeletionFilter) String() string {
 }
 
 func (ListImagesRequest_DeletionFilter) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_namespace_cloud_registry_v1beta_registry_proto_enumTypes[2].Descriptor()
+	return file_proto_namespace_cloud_registry_v1beta_registry_proto_enumTypes[3].Descriptor()
 }
 
 func (ListImagesRequest_DeletionFilter) Type() protoreflect.EnumType {
-	return &file_proto_namespace_cloud_registry_v1beta_registry_proto_enumTypes[2]
+	return &file_proto_namespace_cloud_registry_v1beta_registry_proto_enumTypes[3]
 }
 
 func (x ListImagesRequest_DeletionFilter) Number() protoreflect.EnumNumber {
@@ -179,7 +226,186 @@ func (x ListImagesRequest_DeletionFilter) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ListImagesRequest_DeletionFilter.Descriptor instead.
 func (ListImagesRequest_DeletionFilter) EnumDescriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{5, 0}
+	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{8, 0}
+}
+
+type IssueRegistryCredentialRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The type of credential to issue.
+	AuthType RegistryAuthType `protobuf:"varint,1,opt,name=auth_type,json=authType,proto3,enum=namespace.cloud.registry.v1beta.RegistryAuthType" json:"auth_type,omitempty"`
+	// How long the credential remains valid. Defaults to, and may not exceed, one hour.
+	Duration *durationpb.Duration `protobuf:"bytes,2,opt,name=duration,proto3" json:"duration,omitempty"`
+	// Optional. Restricts the credential to one repository, such as `myapp` for
+	// `nscr.io/<workspace>/myapp`, with the caller's actions on it.
+	Repository    string `protobuf:"bytes,3,opt,name=repository,proto3" json:"repository,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *IssueRegistryCredentialRequest) Reset() {
+	*x = IssueRegistryCredentialRequest{}
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IssueRegistryCredentialRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IssueRegistryCredentialRequest) ProtoMessage() {}
+
+func (x *IssueRegistryCredentialRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use IssueRegistryCredentialRequest.ProtoReflect.Descriptor instead.
+func (*IssueRegistryCredentialRequest) Descriptor() ([]byte, []int) {
+	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *IssueRegistryCredentialRequest) GetAuthType() RegistryAuthType {
+	if x != nil {
+		return x.AuthType
+	}
+	return RegistryAuthType_REGISTRY_AUTH_TYPE_UNSPECIFIED
+}
+
+func (x *IssueRegistryCredentialRequest) GetDuration() *durationpb.Duration {
+	if x != nil {
+		return x.Duration
+	}
+	return nil
+}
+
+func (x *IssueRegistryCredentialRequest) GetRepository() string {
+	if x != nil {
+		return x.Repository
+	}
+	return ""
+}
+
+type IssueRegistryCredentialResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The type of the issued credential, matching the request.
+	AuthType RegistryAuthType `protobuf:"varint,1,opt,name=auth_type,json=authType,proto3,enum=namespace.cloud.registry.v1beta.RegistryAuthType" json:"auth_type,omitempty"`
+	// Set when `auth_type` is `REGISTRY_AUTH_TYPE_BASIC`.
+	BasicAuth *BasicAuth `protobuf:"bytes,2,opt,name=basic_auth,json=basicAuth,proto3" json:"basic_auth,omitempty"`
+	// When the credential stops being accepted.
+	ExpiresAt     *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *IssueRegistryCredentialResponse) Reset() {
+	*x = IssueRegistryCredentialResponse{}
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IssueRegistryCredentialResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IssueRegistryCredentialResponse) ProtoMessage() {}
+
+func (x *IssueRegistryCredentialResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use IssueRegistryCredentialResponse.ProtoReflect.Descriptor instead.
+func (*IssueRegistryCredentialResponse) Descriptor() ([]byte, []int) {
+	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *IssueRegistryCredentialResponse) GetAuthType() RegistryAuthType {
+	if x != nil {
+		return x.AuthType
+	}
+	return RegistryAuthType_REGISTRY_AUTH_TYPE_UNSPECIFIED
+}
+
+func (x *IssueRegistryCredentialResponse) GetBasicAuth() *BasicAuth {
+	if x != nil {
+		return x.BasicAuth
+	}
+	return nil
+}
+
+func (x *IssueRegistryCredentialResponse) GetExpiresAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return nil
+}
+
+type BasicAuth struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Username      string                 `protobuf:"bytes,1,opt,name=username,proto3" json:"username,omitempty"`
+	Password      string                 `protobuf:"bytes,2,opt,name=password,proto3" json:"password,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BasicAuth) Reset() {
+	*x = BasicAuth{}
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BasicAuth) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BasicAuth) ProtoMessage() {}
+
+func (x *BasicAuth) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BasicAuth.ProtoReflect.Descriptor instead.
+func (*BasicAuth) Descriptor() ([]byte, []int) {
+	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *BasicAuth) GetUsername() string {
+	if x != nil {
+		return x.Username
+	}
+	return ""
+}
+
+func (x *BasicAuth) GetPassword() string {
+	if x != nil {
+		return x.Password
+	}
+	return ""
 }
 
 type ShareImageRequest struct {
@@ -201,7 +427,7 @@ type ShareImageRequest struct {
 
 func (x *ShareImageRequest) Reset() {
 	*x = ShareImageRequest{}
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[0]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -213,7 +439,7 @@ func (x *ShareImageRequest) String() string {
 func (*ShareImageRequest) ProtoMessage() {}
 
 func (x *ShareImageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[0]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -226,7 +452,7 @@ func (x *ShareImageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShareImageRequest.ProtoReflect.Descriptor instead.
 func (*ShareImageRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{0}
+	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *ShareImageRequest) GetRepository() string {
@@ -274,7 +500,7 @@ type UnshareImageRequest struct {
 
 func (x *UnshareImageRequest) Reset() {
 	*x = UnshareImageRequest{}
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[1]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -286,7 +512,7 @@ func (x *UnshareImageRequest) String() string {
 func (*UnshareImageRequest) ProtoMessage() {}
 
 func (x *UnshareImageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[1]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -299,7 +525,7 @@ func (x *UnshareImageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UnshareImageRequest.ProtoReflect.Descriptor instead.
 func (*UnshareImageRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{1}
+	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *UnshareImageRequest) GetId() string {
@@ -320,7 +546,7 @@ type ListSharedImagesRequest struct {
 
 func (x *ListSharedImagesRequest) Reset() {
 	*x = ListSharedImagesRequest{}
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[2]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -332,7 +558,7 @@ func (x *ListSharedImagesRequest) String() string {
 func (*ListSharedImagesRequest) ProtoMessage() {}
 
 func (x *ListSharedImagesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[2]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -345,7 +571,7 @@ func (x *ListSharedImagesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSharedImagesRequest.ProtoReflect.Descriptor instead.
 func (*ListSharedImagesRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{2}
+	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *ListSharedImagesRequest) GetMatchRepositories() *stdlib.StringMatcher {
@@ -371,7 +597,7 @@ type ListSharedImagesResponse struct {
 
 func (x *ListSharedImagesResponse) Reset() {
 	*x = ListSharedImagesResponse{}
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[3]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -383,7 +609,7 @@ func (x *ListSharedImagesResponse) String() string {
 func (*ListSharedImagesResponse) ProtoMessage() {}
 
 func (x *ListSharedImagesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[3]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -396,7 +622,7 @@ func (x *ListSharedImagesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSharedImagesResponse.ProtoReflect.Descriptor instead.
 func (*ListSharedImagesResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{3}
+	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *ListSharedImagesResponse) GetSharedImages() []*SharedImage {
@@ -427,7 +653,7 @@ type SharedImage struct {
 
 func (x *SharedImage) Reset() {
 	*x = SharedImage{}
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[4]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -439,7 +665,7 @@ func (x *SharedImage) String() string {
 func (*SharedImage) ProtoMessage() {}
 
 func (x *SharedImage) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[4]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -452,7 +678,7 @@ func (x *SharedImage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SharedImage.ProtoReflect.Descriptor instead.
 func (*SharedImage) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{4}
+	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *SharedImage) GetId() string {
@@ -532,7 +758,7 @@ type ListImagesRequest struct {
 
 func (x *ListImagesRequest) Reset() {
 	*x = ListImagesRequest{}
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[5]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -544,7 +770,7 @@ func (x *ListImagesRequest) String() string {
 func (*ListImagesRequest) ProtoMessage() {}
 
 func (x *ListImagesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[5]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -557,7 +783,7 @@ func (x *ListImagesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListImagesRequest.ProtoReflect.Descriptor instead.
 func (*ListImagesRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{5}
+	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *ListImagesRequest) GetPaginationCursor() []byte {
@@ -614,7 +840,7 @@ type ListImagesResponse struct {
 
 func (x *ListImagesResponse) Reset() {
 	*x = ListImagesResponse{}
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[6]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -626,7 +852,7 @@ func (x *ListImagesResponse) String() string {
 func (*ListImagesResponse) ProtoMessage() {}
 
 func (x *ListImagesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[6]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -639,7 +865,7 @@ func (x *ListImagesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListImagesResponse.ProtoReflect.Descriptor instead.
 func (*ListImagesResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{6}
+	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *ListImagesResponse) GetImages() []*Image {
@@ -674,7 +900,7 @@ type ListRepositoriesRequest struct {
 
 func (x *ListRepositoriesRequest) Reset() {
 	*x = ListRepositoriesRequest{}
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[7]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -686,7 +912,7 @@ func (x *ListRepositoriesRequest) String() string {
 func (*ListRepositoriesRequest) ProtoMessage() {}
 
 func (x *ListRepositoriesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[7]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -699,7 +925,7 @@ func (x *ListRepositoriesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRepositoriesRequest.ProtoReflect.Descriptor instead.
 func (*ListRepositoriesRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{7}
+	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *ListRepositoriesRequest) GetPaginationCursor() []byte {
@@ -728,7 +954,7 @@ type ListRepositoriesResponse struct {
 
 func (x *ListRepositoriesResponse) Reset() {
 	*x = ListRepositoriesResponse{}
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[8]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -740,7 +966,7 @@ func (x *ListRepositoriesResponse) String() string {
 func (*ListRepositoriesResponse) ProtoMessage() {}
 
 func (x *ListRepositoriesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[8]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -753,7 +979,7 @@ func (x *ListRepositoriesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRepositoriesResponse.ProtoReflect.Descriptor instead.
 func (*ListRepositoriesResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{8}
+	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ListRepositoriesResponse) GetRepositories() []*Repository {
@@ -782,7 +1008,7 @@ type Repository struct {
 
 func (x *Repository) Reset() {
 	*x = Repository{}
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[9]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -794,7 +1020,7 @@ func (x *Repository) String() string {
 func (*Repository) ProtoMessage() {}
 
 func (x *Repository) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[9]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -807,7 +1033,7 @@ func (x *Repository) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Repository.ProtoReflect.Descriptor instead.
 func (*Repository) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{9}
+	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *Repository) GetName() string {
@@ -844,7 +1070,7 @@ type ListTagsRequest struct {
 
 func (x *ListTagsRequest) Reset() {
 	*x = ListTagsRequest{}
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[10]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -856,7 +1082,7 @@ func (x *ListTagsRequest) String() string {
 func (*ListTagsRequest) ProtoMessage() {}
 
 func (x *ListTagsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[10]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -869,7 +1095,7 @@ func (x *ListTagsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTagsRequest.ProtoReflect.Descriptor instead.
 func (*ListTagsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{10}
+	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *ListTagsRequest) GetPaginationCursor() []byte {
@@ -905,7 +1131,7 @@ type ListTagsResponse struct {
 
 func (x *ListTagsResponse) Reset() {
 	*x = ListTagsResponse{}
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[11]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -917,7 +1143,7 @@ func (x *ListTagsResponse) String() string {
 func (*ListTagsResponse) ProtoMessage() {}
 
 func (x *ListTagsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[11]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -930,7 +1156,7 @@ func (x *ListTagsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTagsResponse.ProtoReflect.Descriptor instead.
 func (*ListTagsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{11}
+	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *ListTagsResponse) GetTags() []*Tag {
@@ -969,7 +1195,7 @@ type ListTagVersionsRequest struct {
 
 func (x *ListTagVersionsRequest) Reset() {
 	*x = ListTagVersionsRequest{}
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[12]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -981,7 +1207,7 @@ func (x *ListTagVersionsRequest) String() string {
 func (*ListTagVersionsRequest) ProtoMessage() {}
 
 func (x *ListTagVersionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[12]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -994,7 +1220,7 @@ func (x *ListTagVersionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTagVersionsRequest.ProtoReflect.Descriptor instead.
 func (*ListTagVersionsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{12}
+	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *ListTagVersionsRequest) GetPaginationCursor() []byte {
@@ -1038,7 +1264,7 @@ type ListTagVersionsResponse struct {
 
 func (x *ListTagVersionsResponse) Reset() {
 	*x = ListTagVersionsResponse{}
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[13]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1050,7 +1276,7 @@ func (x *ListTagVersionsResponse) String() string {
 func (*ListTagVersionsResponse) ProtoMessage() {}
 
 func (x *ListTagVersionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[13]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1063,7 +1289,7 @@ func (x *ListTagVersionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTagVersionsResponse.ProtoReflect.Descriptor instead.
 func (*ListTagVersionsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{13}
+	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *ListTagVersionsResponse) GetVersions() []*Tag {
@@ -1093,7 +1319,7 @@ type GetImageRequest struct {
 
 func (x *GetImageRequest) Reset() {
 	*x = GetImageRequest{}
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[14]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1105,7 +1331,7 @@ func (x *GetImageRequest) String() string {
 func (*GetImageRequest) ProtoMessage() {}
 
 func (x *GetImageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[14]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1118,7 +1344,7 @@ func (x *GetImageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetImageRequest.ProtoReflect.Descriptor instead.
 func (*GetImageRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{14}
+	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *GetImageRequest) GetRepository() string {
@@ -1144,7 +1370,7 @@ type GetImageResponse struct {
 
 func (x *GetImageResponse) Reset() {
 	*x = GetImageResponse{}
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[15]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1156,7 +1382,7 @@ func (x *GetImageResponse) String() string {
 func (*GetImageResponse) ProtoMessage() {}
 
 func (x *GetImageResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[15]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1169,7 +1395,7 @@ func (x *GetImageResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetImageResponse.ProtoReflect.Descriptor instead.
 func (*GetImageResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{15}
+	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *GetImageResponse) GetImage() *Image {
@@ -1203,7 +1429,7 @@ type Image struct {
 
 func (x *Image) Reset() {
 	*x = Image{}
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[16]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1215,7 +1441,7 @@ func (x *Image) String() string {
 func (*Image) ProtoMessage() {}
 
 func (x *Image) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[16]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1228,7 +1454,7 @@ func (x *Image) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Image.ProtoReflect.Descriptor instead.
 func (*Image) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{16}
+	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *Image) GetRepository() string {
@@ -1301,7 +1527,7 @@ type Tag struct {
 
 func (x *Tag) Reset() {
 	*x = Tag{}
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[17]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1313,7 +1539,7 @@ func (x *Tag) String() string {
 func (*Tag) ProtoMessage() {}
 
 func (x *Tag) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[17]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1326,7 +1552,7 @@ func (x *Tag) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Tag.ProtoReflect.Descriptor instead.
 func (*Tag) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{17}
+	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *Tag) GetTag() string {
@@ -1384,7 +1610,7 @@ type UpdateImageLifetimeRequest struct {
 
 func (x *UpdateImageLifetimeRequest) Reset() {
 	*x = UpdateImageLifetimeRequest{}
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[18]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1396,7 +1622,7 @@ func (x *UpdateImageLifetimeRequest) String() string {
 func (*UpdateImageLifetimeRequest) ProtoMessage() {}
 
 func (x *UpdateImageLifetimeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[18]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1409,7 +1635,7 @@ func (x *UpdateImageLifetimeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateImageLifetimeRequest.ProtoReflect.Descriptor instead.
 func (*UpdateImageLifetimeRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{18}
+	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *UpdateImageLifetimeRequest) GetRepository() string {
@@ -1457,7 +1683,7 @@ type UpdateImageLifetimeResponse struct {
 
 func (x *UpdateImageLifetimeResponse) Reset() {
 	*x = UpdateImageLifetimeResponse{}
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[19]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1469,7 +1695,7 @@ func (x *UpdateImageLifetimeResponse) String() string {
 func (*UpdateImageLifetimeResponse) ProtoMessage() {}
 
 func (x *UpdateImageLifetimeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[19]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1482,7 +1708,7 @@ func (x *UpdateImageLifetimeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateImageLifetimeResponse.ProtoReflect.Descriptor instead.
 func (*UpdateImageLifetimeResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{19}
+	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *UpdateImageLifetimeResponse) GetNewExpiry() *timestamppb.Timestamp {
@@ -1513,7 +1739,7 @@ type UpdateDefaultPolicyRequest struct {
 
 func (x *UpdateDefaultPolicyRequest) Reset() {
 	*x = UpdateDefaultPolicyRequest{}
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[20]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1525,7 +1751,7 @@ func (x *UpdateDefaultPolicyRequest) String() string {
 func (*UpdateDefaultPolicyRequest) ProtoMessage() {}
 
 func (x *UpdateDefaultPolicyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[20]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1538,7 +1764,7 @@ func (x *UpdateDefaultPolicyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateDefaultPolicyRequest.ProtoReflect.Descriptor instead.
 func (*UpdateDefaultPolicyRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{20}
+	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *UpdateDefaultPolicyRequest) GetRevision() int64 {
@@ -1583,7 +1809,7 @@ type GetDefaultPolicyResponse struct {
 
 func (x *GetDefaultPolicyResponse) Reset() {
 	*x = GetDefaultPolicyResponse{}
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[21]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1595,7 +1821,7 @@ func (x *GetDefaultPolicyResponse) String() string {
 func (*GetDefaultPolicyResponse) ProtoMessage() {}
 
 func (x *GetDefaultPolicyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[21]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1608,7 +1834,7 @@ func (x *GetDefaultPolicyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDefaultPolicyResponse.ProtoReflect.Descriptor instead.
 func (*GetDefaultPolicyResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{21}
+	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *GetDefaultPolicyResponse) GetRevision() int64 {
@@ -1656,7 +1882,7 @@ type UpdateRepositoryPolicyRequest struct {
 
 func (x *UpdateRepositoryPolicyRequest) Reset() {
 	*x = UpdateRepositoryPolicyRequest{}
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[22]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1668,7 +1894,7 @@ func (x *UpdateRepositoryPolicyRequest) String() string {
 func (*UpdateRepositoryPolicyRequest) ProtoMessage() {}
 
 func (x *UpdateRepositoryPolicyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[22]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1681,7 +1907,7 @@ func (x *UpdateRepositoryPolicyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateRepositoryPolicyRequest.ProtoReflect.Descriptor instead.
 func (*UpdateRepositoryPolicyRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{22}
+	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *UpdateRepositoryPolicyRequest) GetRepository() string {
@@ -1722,7 +1948,7 @@ type GetRepositoryPolicyRequest struct {
 
 func (x *GetRepositoryPolicyRequest) Reset() {
 	*x = GetRepositoryPolicyRequest{}
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[23]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1734,7 +1960,7 @@ func (x *GetRepositoryPolicyRequest) String() string {
 func (*GetRepositoryPolicyRequest) ProtoMessage() {}
 
 func (x *GetRepositoryPolicyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[23]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1747,7 +1973,7 @@ func (x *GetRepositoryPolicyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRepositoryPolicyRequest.ProtoReflect.Descriptor instead.
 func (*GetRepositoryPolicyRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{23}
+	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *GetRepositoryPolicyRequest) GetRepository() string {
@@ -1777,7 +2003,7 @@ type GetRepositoryPolicyResponse struct {
 
 func (x *GetRepositoryPolicyResponse) Reset() {
 	*x = GetRepositoryPolicyResponse{}
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[24]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1789,7 +2015,7 @@ func (x *GetRepositoryPolicyResponse) String() string {
 func (*GetRepositoryPolicyResponse) ProtoMessage() {}
 
 func (x *GetRepositoryPolicyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[24]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1802,7 +2028,7 @@ func (x *GetRepositoryPolicyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRepositoryPolicyResponse.ProtoReflect.Descriptor instead.
 func (*GetRepositoryPolicyResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{24}
+	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *GetRepositoryPolicyResponse) GetRevision() int64 {
@@ -1838,7 +2064,7 @@ type Image_Sizes struct {
 
 func (x *Image_Sizes) Reset() {
 	*x = Image_Sizes{}
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[25]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1850,7 +2076,7 @@ func (x *Image_Sizes) String() string {
 func (*Image_Sizes) ProtoMessage() {}
 
 func (x *Image_Sizes) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[25]
+	mi := &file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1863,7 +2089,7 @@ func (x *Image_Sizes) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Image_Sizes.ProtoReflect.Descriptor instead.
 func (*Image_Sizes) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{16, 0}
+	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP(), []int{19, 0}
 }
 
 func (x *Image_Sizes) GetTotal() int64 {
@@ -1884,7 +2110,22 @@ var File_proto_namespace_cloud_registry_v1beta_registry_proto protoreflect.FileD
 
 const file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDesc = "" +
 	"\n" +
-	"4proto/namespace/cloud/registry/v1beta/registry.proto\x12\x1fnamespace.cloud.registry.v1beta\x1a\x1egoogle/protobuf/duration.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a#proto/namespace/stdlib/labels.proto\x1a%proto/namespace/stdlib/matchers.proto\"\xeb\x01\n" +
+	"4proto/namespace/cloud/registry/v1beta/registry.proto\x12\x1fnamespace.cloud.registry.v1beta\x1a\x1egoogle/protobuf/duration.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a#proto/namespace/stdlib/labels.proto\x1a%proto/namespace/stdlib/matchers.proto\"\xc7\x01\n" +
+	"\x1eIssueRegistryCredentialRequest\x12N\n" +
+	"\tauth_type\x18\x01 \x01(\x0e21.namespace.cloud.registry.v1beta.RegistryAuthTypeR\bauthType\x125\n" +
+	"\bduration\x18\x02 \x01(\v2\x19.google.protobuf.DurationR\bduration\x12\x1e\n" +
+	"\n" +
+	"repository\x18\x03 \x01(\tR\n" +
+	"repository\"\xf7\x01\n" +
+	"\x1fIssueRegistryCredentialResponse\x12N\n" +
+	"\tauth_type\x18\x01 \x01(\x0e21.namespace.cloud.registry.v1beta.RegistryAuthTypeR\bauthType\x12I\n" +
+	"\n" +
+	"basic_auth\x18\x02 \x01(\v2*.namespace.cloud.registry.v1beta.BasicAuthR\tbasicAuth\x129\n" +
+	"\n" +
+	"expires_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\"C\n" +
+	"\tBasicAuth\x12\x1a\n" +
+	"\busername\x18\x01 \x01(\tR\busername\x12\x1a\n" +
+	"\bpassword\x18\x02 \x01(\tR\bpassword\"\xeb\x01\n" +
 	"\x11ShareImageRequest\x12\x1e\n" +
 	"\n" +
 	"repository\x18\x01 \x01(\tR\n" +
@@ -2033,7 +2274,10 @@ const file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDesc = "" +
 	"\n" +
 	"expiration\x18\x02 \x01(\v2\x19.google.protobuf.DurationR\n" +
 	"expiration\x12m\n" +
-	"\x16expiration_enforcement\x18\x03 \x01(\x0e26.namespace.cloud.registry.v1beta.ExpirationEnforcementR\x15expirationEnforcement*=\n" +
+	"\x16expiration_enforcement\x18\x03 \x01(\x0e26.namespace.cloud.registry.v1beta.ExpirationEnforcementR\x15expirationEnforcement*T\n" +
+	"\x10RegistryAuthType\x12\"\n" +
+	"\x1eREGISTRY_AUTH_TYPE_UNSPECIFIED\x10\x00\x12\x1c\n" +
+	"\x18REGISTRY_AUTH_TYPE_BASIC\x10\x01*=\n" +
 	"\n" +
 	"Visibility\x12\x16\n" +
 	"\x12UNKNOWN_VISIBILITY\x10\x00\x12\n" +
@@ -2043,7 +2287,7 @@ const file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDesc = "" +
 	"\x15ExpirationEnforcement\x12\"\n" +
 	"\x1eEXPIRATION_ENFORCEMENT_UNKNOWN\x10\x00\x12\"\n" +
 	"\x1eEXPIRATION_ENFORCEMENT_ENFORCE\x10\x01\x12)\n" +
-	"%EXPIRATION_ENFORCEMENT_DO_NOT_ENFORCE\x10\x022\xc7\f\n" +
+	"%EXPIRATION_ENFORCEMENT_DO_NOT_ENFORCE\x10\x022\xe6\r\n" +
 	"\x18ContainerRegistryService\x12o\n" +
 	"\bGetImage\x120.namespace.cloud.registry.v1beta.GetImageRequest\x1a1.namespace.cloud.registry.v1beta.GetImageResponse\x12u\n" +
 	"\n" +
@@ -2059,7 +2303,8 @@ const file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDesc = "" +
 	"\x13UpdateDefaultPolicy\x12;.namespace.cloud.registry.v1beta.UpdateDefaultPolicyRequest\x1a\x16.google.protobuf.Empty\x12e\n" +
 	"\x10GetDefaultPolicy\x12\x16.google.protobuf.Empty\x1a9.namespace.cloud.registry.v1beta.GetDefaultPolicyResponse\x12p\n" +
 	"\x16UpdateRepositoryPolicy\x12>.namespace.cloud.registry.v1beta.UpdateRepositoryPolicyRequest\x1a\x16.google.protobuf.Empty\x12\x90\x01\n" +
-	"\x13GetRepositoryPolicy\x12;.namespace.cloud.registry.v1beta.GetRepositoryPolicyRequest\x1a<.namespace.cloud.registry.v1beta.GetRepositoryPolicyResponseB\xaa\x02\n" +
+	"\x13GetRepositoryPolicy\x12;.namespace.cloud.registry.v1beta.GetRepositoryPolicyRequest\x1a<.namespace.cloud.registry.v1beta.GetRepositoryPolicyResponse\x12\x9c\x01\n" +
+	"\x17IssueRegistryCredential\x12?.namespace.cloud.registry.v1beta.IssueRegistryCredentialRequest\x1a@.namespace.cloud.registry.v1beta.IssueRegistryCredentialResponseB\xaa\x02\n" +
 	"#com.namespace.cloud.registry.v1betaB\rRegistryProtoP\x01ZSnamespacelabs.dev/integrations/proto/namespace/cloud/registry/v1beta;registryv1beta\xa2\x02\x03NCR\xaa\x02\x1fNamespace.Cloud.Registry.V1beta\xca\x02 Namespace_\\Cloud\\Registry\\V1beta\xe2\x02,Namespace_\\Cloud\\Registry\\V1beta\\GPBMetadata\xea\x02\"Namespace::Cloud::Registry::V1betab\x06proto3"
 
 var (
@@ -2074,115 +2319,126 @@ func file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescGZIP() []b
 	return file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDescData
 }
 
-var file_proto_namespace_cloud_registry_v1beta_registry_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
-var file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes = make([]protoimpl.MessageInfo, 27)
+var file_proto_namespace_cloud_registry_v1beta_registry_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
+var file_proto_namespace_cloud_registry_v1beta_registry_proto_msgTypes = make([]protoimpl.MessageInfo, 30)
 var file_proto_namespace_cloud_registry_v1beta_registry_proto_goTypes = []any{
-	(Visibility)(0),                       // 0: namespace.cloud.registry.v1beta.Visibility
-	(ExpirationEnforcement)(0),            // 1: namespace.cloud.registry.v1beta.ExpirationEnforcement
-	(ListImagesRequest_DeletionFilter)(0), // 2: namespace.cloud.registry.v1beta.ListImagesRequest.DeletionFilter
-	(*ShareImageRequest)(nil),             // 3: namespace.cloud.registry.v1beta.ShareImageRequest
-	(*UnshareImageRequest)(nil),           // 4: namespace.cloud.registry.v1beta.UnshareImageRequest
-	(*ListSharedImagesRequest)(nil),       // 5: namespace.cloud.registry.v1beta.ListSharedImagesRequest
-	(*ListSharedImagesResponse)(nil),      // 6: namespace.cloud.registry.v1beta.ListSharedImagesResponse
-	(*SharedImage)(nil),                   // 7: namespace.cloud.registry.v1beta.SharedImage
-	(*ListImagesRequest)(nil),             // 8: namespace.cloud.registry.v1beta.ListImagesRequest
-	(*ListImagesResponse)(nil),            // 9: namespace.cloud.registry.v1beta.ListImagesResponse
-	(*ListRepositoriesRequest)(nil),       // 10: namespace.cloud.registry.v1beta.ListRepositoriesRequest
-	(*ListRepositoriesResponse)(nil),      // 11: namespace.cloud.registry.v1beta.ListRepositoriesResponse
-	(*Repository)(nil),                    // 12: namespace.cloud.registry.v1beta.Repository
-	(*ListTagsRequest)(nil),               // 13: namespace.cloud.registry.v1beta.ListTagsRequest
-	(*ListTagsResponse)(nil),              // 14: namespace.cloud.registry.v1beta.ListTagsResponse
-	(*ListTagVersionsRequest)(nil),        // 15: namespace.cloud.registry.v1beta.ListTagVersionsRequest
-	(*ListTagVersionsResponse)(nil),       // 16: namespace.cloud.registry.v1beta.ListTagVersionsResponse
-	(*GetImageRequest)(nil),               // 17: namespace.cloud.registry.v1beta.GetImageRequest
-	(*GetImageResponse)(nil),              // 18: namespace.cloud.registry.v1beta.GetImageResponse
-	(*Image)(nil),                         // 19: namespace.cloud.registry.v1beta.Image
-	(*Tag)(nil),                           // 20: namespace.cloud.registry.v1beta.Tag
-	(*UpdateImageLifetimeRequest)(nil),    // 21: namespace.cloud.registry.v1beta.UpdateImageLifetimeRequest
-	(*UpdateImageLifetimeResponse)(nil),   // 22: namespace.cloud.registry.v1beta.UpdateImageLifetimeResponse
-	(*UpdateDefaultPolicyRequest)(nil),    // 23: namespace.cloud.registry.v1beta.UpdateDefaultPolicyRequest
-	(*GetDefaultPolicyResponse)(nil),      // 24: namespace.cloud.registry.v1beta.GetDefaultPolicyResponse
-	(*UpdateRepositoryPolicyRequest)(nil), // 25: namespace.cloud.registry.v1beta.UpdateRepositoryPolicyRequest
-	(*GetRepositoryPolicyRequest)(nil),    // 26: namespace.cloud.registry.v1beta.GetRepositoryPolicyRequest
-	(*GetRepositoryPolicyResponse)(nil),   // 27: namespace.cloud.registry.v1beta.GetRepositoryPolicyResponse
-	(*Image_Sizes)(nil),                   // 28: namespace.cloud.registry.v1beta.Image.Sizes
-	nil,                                   // 29: namespace.cloud.registry.v1beta.Image.Sizes.PerPlatformEntry
-	(*timestamppb.Timestamp)(nil),         // 30: google.protobuf.Timestamp
-	(*stdlib.StringMatcher)(nil),          // 31: namespace.stdlib.StringMatcher
-	(*stdlib.TimestampRange)(nil),         // 32: namespace.stdlib.TimestampRange
-	(*stdlib.Label)(nil),                  // 33: namespace.stdlib.Label
-	(*durationpb.Duration)(nil),           // 34: google.protobuf.Duration
-	(*emptypb.Empty)(nil),                 // 35: google.protobuf.Empty
+	(RegistryAuthType)(0),                   // 0: namespace.cloud.registry.v1beta.RegistryAuthType
+	(Visibility)(0),                         // 1: namespace.cloud.registry.v1beta.Visibility
+	(ExpirationEnforcement)(0),              // 2: namespace.cloud.registry.v1beta.ExpirationEnforcement
+	(ListImagesRequest_DeletionFilter)(0),   // 3: namespace.cloud.registry.v1beta.ListImagesRequest.DeletionFilter
+	(*IssueRegistryCredentialRequest)(nil),  // 4: namespace.cloud.registry.v1beta.IssueRegistryCredentialRequest
+	(*IssueRegistryCredentialResponse)(nil), // 5: namespace.cloud.registry.v1beta.IssueRegistryCredentialResponse
+	(*BasicAuth)(nil),                       // 6: namespace.cloud.registry.v1beta.BasicAuth
+	(*ShareImageRequest)(nil),               // 7: namespace.cloud.registry.v1beta.ShareImageRequest
+	(*UnshareImageRequest)(nil),             // 8: namespace.cloud.registry.v1beta.UnshareImageRequest
+	(*ListSharedImagesRequest)(nil),         // 9: namespace.cloud.registry.v1beta.ListSharedImagesRequest
+	(*ListSharedImagesResponse)(nil),        // 10: namespace.cloud.registry.v1beta.ListSharedImagesResponse
+	(*SharedImage)(nil),                     // 11: namespace.cloud.registry.v1beta.SharedImage
+	(*ListImagesRequest)(nil),               // 12: namespace.cloud.registry.v1beta.ListImagesRequest
+	(*ListImagesResponse)(nil),              // 13: namespace.cloud.registry.v1beta.ListImagesResponse
+	(*ListRepositoriesRequest)(nil),         // 14: namespace.cloud.registry.v1beta.ListRepositoriesRequest
+	(*ListRepositoriesResponse)(nil),        // 15: namespace.cloud.registry.v1beta.ListRepositoriesResponse
+	(*Repository)(nil),                      // 16: namespace.cloud.registry.v1beta.Repository
+	(*ListTagsRequest)(nil),                 // 17: namespace.cloud.registry.v1beta.ListTagsRequest
+	(*ListTagsResponse)(nil),                // 18: namespace.cloud.registry.v1beta.ListTagsResponse
+	(*ListTagVersionsRequest)(nil),          // 19: namespace.cloud.registry.v1beta.ListTagVersionsRequest
+	(*ListTagVersionsResponse)(nil),         // 20: namespace.cloud.registry.v1beta.ListTagVersionsResponse
+	(*GetImageRequest)(nil),                 // 21: namespace.cloud.registry.v1beta.GetImageRequest
+	(*GetImageResponse)(nil),                // 22: namespace.cloud.registry.v1beta.GetImageResponse
+	(*Image)(nil),                           // 23: namespace.cloud.registry.v1beta.Image
+	(*Tag)(nil),                             // 24: namespace.cloud.registry.v1beta.Tag
+	(*UpdateImageLifetimeRequest)(nil),      // 25: namespace.cloud.registry.v1beta.UpdateImageLifetimeRequest
+	(*UpdateImageLifetimeResponse)(nil),     // 26: namespace.cloud.registry.v1beta.UpdateImageLifetimeResponse
+	(*UpdateDefaultPolicyRequest)(nil),      // 27: namespace.cloud.registry.v1beta.UpdateDefaultPolicyRequest
+	(*GetDefaultPolicyResponse)(nil),        // 28: namespace.cloud.registry.v1beta.GetDefaultPolicyResponse
+	(*UpdateRepositoryPolicyRequest)(nil),   // 29: namespace.cloud.registry.v1beta.UpdateRepositoryPolicyRequest
+	(*GetRepositoryPolicyRequest)(nil),      // 30: namespace.cloud.registry.v1beta.GetRepositoryPolicyRequest
+	(*GetRepositoryPolicyResponse)(nil),     // 31: namespace.cloud.registry.v1beta.GetRepositoryPolicyResponse
+	(*Image_Sizes)(nil),                     // 32: namespace.cloud.registry.v1beta.Image.Sizes
+	nil,                                     // 33: namespace.cloud.registry.v1beta.Image.Sizes.PerPlatformEntry
+	(*durationpb.Duration)(nil),             // 34: google.protobuf.Duration
+	(*timestamppb.Timestamp)(nil),           // 35: google.protobuf.Timestamp
+	(*stdlib.StringMatcher)(nil),            // 36: namespace.stdlib.StringMatcher
+	(*stdlib.TimestampRange)(nil),           // 37: namespace.stdlib.TimestampRange
+	(*stdlib.Label)(nil),                    // 38: namespace.stdlib.Label
+	(*emptypb.Empty)(nil),                   // 39: google.protobuf.Empty
 }
 var file_proto_namespace_cloud_registry_v1beta_registry_proto_depIdxs = []int32{
-	30, // 0: namespace.cloud.registry.v1beta.ShareImageRequest.expires_at:type_name -> google.protobuf.Timestamp
-	0,  // 1: namespace.cloud.registry.v1beta.ShareImageRequest.visibility:type_name -> namespace.cloud.registry.v1beta.Visibility
-	31, // 2: namespace.cloud.registry.v1beta.ListSharedImagesRequest.match_repositories:type_name -> namespace.stdlib.StringMatcher
-	0,  // 3: namespace.cloud.registry.v1beta.ListSharedImagesRequest.match_visibility:type_name -> namespace.cloud.registry.v1beta.Visibility
-	7,  // 4: namespace.cloud.registry.v1beta.ListSharedImagesResponse.shared_images:type_name -> namespace.cloud.registry.v1beta.SharedImage
-	30, // 5: namespace.cloud.registry.v1beta.SharedImage.expires_at:type_name -> google.protobuf.Timestamp
-	0,  // 6: namespace.cloud.registry.v1beta.SharedImage.visibility:type_name -> namespace.cloud.registry.v1beta.Visibility
-	31, // 7: namespace.cloud.registry.v1beta.ListImagesRequest.match_repository:type_name -> namespace.stdlib.StringMatcher
-	32, // 8: namespace.cloud.registry.v1beta.ListImagesRequest.created_at:type_name -> namespace.stdlib.TimestampRange
-	32, // 9: namespace.cloud.registry.v1beta.ListImagesRequest.expires_at:type_name -> namespace.stdlib.TimestampRange
-	2,  // 10: namespace.cloud.registry.v1beta.ListImagesRequest.deletion_filter:type_name -> namespace.cloud.registry.v1beta.ListImagesRequest.DeletionFilter
-	19, // 11: namespace.cloud.registry.v1beta.ListImagesResponse.images:type_name -> namespace.cloud.registry.v1beta.Image
-	12, // 12: namespace.cloud.registry.v1beta.ListRepositoriesResponse.repositories:type_name -> namespace.cloud.registry.v1beta.Repository
-	30, // 13: namespace.cloud.registry.v1beta.Repository.last_push:type_name -> google.protobuf.Timestamp
-	20, // 14: namespace.cloud.registry.v1beta.ListTagsResponse.tags:type_name -> namespace.cloud.registry.v1beta.Tag
-	20, // 15: namespace.cloud.registry.v1beta.ListTagVersionsResponse.versions:type_name -> namespace.cloud.registry.v1beta.Tag
-	19, // 16: namespace.cloud.registry.v1beta.GetImageResponse.image:type_name -> namespace.cloud.registry.v1beta.Image
-	30, // 17: namespace.cloud.registry.v1beta.Image.created_at:type_name -> google.protobuf.Timestamp
-	30, // 18: namespace.cloud.registry.v1beta.Image.expires_at:type_name -> google.protobuf.Timestamp
-	28, // 19: namespace.cloud.registry.v1beta.Image.sizes:type_name -> namespace.cloud.registry.v1beta.Image.Sizes
-	30, // 20: namespace.cloud.registry.v1beta.Image.deleted_at:type_name -> google.protobuf.Timestamp
-	33, // 21: namespace.cloud.registry.v1beta.Image.labels:type_name -> namespace.stdlib.Label
-	19, // 22: namespace.cloud.registry.v1beta.Tag.image:type_name -> namespace.cloud.registry.v1beta.Image
-	30, // 23: namespace.cloud.registry.v1beta.Tag.created_at:type_name -> google.protobuf.Timestamp
-	34, // 24: namespace.cloud.registry.v1beta.UpdateImageLifetimeRequest.extend_by:type_name -> google.protobuf.Duration
-	34, // 25: namespace.cloud.registry.v1beta.UpdateImageLifetimeRequest.ensure_minimum_remaining:type_name -> google.protobuf.Duration
-	30, // 26: namespace.cloud.registry.v1beta.UpdateImageLifetimeRequest.new_expiry:type_name -> google.protobuf.Timestamp
-	30, // 27: namespace.cloud.registry.v1beta.UpdateImageLifetimeResponse.new_expiry:type_name -> google.protobuf.Timestamp
-	34, // 28: namespace.cloud.registry.v1beta.UpdateDefaultPolicyRequest.default_expiration:type_name -> google.protobuf.Duration
-	1,  // 29: namespace.cloud.registry.v1beta.UpdateDefaultPolicyRequest.expiration_enforcement:type_name -> namespace.cloud.registry.v1beta.ExpirationEnforcement
-	34, // 30: namespace.cloud.registry.v1beta.GetDefaultPolicyResponse.default_expiration:type_name -> google.protobuf.Duration
-	1,  // 31: namespace.cloud.registry.v1beta.GetDefaultPolicyResponse.expiration_enforcement:type_name -> namespace.cloud.registry.v1beta.ExpirationEnforcement
-	34, // 32: namespace.cloud.registry.v1beta.UpdateRepositoryPolicyRequest.expiration:type_name -> google.protobuf.Duration
-	1,  // 33: namespace.cloud.registry.v1beta.UpdateRepositoryPolicyRequest.expiration_enforcement:type_name -> namespace.cloud.registry.v1beta.ExpirationEnforcement
-	34, // 34: namespace.cloud.registry.v1beta.GetRepositoryPolicyResponse.expiration:type_name -> google.protobuf.Duration
-	1,  // 35: namespace.cloud.registry.v1beta.GetRepositoryPolicyResponse.expiration_enforcement:type_name -> namespace.cloud.registry.v1beta.ExpirationEnforcement
-	29, // 36: namespace.cloud.registry.v1beta.Image.Sizes.per_platform:type_name -> namespace.cloud.registry.v1beta.Image.Sizes.PerPlatformEntry
-	17, // 37: namespace.cloud.registry.v1beta.ContainerRegistryService.GetImage:input_type -> namespace.cloud.registry.v1beta.GetImageRequest
-	8,  // 38: namespace.cloud.registry.v1beta.ContainerRegistryService.ListImages:input_type -> namespace.cloud.registry.v1beta.ListImagesRequest
-	10, // 39: namespace.cloud.registry.v1beta.ContainerRegistryService.ListRepositories:input_type -> namespace.cloud.registry.v1beta.ListRepositoriesRequest
-	13, // 40: namespace.cloud.registry.v1beta.ContainerRegistryService.ListTags:input_type -> namespace.cloud.registry.v1beta.ListTagsRequest
-	15, // 41: namespace.cloud.registry.v1beta.ContainerRegistryService.ListTagVersions:input_type -> namespace.cloud.registry.v1beta.ListTagVersionsRequest
-	3,  // 42: namespace.cloud.registry.v1beta.ContainerRegistryService.ShareImage:input_type -> namespace.cloud.registry.v1beta.ShareImageRequest
-	4,  // 43: namespace.cloud.registry.v1beta.ContainerRegistryService.UnshareImage:input_type -> namespace.cloud.registry.v1beta.UnshareImageRequest
-	5,  // 44: namespace.cloud.registry.v1beta.ContainerRegistryService.ListSharedImages:input_type -> namespace.cloud.registry.v1beta.ListSharedImagesRequest
-	21, // 45: namespace.cloud.registry.v1beta.ContainerRegistryService.UpdateImageLifetime:input_type -> namespace.cloud.registry.v1beta.UpdateImageLifetimeRequest
-	23, // 46: namespace.cloud.registry.v1beta.ContainerRegistryService.UpdateDefaultPolicy:input_type -> namespace.cloud.registry.v1beta.UpdateDefaultPolicyRequest
-	35, // 47: namespace.cloud.registry.v1beta.ContainerRegistryService.GetDefaultPolicy:input_type -> google.protobuf.Empty
-	25, // 48: namespace.cloud.registry.v1beta.ContainerRegistryService.UpdateRepositoryPolicy:input_type -> namespace.cloud.registry.v1beta.UpdateRepositoryPolicyRequest
-	26, // 49: namespace.cloud.registry.v1beta.ContainerRegistryService.GetRepositoryPolicy:input_type -> namespace.cloud.registry.v1beta.GetRepositoryPolicyRequest
-	18, // 50: namespace.cloud.registry.v1beta.ContainerRegistryService.GetImage:output_type -> namespace.cloud.registry.v1beta.GetImageResponse
-	9,  // 51: namespace.cloud.registry.v1beta.ContainerRegistryService.ListImages:output_type -> namespace.cloud.registry.v1beta.ListImagesResponse
-	11, // 52: namespace.cloud.registry.v1beta.ContainerRegistryService.ListRepositories:output_type -> namespace.cloud.registry.v1beta.ListRepositoriesResponse
-	14, // 53: namespace.cloud.registry.v1beta.ContainerRegistryService.ListTags:output_type -> namespace.cloud.registry.v1beta.ListTagsResponse
-	16, // 54: namespace.cloud.registry.v1beta.ContainerRegistryService.ListTagVersions:output_type -> namespace.cloud.registry.v1beta.ListTagVersionsResponse
-	7,  // 55: namespace.cloud.registry.v1beta.ContainerRegistryService.ShareImage:output_type -> namespace.cloud.registry.v1beta.SharedImage
-	35, // 56: namespace.cloud.registry.v1beta.ContainerRegistryService.UnshareImage:output_type -> google.protobuf.Empty
-	6,  // 57: namespace.cloud.registry.v1beta.ContainerRegistryService.ListSharedImages:output_type -> namespace.cloud.registry.v1beta.ListSharedImagesResponse
-	22, // 58: namespace.cloud.registry.v1beta.ContainerRegistryService.UpdateImageLifetime:output_type -> namespace.cloud.registry.v1beta.UpdateImageLifetimeResponse
-	35, // 59: namespace.cloud.registry.v1beta.ContainerRegistryService.UpdateDefaultPolicy:output_type -> google.protobuf.Empty
-	24, // 60: namespace.cloud.registry.v1beta.ContainerRegistryService.GetDefaultPolicy:output_type -> namespace.cloud.registry.v1beta.GetDefaultPolicyResponse
-	35, // 61: namespace.cloud.registry.v1beta.ContainerRegistryService.UpdateRepositoryPolicy:output_type -> google.protobuf.Empty
-	27, // 62: namespace.cloud.registry.v1beta.ContainerRegistryService.GetRepositoryPolicy:output_type -> namespace.cloud.registry.v1beta.GetRepositoryPolicyResponse
-	50, // [50:63] is the sub-list for method output_type
-	37, // [37:50] is the sub-list for method input_type
-	37, // [37:37] is the sub-list for extension type_name
-	37, // [37:37] is the sub-list for extension extendee
-	0,  // [0:37] is the sub-list for field type_name
+	0,  // 0: namespace.cloud.registry.v1beta.IssueRegistryCredentialRequest.auth_type:type_name -> namespace.cloud.registry.v1beta.RegistryAuthType
+	34, // 1: namespace.cloud.registry.v1beta.IssueRegistryCredentialRequest.duration:type_name -> google.protobuf.Duration
+	0,  // 2: namespace.cloud.registry.v1beta.IssueRegistryCredentialResponse.auth_type:type_name -> namespace.cloud.registry.v1beta.RegistryAuthType
+	6,  // 3: namespace.cloud.registry.v1beta.IssueRegistryCredentialResponse.basic_auth:type_name -> namespace.cloud.registry.v1beta.BasicAuth
+	35, // 4: namespace.cloud.registry.v1beta.IssueRegistryCredentialResponse.expires_at:type_name -> google.protobuf.Timestamp
+	35, // 5: namespace.cloud.registry.v1beta.ShareImageRequest.expires_at:type_name -> google.protobuf.Timestamp
+	1,  // 6: namespace.cloud.registry.v1beta.ShareImageRequest.visibility:type_name -> namespace.cloud.registry.v1beta.Visibility
+	36, // 7: namespace.cloud.registry.v1beta.ListSharedImagesRequest.match_repositories:type_name -> namespace.stdlib.StringMatcher
+	1,  // 8: namespace.cloud.registry.v1beta.ListSharedImagesRequest.match_visibility:type_name -> namespace.cloud.registry.v1beta.Visibility
+	11, // 9: namespace.cloud.registry.v1beta.ListSharedImagesResponse.shared_images:type_name -> namespace.cloud.registry.v1beta.SharedImage
+	35, // 10: namespace.cloud.registry.v1beta.SharedImage.expires_at:type_name -> google.protobuf.Timestamp
+	1,  // 11: namespace.cloud.registry.v1beta.SharedImage.visibility:type_name -> namespace.cloud.registry.v1beta.Visibility
+	36, // 12: namespace.cloud.registry.v1beta.ListImagesRequest.match_repository:type_name -> namespace.stdlib.StringMatcher
+	37, // 13: namespace.cloud.registry.v1beta.ListImagesRequest.created_at:type_name -> namespace.stdlib.TimestampRange
+	37, // 14: namespace.cloud.registry.v1beta.ListImagesRequest.expires_at:type_name -> namespace.stdlib.TimestampRange
+	3,  // 15: namespace.cloud.registry.v1beta.ListImagesRequest.deletion_filter:type_name -> namespace.cloud.registry.v1beta.ListImagesRequest.DeletionFilter
+	23, // 16: namespace.cloud.registry.v1beta.ListImagesResponse.images:type_name -> namespace.cloud.registry.v1beta.Image
+	16, // 17: namespace.cloud.registry.v1beta.ListRepositoriesResponse.repositories:type_name -> namespace.cloud.registry.v1beta.Repository
+	35, // 18: namespace.cloud.registry.v1beta.Repository.last_push:type_name -> google.protobuf.Timestamp
+	24, // 19: namespace.cloud.registry.v1beta.ListTagsResponse.tags:type_name -> namespace.cloud.registry.v1beta.Tag
+	24, // 20: namespace.cloud.registry.v1beta.ListTagVersionsResponse.versions:type_name -> namespace.cloud.registry.v1beta.Tag
+	23, // 21: namespace.cloud.registry.v1beta.GetImageResponse.image:type_name -> namespace.cloud.registry.v1beta.Image
+	35, // 22: namespace.cloud.registry.v1beta.Image.created_at:type_name -> google.protobuf.Timestamp
+	35, // 23: namespace.cloud.registry.v1beta.Image.expires_at:type_name -> google.protobuf.Timestamp
+	32, // 24: namespace.cloud.registry.v1beta.Image.sizes:type_name -> namespace.cloud.registry.v1beta.Image.Sizes
+	35, // 25: namespace.cloud.registry.v1beta.Image.deleted_at:type_name -> google.protobuf.Timestamp
+	38, // 26: namespace.cloud.registry.v1beta.Image.labels:type_name -> namespace.stdlib.Label
+	23, // 27: namespace.cloud.registry.v1beta.Tag.image:type_name -> namespace.cloud.registry.v1beta.Image
+	35, // 28: namespace.cloud.registry.v1beta.Tag.created_at:type_name -> google.protobuf.Timestamp
+	34, // 29: namespace.cloud.registry.v1beta.UpdateImageLifetimeRequest.extend_by:type_name -> google.protobuf.Duration
+	34, // 30: namespace.cloud.registry.v1beta.UpdateImageLifetimeRequest.ensure_minimum_remaining:type_name -> google.protobuf.Duration
+	35, // 31: namespace.cloud.registry.v1beta.UpdateImageLifetimeRequest.new_expiry:type_name -> google.protobuf.Timestamp
+	35, // 32: namespace.cloud.registry.v1beta.UpdateImageLifetimeResponse.new_expiry:type_name -> google.protobuf.Timestamp
+	34, // 33: namespace.cloud.registry.v1beta.UpdateDefaultPolicyRequest.default_expiration:type_name -> google.protobuf.Duration
+	2,  // 34: namespace.cloud.registry.v1beta.UpdateDefaultPolicyRequest.expiration_enforcement:type_name -> namespace.cloud.registry.v1beta.ExpirationEnforcement
+	34, // 35: namespace.cloud.registry.v1beta.GetDefaultPolicyResponse.default_expiration:type_name -> google.protobuf.Duration
+	2,  // 36: namespace.cloud.registry.v1beta.GetDefaultPolicyResponse.expiration_enforcement:type_name -> namespace.cloud.registry.v1beta.ExpirationEnforcement
+	34, // 37: namespace.cloud.registry.v1beta.UpdateRepositoryPolicyRequest.expiration:type_name -> google.protobuf.Duration
+	2,  // 38: namespace.cloud.registry.v1beta.UpdateRepositoryPolicyRequest.expiration_enforcement:type_name -> namespace.cloud.registry.v1beta.ExpirationEnforcement
+	34, // 39: namespace.cloud.registry.v1beta.GetRepositoryPolicyResponse.expiration:type_name -> google.protobuf.Duration
+	2,  // 40: namespace.cloud.registry.v1beta.GetRepositoryPolicyResponse.expiration_enforcement:type_name -> namespace.cloud.registry.v1beta.ExpirationEnforcement
+	33, // 41: namespace.cloud.registry.v1beta.Image.Sizes.per_platform:type_name -> namespace.cloud.registry.v1beta.Image.Sizes.PerPlatformEntry
+	21, // 42: namespace.cloud.registry.v1beta.ContainerRegistryService.GetImage:input_type -> namespace.cloud.registry.v1beta.GetImageRequest
+	12, // 43: namespace.cloud.registry.v1beta.ContainerRegistryService.ListImages:input_type -> namespace.cloud.registry.v1beta.ListImagesRequest
+	14, // 44: namespace.cloud.registry.v1beta.ContainerRegistryService.ListRepositories:input_type -> namespace.cloud.registry.v1beta.ListRepositoriesRequest
+	17, // 45: namespace.cloud.registry.v1beta.ContainerRegistryService.ListTags:input_type -> namespace.cloud.registry.v1beta.ListTagsRequest
+	19, // 46: namespace.cloud.registry.v1beta.ContainerRegistryService.ListTagVersions:input_type -> namespace.cloud.registry.v1beta.ListTagVersionsRequest
+	7,  // 47: namespace.cloud.registry.v1beta.ContainerRegistryService.ShareImage:input_type -> namespace.cloud.registry.v1beta.ShareImageRequest
+	8,  // 48: namespace.cloud.registry.v1beta.ContainerRegistryService.UnshareImage:input_type -> namespace.cloud.registry.v1beta.UnshareImageRequest
+	9,  // 49: namespace.cloud.registry.v1beta.ContainerRegistryService.ListSharedImages:input_type -> namespace.cloud.registry.v1beta.ListSharedImagesRequest
+	25, // 50: namespace.cloud.registry.v1beta.ContainerRegistryService.UpdateImageLifetime:input_type -> namespace.cloud.registry.v1beta.UpdateImageLifetimeRequest
+	27, // 51: namespace.cloud.registry.v1beta.ContainerRegistryService.UpdateDefaultPolicy:input_type -> namespace.cloud.registry.v1beta.UpdateDefaultPolicyRequest
+	39, // 52: namespace.cloud.registry.v1beta.ContainerRegistryService.GetDefaultPolicy:input_type -> google.protobuf.Empty
+	29, // 53: namespace.cloud.registry.v1beta.ContainerRegistryService.UpdateRepositoryPolicy:input_type -> namespace.cloud.registry.v1beta.UpdateRepositoryPolicyRequest
+	30, // 54: namespace.cloud.registry.v1beta.ContainerRegistryService.GetRepositoryPolicy:input_type -> namespace.cloud.registry.v1beta.GetRepositoryPolicyRequest
+	4,  // 55: namespace.cloud.registry.v1beta.ContainerRegistryService.IssueRegistryCredential:input_type -> namespace.cloud.registry.v1beta.IssueRegistryCredentialRequest
+	22, // 56: namespace.cloud.registry.v1beta.ContainerRegistryService.GetImage:output_type -> namespace.cloud.registry.v1beta.GetImageResponse
+	13, // 57: namespace.cloud.registry.v1beta.ContainerRegistryService.ListImages:output_type -> namespace.cloud.registry.v1beta.ListImagesResponse
+	15, // 58: namespace.cloud.registry.v1beta.ContainerRegistryService.ListRepositories:output_type -> namespace.cloud.registry.v1beta.ListRepositoriesResponse
+	18, // 59: namespace.cloud.registry.v1beta.ContainerRegistryService.ListTags:output_type -> namespace.cloud.registry.v1beta.ListTagsResponse
+	20, // 60: namespace.cloud.registry.v1beta.ContainerRegistryService.ListTagVersions:output_type -> namespace.cloud.registry.v1beta.ListTagVersionsResponse
+	11, // 61: namespace.cloud.registry.v1beta.ContainerRegistryService.ShareImage:output_type -> namespace.cloud.registry.v1beta.SharedImage
+	39, // 62: namespace.cloud.registry.v1beta.ContainerRegistryService.UnshareImage:output_type -> google.protobuf.Empty
+	10, // 63: namespace.cloud.registry.v1beta.ContainerRegistryService.ListSharedImages:output_type -> namespace.cloud.registry.v1beta.ListSharedImagesResponse
+	26, // 64: namespace.cloud.registry.v1beta.ContainerRegistryService.UpdateImageLifetime:output_type -> namespace.cloud.registry.v1beta.UpdateImageLifetimeResponse
+	39, // 65: namespace.cloud.registry.v1beta.ContainerRegistryService.UpdateDefaultPolicy:output_type -> google.protobuf.Empty
+	28, // 66: namespace.cloud.registry.v1beta.ContainerRegistryService.GetDefaultPolicy:output_type -> namespace.cloud.registry.v1beta.GetDefaultPolicyResponse
+	39, // 67: namespace.cloud.registry.v1beta.ContainerRegistryService.UpdateRepositoryPolicy:output_type -> google.protobuf.Empty
+	31, // 68: namespace.cloud.registry.v1beta.ContainerRegistryService.GetRepositoryPolicy:output_type -> namespace.cloud.registry.v1beta.GetRepositoryPolicyResponse
+	5,  // 69: namespace.cloud.registry.v1beta.ContainerRegistryService.IssueRegistryCredential:output_type -> namespace.cloud.registry.v1beta.IssueRegistryCredentialResponse
+	56, // [56:70] is the sub-list for method output_type
+	42, // [42:56] is the sub-list for method input_type
+	42, // [42:42] is the sub-list for extension type_name
+	42, // [42:42] is the sub-list for extension extendee
+	0,  // [0:42] is the sub-list for field type_name
 }
 
 func init() { file_proto_namespace_cloud_registry_v1beta_registry_proto_init() }
@@ -2195,8 +2451,8 @@ func file_proto_namespace_cloud_registry_v1beta_registry_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDesc), len(file_proto_namespace_cloud_registry_v1beta_registry_proto_rawDesc)),
-			NumEnums:      3,
-			NumMessages:   27,
+			NumEnums:      4,
+			NumMessages:   30,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
