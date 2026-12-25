@@ -73,24 +73,28 @@ const (
 	// ContainerRegistryServiceGetRepositoryPolicyProcedure is the fully-qualified name of the
 	// ContainerRegistryService's GetRepositoryPolicy RPC.
 	ContainerRegistryServiceGetRepositoryPolicyProcedure = "/namespace.cloud.registry.v1beta.ContainerRegistryService/GetRepositoryPolicy"
+	// ContainerRegistryServiceIssueRegistryCredentialProcedure is the fully-qualified name of the
+	// ContainerRegistryService's IssueRegistryCredential RPC.
+	ContainerRegistryServiceIssueRegistryCredentialProcedure = "/namespace.cloud.registry.v1beta.ContainerRegistryService/IssueRegistryCredential"
 )
 
 // These variables are the protoreflect.Descriptor objects for the RPCs defined in this package.
 var (
-	containerRegistryServiceServiceDescriptor                      = v1beta.File_proto_namespace_cloud_registry_v1beta_registry_proto.Services().ByName("ContainerRegistryService")
-	containerRegistryServiceGetImageMethodDescriptor               = containerRegistryServiceServiceDescriptor.Methods().ByName("GetImage")
-	containerRegistryServiceListImagesMethodDescriptor             = containerRegistryServiceServiceDescriptor.Methods().ByName("ListImages")
-	containerRegistryServiceListRepositoriesMethodDescriptor       = containerRegistryServiceServiceDescriptor.Methods().ByName("ListRepositories")
-	containerRegistryServiceListTagsMethodDescriptor               = containerRegistryServiceServiceDescriptor.Methods().ByName("ListTags")
-	containerRegistryServiceListTagVersionsMethodDescriptor        = containerRegistryServiceServiceDescriptor.Methods().ByName("ListTagVersions")
-	containerRegistryServiceShareImageMethodDescriptor             = containerRegistryServiceServiceDescriptor.Methods().ByName("ShareImage")
-	containerRegistryServiceUnshareImageMethodDescriptor           = containerRegistryServiceServiceDescriptor.Methods().ByName("UnshareImage")
-	containerRegistryServiceListSharedImagesMethodDescriptor       = containerRegistryServiceServiceDescriptor.Methods().ByName("ListSharedImages")
-	containerRegistryServiceUpdateImageLifetimeMethodDescriptor    = containerRegistryServiceServiceDescriptor.Methods().ByName("UpdateImageLifetime")
-	containerRegistryServiceUpdateDefaultPolicyMethodDescriptor    = containerRegistryServiceServiceDescriptor.Methods().ByName("UpdateDefaultPolicy")
-	containerRegistryServiceGetDefaultPolicyMethodDescriptor       = containerRegistryServiceServiceDescriptor.Methods().ByName("GetDefaultPolicy")
-	containerRegistryServiceUpdateRepositoryPolicyMethodDescriptor = containerRegistryServiceServiceDescriptor.Methods().ByName("UpdateRepositoryPolicy")
-	containerRegistryServiceGetRepositoryPolicyMethodDescriptor    = containerRegistryServiceServiceDescriptor.Methods().ByName("GetRepositoryPolicy")
+	containerRegistryServiceServiceDescriptor                       = v1beta.File_proto_namespace_cloud_registry_v1beta_registry_proto.Services().ByName("ContainerRegistryService")
+	containerRegistryServiceGetImageMethodDescriptor                = containerRegistryServiceServiceDescriptor.Methods().ByName("GetImage")
+	containerRegistryServiceListImagesMethodDescriptor              = containerRegistryServiceServiceDescriptor.Methods().ByName("ListImages")
+	containerRegistryServiceListRepositoriesMethodDescriptor        = containerRegistryServiceServiceDescriptor.Methods().ByName("ListRepositories")
+	containerRegistryServiceListTagsMethodDescriptor                = containerRegistryServiceServiceDescriptor.Methods().ByName("ListTags")
+	containerRegistryServiceListTagVersionsMethodDescriptor         = containerRegistryServiceServiceDescriptor.Methods().ByName("ListTagVersions")
+	containerRegistryServiceShareImageMethodDescriptor              = containerRegistryServiceServiceDescriptor.Methods().ByName("ShareImage")
+	containerRegistryServiceUnshareImageMethodDescriptor            = containerRegistryServiceServiceDescriptor.Methods().ByName("UnshareImage")
+	containerRegistryServiceListSharedImagesMethodDescriptor        = containerRegistryServiceServiceDescriptor.Methods().ByName("ListSharedImages")
+	containerRegistryServiceUpdateImageLifetimeMethodDescriptor     = containerRegistryServiceServiceDescriptor.Methods().ByName("UpdateImageLifetime")
+	containerRegistryServiceUpdateDefaultPolicyMethodDescriptor     = containerRegistryServiceServiceDescriptor.Methods().ByName("UpdateDefaultPolicy")
+	containerRegistryServiceGetDefaultPolicyMethodDescriptor        = containerRegistryServiceServiceDescriptor.Methods().ByName("GetDefaultPolicy")
+	containerRegistryServiceUpdateRepositoryPolicyMethodDescriptor  = containerRegistryServiceServiceDescriptor.Methods().ByName("UpdateRepositoryPolicy")
+	containerRegistryServiceGetRepositoryPolicyMethodDescriptor     = containerRegistryServiceServiceDescriptor.Methods().ByName("GetRepositoryPolicy")
+	containerRegistryServiceIssueRegistryCredentialMethodDescriptor = containerRegistryServiceServiceDescriptor.Methods().ByName("IssueRegistryCredential")
 )
 
 // ContainerRegistryServiceClient is a client for the
@@ -140,6 +144,20 @@ type ContainerRegistryServiceClient interface {
 	UpdateRepositoryPolicy(context.Context, *connect.Request[v1beta.UpdateRepositoryPolicyRequest]) (*connect.Response[emptypb.Empty], error)
 	// Returns the current image expiration policy for a specific repository.
 	GetRepositoryPolicy(context.Context, *connect.Request[v1beta.GetRepositoryPolicyRequest]) (*connect.Response[v1beta.GetRepositoryPolicyResponse], error)
+	// Issues a short-lived credential of the requested type for the workspace's
+	// container registries, such as HTTP basic auth for a Docker credential helper.
+	//
+	// The credential carries only the caller's container registry permissions.
+	// When the caller authenticates as a workload, such as a Namespace instance,
+	// the credential keeps the workload's identity and location, so registry
+	// operations are attributed to the workload and served from its site.
+	//
+	// ### Errors
+	//   - If `auth_type` is unspecified, `duration` is negative or longer than one hour, or
+	//     `repository` contains a wildcard, an `InvalidArgument` status is returned.
+	//   - If the caller has no container registry permissions, or none on `repository`, a
+	//     `PermissionDenied` status is returned.
+	IssueRegistryCredential(context.Context, *connect.Request[v1beta.IssueRegistryCredentialRequest]) (*connect.Response[v1beta.IssueRegistryCredentialResponse], error)
 }
 
 // NewContainerRegistryServiceClient constructs a client for the
@@ -231,24 +249,31 @@ func NewContainerRegistryServiceClient(httpClient connect.HTTPClient, baseURL st
 			connect.WithSchema(containerRegistryServiceGetRepositoryPolicyMethodDescriptor),
 			connect.WithClientOptions(opts...),
 		),
+		issueRegistryCredential: connect.NewClient[v1beta.IssueRegistryCredentialRequest, v1beta.IssueRegistryCredentialResponse](
+			httpClient,
+			baseURL+ContainerRegistryServiceIssueRegistryCredentialProcedure,
+			connect.WithSchema(containerRegistryServiceIssueRegistryCredentialMethodDescriptor),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
 // containerRegistryServiceClient implements ContainerRegistryServiceClient.
 type containerRegistryServiceClient struct {
-	getImage               *connect.Client[v1beta.GetImageRequest, v1beta.GetImageResponse]
-	listImages             *connect.Client[v1beta.ListImagesRequest, v1beta.ListImagesResponse]
-	listRepositories       *connect.Client[v1beta.ListRepositoriesRequest, v1beta.ListRepositoriesResponse]
-	listTags               *connect.Client[v1beta.ListTagsRequest, v1beta.ListTagsResponse]
-	listTagVersions        *connect.Client[v1beta.ListTagVersionsRequest, v1beta.ListTagVersionsResponse]
-	shareImage             *connect.Client[v1beta.ShareImageRequest, v1beta.SharedImage]
-	unshareImage           *connect.Client[v1beta.UnshareImageRequest, emptypb.Empty]
-	listSharedImages       *connect.Client[v1beta.ListSharedImagesRequest, v1beta.ListSharedImagesResponse]
-	updateImageLifetime    *connect.Client[v1beta.UpdateImageLifetimeRequest, v1beta.UpdateImageLifetimeResponse]
-	updateDefaultPolicy    *connect.Client[v1beta.UpdateDefaultPolicyRequest, emptypb.Empty]
-	getDefaultPolicy       *connect.Client[emptypb.Empty, v1beta.GetDefaultPolicyResponse]
-	updateRepositoryPolicy *connect.Client[v1beta.UpdateRepositoryPolicyRequest, emptypb.Empty]
-	getRepositoryPolicy    *connect.Client[v1beta.GetRepositoryPolicyRequest, v1beta.GetRepositoryPolicyResponse]
+	getImage                *connect.Client[v1beta.GetImageRequest, v1beta.GetImageResponse]
+	listImages              *connect.Client[v1beta.ListImagesRequest, v1beta.ListImagesResponse]
+	listRepositories        *connect.Client[v1beta.ListRepositoriesRequest, v1beta.ListRepositoriesResponse]
+	listTags                *connect.Client[v1beta.ListTagsRequest, v1beta.ListTagsResponse]
+	listTagVersions         *connect.Client[v1beta.ListTagVersionsRequest, v1beta.ListTagVersionsResponse]
+	shareImage              *connect.Client[v1beta.ShareImageRequest, v1beta.SharedImage]
+	unshareImage            *connect.Client[v1beta.UnshareImageRequest, emptypb.Empty]
+	listSharedImages        *connect.Client[v1beta.ListSharedImagesRequest, v1beta.ListSharedImagesResponse]
+	updateImageLifetime     *connect.Client[v1beta.UpdateImageLifetimeRequest, v1beta.UpdateImageLifetimeResponse]
+	updateDefaultPolicy     *connect.Client[v1beta.UpdateDefaultPolicyRequest, emptypb.Empty]
+	getDefaultPolicy        *connect.Client[emptypb.Empty, v1beta.GetDefaultPolicyResponse]
+	updateRepositoryPolicy  *connect.Client[v1beta.UpdateRepositoryPolicyRequest, emptypb.Empty]
+	getRepositoryPolicy     *connect.Client[v1beta.GetRepositoryPolicyRequest, v1beta.GetRepositoryPolicyResponse]
+	issueRegistryCredential *connect.Client[v1beta.IssueRegistryCredentialRequest, v1beta.IssueRegistryCredentialResponse]
 }
 
 // GetImage calls namespace.cloud.registry.v1beta.ContainerRegistryService.GetImage.
@@ -320,6 +345,12 @@ func (c *containerRegistryServiceClient) GetRepositoryPolicy(ctx context.Context
 	return c.getRepositoryPolicy.CallUnary(ctx, req)
 }
 
+// IssueRegistryCredential calls
+// namespace.cloud.registry.v1beta.ContainerRegistryService.IssueRegistryCredential.
+func (c *containerRegistryServiceClient) IssueRegistryCredential(ctx context.Context, req *connect.Request[v1beta.IssueRegistryCredentialRequest]) (*connect.Response[v1beta.IssueRegistryCredentialResponse], error) {
+	return c.issueRegistryCredential.CallUnary(ctx, req)
+}
+
 // ContainerRegistryServiceHandler is an implementation of the
 // namespace.cloud.registry.v1beta.ContainerRegistryService service.
 type ContainerRegistryServiceHandler interface {
@@ -367,6 +398,20 @@ type ContainerRegistryServiceHandler interface {
 	UpdateRepositoryPolicy(context.Context, *connect.Request[v1beta.UpdateRepositoryPolicyRequest]) (*connect.Response[emptypb.Empty], error)
 	// Returns the current image expiration policy for a specific repository.
 	GetRepositoryPolicy(context.Context, *connect.Request[v1beta.GetRepositoryPolicyRequest]) (*connect.Response[v1beta.GetRepositoryPolicyResponse], error)
+	// Issues a short-lived credential of the requested type for the workspace's
+	// container registries, such as HTTP basic auth for a Docker credential helper.
+	//
+	// The credential carries only the caller's container registry permissions.
+	// When the caller authenticates as a workload, such as a Namespace instance,
+	// the credential keeps the workload's identity and location, so registry
+	// operations are attributed to the workload and served from its site.
+	//
+	// ### Errors
+	//   - If `auth_type` is unspecified, `duration` is negative or longer than one hour, or
+	//     `repository` contains a wildcard, an `InvalidArgument` status is returned.
+	//   - If the caller has no container registry permissions, or none on `repository`, a
+	//     `PermissionDenied` status is returned.
+	IssueRegistryCredential(context.Context, *connect.Request[v1beta.IssueRegistryCredentialRequest]) (*connect.Response[v1beta.IssueRegistryCredentialResponse], error)
 }
 
 // NewContainerRegistryServiceHandler builds an HTTP handler from the service implementation. It
@@ -453,6 +498,12 @@ func NewContainerRegistryServiceHandler(svc ContainerRegistryServiceHandler, opt
 		connect.WithSchema(containerRegistryServiceGetRepositoryPolicyMethodDescriptor),
 		connect.WithHandlerOptions(opts...),
 	)
+	containerRegistryServiceIssueRegistryCredentialHandler := connect.NewUnaryHandler(
+		ContainerRegistryServiceIssueRegistryCredentialProcedure,
+		svc.IssueRegistryCredential,
+		connect.WithSchema(containerRegistryServiceIssueRegistryCredentialMethodDescriptor),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/namespace.cloud.registry.v1beta.ContainerRegistryService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case ContainerRegistryServiceGetImageProcedure:
@@ -481,6 +532,8 @@ func NewContainerRegistryServiceHandler(svc ContainerRegistryServiceHandler, opt
 			containerRegistryServiceUpdateRepositoryPolicyHandler.ServeHTTP(w, r)
 		case ContainerRegistryServiceGetRepositoryPolicyProcedure:
 			containerRegistryServiceGetRepositoryPolicyHandler.ServeHTTP(w, r)
+		case ContainerRegistryServiceIssueRegistryCredentialProcedure:
+			containerRegistryServiceIssueRegistryCredentialHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -540,4 +593,8 @@ func (UnimplementedContainerRegistryServiceHandler) UpdateRepositoryPolicy(conte
 
 func (UnimplementedContainerRegistryServiceHandler) GetRepositoryPolicy(context.Context, *connect.Request[v1beta.GetRepositoryPolicyRequest]) (*connect.Response[v1beta.GetRepositoryPolicyResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("namespace.cloud.registry.v1beta.ContainerRegistryService.GetRepositoryPolicy is not implemented"))
+}
+
+func (UnimplementedContainerRegistryServiceHandler) IssueRegistryCredential(context.Context, *connect.Request[v1beta.IssueRegistryCredentialRequest]) (*connect.Response[v1beta.IssueRegistryCredentialResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("namespace.cloud.registry.v1beta.ContainerRegistryService.IssueRegistryCredential is not implemented"))
 }

@@ -20,19 +20,20 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	ContainerRegistryService_GetImage_FullMethodName               = "/namespace.cloud.registry.v1beta.ContainerRegistryService/GetImage"
-	ContainerRegistryService_ListImages_FullMethodName             = "/namespace.cloud.registry.v1beta.ContainerRegistryService/ListImages"
-	ContainerRegistryService_ListRepositories_FullMethodName       = "/namespace.cloud.registry.v1beta.ContainerRegistryService/ListRepositories"
-	ContainerRegistryService_ListTags_FullMethodName               = "/namespace.cloud.registry.v1beta.ContainerRegistryService/ListTags"
-	ContainerRegistryService_ListTagVersions_FullMethodName        = "/namespace.cloud.registry.v1beta.ContainerRegistryService/ListTagVersions"
-	ContainerRegistryService_ShareImage_FullMethodName             = "/namespace.cloud.registry.v1beta.ContainerRegistryService/ShareImage"
-	ContainerRegistryService_UnshareImage_FullMethodName           = "/namespace.cloud.registry.v1beta.ContainerRegistryService/UnshareImage"
-	ContainerRegistryService_ListSharedImages_FullMethodName       = "/namespace.cloud.registry.v1beta.ContainerRegistryService/ListSharedImages"
-	ContainerRegistryService_UpdateImageLifetime_FullMethodName    = "/namespace.cloud.registry.v1beta.ContainerRegistryService/UpdateImageLifetime"
-	ContainerRegistryService_UpdateDefaultPolicy_FullMethodName    = "/namespace.cloud.registry.v1beta.ContainerRegistryService/UpdateDefaultPolicy"
-	ContainerRegistryService_GetDefaultPolicy_FullMethodName       = "/namespace.cloud.registry.v1beta.ContainerRegistryService/GetDefaultPolicy"
-	ContainerRegistryService_UpdateRepositoryPolicy_FullMethodName = "/namespace.cloud.registry.v1beta.ContainerRegistryService/UpdateRepositoryPolicy"
-	ContainerRegistryService_GetRepositoryPolicy_FullMethodName    = "/namespace.cloud.registry.v1beta.ContainerRegistryService/GetRepositoryPolicy"
+	ContainerRegistryService_GetImage_FullMethodName                = "/namespace.cloud.registry.v1beta.ContainerRegistryService/GetImage"
+	ContainerRegistryService_ListImages_FullMethodName              = "/namespace.cloud.registry.v1beta.ContainerRegistryService/ListImages"
+	ContainerRegistryService_ListRepositories_FullMethodName        = "/namespace.cloud.registry.v1beta.ContainerRegistryService/ListRepositories"
+	ContainerRegistryService_ListTags_FullMethodName                = "/namespace.cloud.registry.v1beta.ContainerRegistryService/ListTags"
+	ContainerRegistryService_ListTagVersions_FullMethodName         = "/namespace.cloud.registry.v1beta.ContainerRegistryService/ListTagVersions"
+	ContainerRegistryService_ShareImage_FullMethodName              = "/namespace.cloud.registry.v1beta.ContainerRegistryService/ShareImage"
+	ContainerRegistryService_UnshareImage_FullMethodName            = "/namespace.cloud.registry.v1beta.ContainerRegistryService/UnshareImage"
+	ContainerRegistryService_ListSharedImages_FullMethodName        = "/namespace.cloud.registry.v1beta.ContainerRegistryService/ListSharedImages"
+	ContainerRegistryService_UpdateImageLifetime_FullMethodName     = "/namespace.cloud.registry.v1beta.ContainerRegistryService/UpdateImageLifetime"
+	ContainerRegistryService_UpdateDefaultPolicy_FullMethodName     = "/namespace.cloud.registry.v1beta.ContainerRegistryService/UpdateDefaultPolicy"
+	ContainerRegistryService_GetDefaultPolicy_FullMethodName        = "/namespace.cloud.registry.v1beta.ContainerRegistryService/GetDefaultPolicy"
+	ContainerRegistryService_UpdateRepositoryPolicy_FullMethodName  = "/namespace.cloud.registry.v1beta.ContainerRegistryService/UpdateRepositoryPolicy"
+	ContainerRegistryService_GetRepositoryPolicy_FullMethodName     = "/namespace.cloud.registry.v1beta.ContainerRegistryService/GetRepositoryPolicy"
+	ContainerRegistryService_IssueRegistryCredential_FullMethodName = "/namespace.cloud.registry.v1beta.ContainerRegistryService/IssueRegistryCredential"
 )
 
 // ContainerRegistryServiceClient is the client API for ContainerRegistryService service.
@@ -109,6 +110,20 @@ type ContainerRegistryServiceClient interface {
 	UpdateRepositoryPolicy(ctx context.Context, in *UpdateRepositoryPolicyRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	// Returns the current image expiration policy for a specific repository.
 	GetRepositoryPolicy(ctx context.Context, in *GetRepositoryPolicyRequest, opts ...grpc.CallOption) (*GetRepositoryPolicyResponse, error)
+	// Issues a short-lived credential of the requested type for the workspace's
+	// container registries, such as HTTP basic auth for a Docker credential helper.
+	//
+	// The credential carries only the caller's container registry permissions.
+	// When the caller authenticates as a workload, such as a Namespace instance,
+	// the credential keeps the workload's identity and location, so registry
+	// operations are attributed to the workload and served from its site.
+	//
+	// ### Errors
+	//   - If `auth_type` is unspecified, `duration` is negative or longer than one hour, or
+	//     `repository` contains a wildcard, an `InvalidArgument` status is returned.
+	//   - If the caller has no container registry permissions, or none on `repository`, a
+	//     `PermissionDenied` status is returned.
+	IssueRegistryCredential(ctx context.Context, in *IssueRegistryCredentialRequest, opts ...grpc.CallOption) (*IssueRegistryCredentialResponse, error)
 }
 
 type containerRegistryServiceClient struct {
@@ -249,6 +264,16 @@ func (c *containerRegistryServiceClient) GetRepositoryPolicy(ctx context.Context
 	return out, nil
 }
 
+func (c *containerRegistryServiceClient) IssueRegistryCredential(ctx context.Context, in *IssueRegistryCredentialRequest, opts ...grpc.CallOption) (*IssueRegistryCredentialResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IssueRegistryCredentialResponse)
+	err := c.cc.Invoke(ctx, ContainerRegistryService_IssueRegistryCredential_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ContainerRegistryServiceServer is the server API for ContainerRegistryService service.
 // All implementations must embed UnimplementedContainerRegistryServiceServer
 // for forward compatibility.
@@ -323,6 +348,20 @@ type ContainerRegistryServiceServer interface {
 	UpdateRepositoryPolicy(context.Context, *UpdateRepositoryPolicyRequest) (*emptypb.Empty, error)
 	// Returns the current image expiration policy for a specific repository.
 	GetRepositoryPolicy(context.Context, *GetRepositoryPolicyRequest) (*GetRepositoryPolicyResponse, error)
+	// Issues a short-lived credential of the requested type for the workspace's
+	// container registries, such as HTTP basic auth for a Docker credential helper.
+	//
+	// The credential carries only the caller's container registry permissions.
+	// When the caller authenticates as a workload, such as a Namespace instance,
+	// the credential keeps the workload's identity and location, so registry
+	// operations are attributed to the workload and served from its site.
+	//
+	// ### Errors
+	//   - If `auth_type` is unspecified, `duration` is negative or longer than one hour, or
+	//     `repository` contains a wildcard, an `InvalidArgument` status is returned.
+	//   - If the caller has no container registry permissions, or none on `repository`, a
+	//     `PermissionDenied` status is returned.
+	IssueRegistryCredential(context.Context, *IssueRegistryCredentialRequest) (*IssueRegistryCredentialResponse, error)
 	mustEmbedUnimplementedContainerRegistryServiceServer()
 }
 
@@ -371,6 +410,9 @@ func (UnimplementedContainerRegistryServiceServer) UpdateRepositoryPolicy(contex
 }
 func (UnimplementedContainerRegistryServiceServer) GetRepositoryPolicy(context.Context, *GetRepositoryPolicyRequest) (*GetRepositoryPolicyResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetRepositoryPolicy not implemented")
+}
+func (UnimplementedContainerRegistryServiceServer) IssueRegistryCredential(context.Context, *IssueRegistryCredentialRequest) (*IssueRegistryCredentialResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method IssueRegistryCredential not implemented")
 }
 func (UnimplementedContainerRegistryServiceServer) mustEmbedUnimplementedContainerRegistryServiceServer() {
 }
@@ -628,6 +670,24 @@ func _ContainerRegistryService_GetRepositoryPolicy_Handler(srv interface{}, ctx 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ContainerRegistryService_IssueRegistryCredential_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(IssueRegistryCredentialRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ContainerRegistryServiceServer).IssueRegistryCredential(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ContainerRegistryService_IssueRegistryCredential_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ContainerRegistryServiceServer).IssueRegistryCredential(ctx, req.(*IssueRegistryCredentialRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // ContainerRegistryService_ServiceDesc is the grpc.ServiceDesc for ContainerRegistryService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -686,6 +746,10 @@ var ContainerRegistryService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetRepositoryPolicy",
 			Handler:    _ContainerRegistryService_GetRepositoryPolicy_Handler,
+		},
+		{
+			MethodName: "IssueRegistryCredential",
+			Handler:    _ContainerRegistryService_IssueRegistryCredential_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
