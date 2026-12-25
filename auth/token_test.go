@@ -10,12 +10,15 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"encoding/pem"
+	"fmt"
+	"io"
 	"math/big"
 	"net"
 	"net/http"
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -27,6 +30,7 @@ import (
 	"namespacelabs.dev/integrations/auth/workloadidentity"
 	iamv1beta "namespacelabs.dev/integrations/proto/namespace/cloud/iam/v1beta"
 	"namespacelabs.dev/integrations/proto/namespace/cloud/iam/v1beta/iamv1betaconnect"
+	sessions "namespacelabs.dev/integrations/proto/namespace/private/sessions"
 	workloadpb "namespacelabs.dev/integrations/proto/namespace/workload"
 )
 
@@ -347,4 +351,82 @@ func TestLoadWorkloadCredentialsByMetadataMode(t *testing.T) {
 		_, err = LoadDefaults()
 		assert.Error(t, err)
 	})
+}
+
+func TestIssueTokenReplacesInvalidCache(t *testing.T) {
+	session := unsignedToken("st_", "tenant", time.Now().Add(24*time.Hour))
+	fresh := unsignedToken("nsct_", "tenant", time.Now().Add(time.Hour))
+
+	for name, cached := range map[string]string{
+		"empty":     "",
+		"truncated": fresh[:20],
+		"garbage":   "invalid",
+	} {
+		t.Run(name, func(t *testing.T) {
+			dir := t.TempDir()
+			cachePath := filepath.Join(dir, "token.cache")
+			assert.NoError(t, os.WriteFile(cachePath, []byte(cached), 0600))
+
+			client := &fakeSessionsClient{token: fresh}
+			token := &loadedToken{SessionToken: session, dir: dir, debugLog: io.Discard, sessionsClient: client}
+
+			got, err := token.IssueToken(context.Background(), 5*time.Minute, false)
+			assert.NoError(t, err)
+			assert.Equal(t, fresh, got)
+
+			contents, err := os.ReadFile(cachePath)
+			assert.NoError(t, err)
+			assert.Equal(t, fresh, string(contents))
+
+			_, err = token.IssueToken(context.Background(), 5*time.Minute, false)
+			assert.NoError(t, err)
+			assert.EqualValues(t, 1, client.issued.Load(), "second call should be served from the cache")
+		})
+	}
+}
+
+func TestIssueTokenReplacesCacheAtomically(t *testing.T) {
+	session := unsignedToken("st_", "tenant", time.Now().Add(24*time.Hour))
+	expired := unsignedToken("nsct_", "tenant", time.Now().Add(-time.Hour))
+	fresh := unsignedToken("nsct_", "tenant", time.Now().Add(time.Hour))
+
+	dir := t.TempDir()
+	cachePath := filepath.Join(dir, "token.cache")
+	assert.NoError(t, os.WriteFile(cachePath, []byte(expired), 0600))
+
+	// A reader that opened the cache before it is replaced must still see a complete token.
+	reader, err := os.Open(cachePath)
+	assert.NoError(t, err)
+	defer reader.Close()
+
+	token := &loadedToken{SessionToken: session, dir: dir, debugLog: io.Discard, sessionsClient: &fakeSessionsClient{token: fresh}}
+	got, err := token.IssueToken(context.Background(), 5*time.Minute, false)
+	assert.NoError(t, err)
+	assert.Equal(t, fresh, got)
+
+	contents, err := io.ReadAll(reader)
+	assert.NoError(t, err)
+	assert.Equal(t, expired, string(contents))
+
+	entries, err := os.ReadDir(dir)
+	assert.NoError(t, err)
+	assert.Len(t, entries, 1, "temporary files should not be left behind")
+}
+
+func unsignedToken(prefix, tenantID string, expiresAt time.Time) string {
+	enc := base64.RawURLEncoding.EncodeToString
+	header := enc([]byte(`{"alg":"none","typ":"JWT"}`))
+	payload := enc([]byte(fmt.Sprintf(`{"tenant_id":%q,"exp":%d}`, tenantID, expiresAt.Unix())))
+	return prefix + header + "." + payload + ".c2ln"
+}
+
+type fakeSessionsClient struct {
+	sessions.UserSessionsServiceClient
+	token  string
+	issued atomic.Int32
+}
+
+func (c *fakeSessionsClient) IssueTenantTokenFromSession(context.Context, *sessions.IssueTenantTokenFromSessionRequest, ...grpc.CallOption) (*sessions.IssueTenantTokenFromSessionResponse, error) {
+	c.issued.Add(1)
+	return &sessions.IssueTenantTokenFromSessionResponse{TenantToken: c.token}, nil
 }

@@ -152,10 +152,8 @@ func (t *loadedToken) IssueToken(ctx context.Context, minDur time.Duration, skip
 			} else {
 				cacheClaims, err := ExtractClaims(string(cacheContents))
 				if err != nil {
-					return "", err
-				}
-
-				if cacheClaims.TenantID == sessionClaims.TenantID {
+					fmt.Fprintf(t.debugLog, "Ignoring invalid cached tenant token: %v\n", err)
+				} else if cacheClaims.TenantID == sessionClaims.TenantID {
 					if cacheClaims.VerifyExpiresAt(time.Now().Add(minDur), true) {
 						return string(cacheContents), nil
 					}
@@ -171,7 +169,7 @@ func (t *loadedToken) IssueToken(ctx context.Context, minDur time.Duration, skip
 		newToken, err := issue(dur)
 		if err == nil && t.dir != "" {
 			cachePath := filepath.Join(t.dir, "token.cache")
-			if err := os.WriteFile(cachePath, []byte(newToken), 0600); err != nil {
+			if err := writeFileAtomic(cachePath, []byte(newToken)); err != nil {
 				fmt.Fprintf(t.debugLog, "Failed to write token cache: %v\n", err)
 			}
 		}
@@ -180,6 +178,29 @@ func (t *loadedToken) IssueToken(ctx context.Context, minDur time.Duration, skip
 	}
 
 	return t.BearerToken, nil
+}
+
+// writeFileAtomic replaces path in one step, so that concurrent readers never
+// observe a partially written file. The file is only accessible by its owner.
+func writeFileAtomic(path string, data []byte) (retErr error) {
+	f, err := os.CreateTemp(filepath.Dir(path), "."+filepath.Base(path)+"-*")
+	if err != nil {
+		return err
+	}
+	defer func() {
+		if retErr != nil {
+			_ = f.Close()
+			_ = os.Remove(f.Name())
+		}
+	}()
+
+	if _, err := f.Write(data); err != nil {
+		return err
+	}
+	if err := f.Close(); err != nil {
+		return err
+	}
+	return os.Rename(f.Name(), path)
 }
 
 const defaultWorkloadTokenPath = "/var/run/nsc/token.json"
