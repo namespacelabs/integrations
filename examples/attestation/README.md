@@ -11,6 +11,28 @@ Replace `README.md` with your build artifact. Keep `attestation.json` alongside 
 The JSON contains the instance key certificate and a signed envelope whose payload
 is the raw 32-byte SHA-256 digest. The private key stays on the host.
 
+## Recover a certificate from Compute
+
+If you kept only the signed envelope, you can recover the certificate even after
+the instance exits, as long as Compute still has a record of the instance.
+To try this with the output above, save the envelope:
+
+```sh
+jq -r .envelope attestation.json > envelope.txt
+```
+
+On a workstation, run `nsc login` with an account that has `instance:get` on
+the signing instance. The example calls `GetInstanceKeyCertificate` with
+`instance_id` and `kid` from the envelope.
+
+```sh
+go run ./examples/attestation/fetch envelope.txt > recovered.json
+```
+
+A missing or inaccessible key returns `NotFound`. Fetching the certificate
+does **not** verify the signature. Use `recovered.json` in place of
+`attestation.json` below.
+
 ## Inspect an attestation
 
 ```sh
@@ -52,8 +74,9 @@ The verifier exits nonzero if any of these checks fail:
 
 1. Verify the certificate against a separately trusted Namespace regional issuer
    key. Check the expected tenant, instance and host-held key custody.
-2. Match the envelope's issuer and key ID to the certificate. Verify the signature
-   over the payload with the certified public key and context `example.artifact.sha256.v1`.
+2. Match the envelope's issuer, key ID and instance ID to the certificate.
+   Verify the signature over the payload with the certified public key and
+   context `example.artifact.sha256.v1`.
 3. Hash the artifact and compare the digest bytes with the verified payload.
 
 The SDK's `ParseKeyCertClaims` and `ParseSignedEnvelope` only decode data.

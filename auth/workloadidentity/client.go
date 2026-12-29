@@ -331,17 +331,25 @@ func (c *Client) signEnvelope(ctx context.Context, keyID string, payload []byte,
 	if err != nil {
 		return "", err
 	}
+	claims, err := ParseKeyCertClaims(cert.Certificate)
+	if err != nil {
+		return "", fmt.Errorf("parse instance key certificate: %w", err)
+	}
+	if claims.InstanceID == "" {
+		return "", errors.New("instance key certificate is missing instance_id")
+	}
 	sig, err := c.Sign(ctx, cert.Key.KeyID, payload, sigContext)
 	if err != nil {
 		return "", err
 	}
 	env := SignedEnvelope{
-		Version:   EnvelopeVersion,
-		Algorithm: AlgorithmMLDSA44,
-		Issuer:    cert.Issuer,
-		KeyID:     cert.Key.KeyID,
-		Context:   sigContext,
-		Signature: sig,
+		Version:    EnvelopeVersion,
+		Algorithm:  AlgorithmMLDSA44,
+		Issuer:     cert.Issuer,
+		InstanceID: claims.InstanceID,
+		KeyID:      cert.Key.KeyID,
+		Context:    sigContext,
+		Signature:  sig,
 	}
 	if includePayload {
 		env.Payload = payload
