@@ -103,13 +103,14 @@ type KeyCertClaims struct {
 }
 
 type SignedEnvelope struct {
-	Version   int    `json:"v"`
-	Algorithm string `json:"alg"`
-	Issuer    string `json:"iss"`
-	KeyID     string `json:"kid"`
-	Context   string `json:"ctx,omitempty"`
-	Payload   []byte `json:"payload,omitempty"`
-	Signature []byte `json:"sig"`
+	Version    int    `json:"v"`
+	Algorithm  string `json:"alg"`
+	Issuer     string `json:"iss"`
+	KeyID      string `json:"kid"`
+	InstanceID string `json:"instance_id"` // Routing hint; compare with the verified certificate.
+	Context    string `json:"ctx,omitempty"`
+	Payload    []byte `json:"payload,omitempty"`
+	Signature  []byte `json:"sig"`
 }
 
 type PoPEnvelope struct {
@@ -154,7 +155,7 @@ func ParseSignedEnvelope(rawEnvelope string) (SignedEnvelope, error) {
 	if env.Version != EnvelopeVersion || env.Algorithm != AlgorithmMLDSA44 {
 		return SignedEnvelope{}, errors.New("unsupported signed envelope version or algorithm")
 	}
-	if env.Issuer == "" || env.KeyID == "" || len(env.Signature) == 0 {
+	if env.Issuer == "" || env.InstanceID == "" || env.KeyID == "" || len(env.Signature) == 0 {
 		return SignedEnvelope{}, errors.New("incomplete signed envelope")
 	}
 	return env, nil

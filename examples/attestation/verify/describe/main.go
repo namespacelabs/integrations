@@ -39,6 +39,7 @@ func main() {
 	fmt.Printf("  Region: %q\n  Site: %q\n  Continent: %q\n", claims.WorkloadRegion, claims.WorkloadSite, claims.WorkloadContinent)
 	fmt.Printf("  Key ID: %q\n  Algorithm: %q\n  Custody: %q\n", claims.Confirmation.KeyID, claims.Confirmation.Algorithm, claims.KeyCustody)
 	fmt.Printf("\nEnvelope\n  Issuer: %q\n  Key ID: %q\n  Algorithm: %q\n  Context: %q\n", env.Issuer, env.KeyID, env.Algorithm, env.Context)
+	fmt.Printf("  Instance: %q\n", env.InstanceID)
 	if env.Context == "example.artifact.sha256.v1" && len(env.Payload) == sha256.Size {
 		fmt.Printf("  SHA-256: %x\n", env.Payload)
 	} else {

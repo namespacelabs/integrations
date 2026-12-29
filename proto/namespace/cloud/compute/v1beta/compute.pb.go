@@ -7,10 +7,6 @@
 package computev1beta
 
 import (
-	reflect "reflect"
-	sync "sync"
-	unsafe "unsafe"
-
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	durationpb "google.golang.org/protobuf/types/known/durationpb"
@@ -19,6 +15,9 @@ import (
 	v1beta "namespacelabs.dev/integrations/proto/namespace/cloud/iam/v1beta"
 	v1beta1 "namespacelabs.dev/integrations/proto/namespace/cloud/network/v1beta"
 	stdlib "namespacelabs.dev/integrations/proto/namespace/stdlib"
+	reflect "reflect"
+	sync "sync"
+	unsafe "unsafe"
 )
 
 const (
@@ -327,7 +326,7 @@ func (x AnnotationOperation_Operator) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use AnnotationOperation_Operator.Descriptor instead.
 func (AnnotationOperation_Operator) EnumDescriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{18, 0}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{20, 0}
 }
 
 type Ingress_Mode int32
@@ -382,7 +381,7 @@ func (x Ingress_Mode) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use Ingress_Mode.Descriptor instead.
 func (Ingress_Mode) EnumDescriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{22, 0}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{24, 0}
 }
 
 type ContainerPort_Proto int32
@@ -437,7 +436,7 @@ func (x ContainerPort_Proto) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ContainerPort_Proto.Descriptor instead.
 func (ContainerPort_Proto) EnumDescriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{23, 0}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{25, 0}
 }
 
 type InstanceMetadata_Status int32
@@ -504,7 +503,7 @@ func (x InstanceMetadata_Status) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use InstanceMetadata_Status.Descriptor instead.
 func (InstanceMetadata_Status) EnumDescriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{27, 0}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{29, 0}
 }
 
 type InstanceMetadata_Service_Status int32
@@ -553,7 +552,7 @@ func (x InstanceMetadata_Service_Status) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use InstanceMetadata_Service_Status.Descriptor instead.
 func (InstanceMetadata_Service_Status) EnumDescriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{27, 1, 0}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{29, 1, 0}
 }
 
 type InstanceMetadata_Service_EndpointKind int32
@@ -621,7 +620,7 @@ func (x InstanceMetadata_Service_EndpointKind) Number() protoreflect.EnumNumber 
 
 // Deprecated: Use InstanceMetadata_Service_EndpointKind.Descriptor instead.
 func (InstanceMetadata_Service_EndpointKind) EnumDescriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{27, 1, 1}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{29, 1, 1}
 }
 
 type VolumeRequest_PersistencyKind int32
@@ -674,7 +673,7 @@ func (x VolumeRequest_PersistencyKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use VolumeRequest_PersistencyKind.Descriptor instead.
 func (VolumeRequest_PersistencyKind) EnumDescriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{40, 0}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{42, 0}
 }
 
 type GetInstanceMetricsRequest_MetricResource int32
@@ -773,7 +772,7 @@ func (x GetInstanceMetricsRequest_MetricResource) Number() protoreflect.EnumNumb
 
 // Deprecated: Use GetInstanceMetricsRequest_MetricResource.Descriptor instead.
 func (GetInstanceMetricsRequest_MetricResource) EnumDescriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{41, 0}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{43, 0}
 }
 
 type ResourceLimitsError_LimitKind int32
@@ -822,7 +821,7 @@ func (x ResourceLimitsError_LimitKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ResourceLimitsError_LimitKind.Descriptor instead.
 func (ResourceLimitsError_LimitKind) EnumDescriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{43, 0}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{45, 0}
 }
 
 type GetNetworkConfigurationResponse_CIDR_Kind int32
@@ -874,7 +873,7 @@ func (x GetNetworkConfigurationResponse_CIDR_Kind) Number() protoreflect.EnumNum
 
 // Deprecated: Use GetNetworkConfigurationResponse_CIDR_Kind.Descriptor instead.
 func (GetNetworkConfigurationResponse_CIDR_Kind) EnumDescriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{48, 1, 0}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{50, 1, 0}
 }
 
 type OptimizeImageProgress_Status int32
@@ -932,7 +931,7 @@ func (x OptimizeImageProgress_Status) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use OptimizeImageProgress_Status.Descriptor instead.
 func (OptimizeImageProgress_Status) EnumDescriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{59, 0}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{61, 0}
 }
 
 type CreateInstanceRequest struct {
@@ -2174,6 +2173,105 @@ func (x *DescribeInstanceRequest) GetInstanceId() string {
 	return ""
 }
 
+type GetInstanceKeyCertificateRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The signing key ID (kid) from the signed envelope.
+	KeyId string `protobuf:"bytes,1,opt,name=key_id,json=keyId,proto3" json:"key_id,omitempty"`
+	// The signing instance's execution ID (instance_id) from the signed envelope.
+	InstanceId    string `protobuf:"bytes,2,opt,name=instance_id,json=instanceId,proto3" json:"instance_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetInstanceKeyCertificateRequest) Reset() {
+	*x = GetInstanceKeyCertificateRequest{}
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetInstanceKeyCertificateRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetInstanceKeyCertificateRequest) ProtoMessage() {}
+
+func (x *GetInstanceKeyCertificateRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetInstanceKeyCertificateRequest.ProtoReflect.Descriptor instead.
+func (*GetInstanceKeyCertificateRequest) Descriptor() ([]byte, []int) {
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *GetInstanceKeyCertificateRequest) GetKeyId() string {
+	if x != nil {
+		return x.KeyId
+	}
+	return ""
+}
+
+func (x *GetInstanceKeyCertificateRequest) GetInstanceId() string {
+	if x != nil {
+		return x.InstanceId
+	}
+	return ""
+}
+
+type GetInstanceKeyCertificateResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Base64url-encoded instance key certificate signed by the regional issuer.
+	Certificate   string `protobuf:"bytes,1,opt,name=certificate,proto3" json:"certificate,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetInstanceKeyCertificateResponse) Reset() {
+	*x = GetInstanceKeyCertificateResponse{}
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetInstanceKeyCertificateResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetInstanceKeyCertificateResponse) ProtoMessage() {}
+
+func (x *GetInstanceKeyCertificateResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetInstanceKeyCertificateResponse.ProtoReflect.Descriptor instead.
+func (*GetInstanceKeyCertificateResponse) Descriptor() ([]byte, []int) {
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *GetInstanceKeyCertificateResponse) GetCertificate() string {
+	if x != nil {
+		return x.Certificate
+	}
+	return ""
+}
+
 type WaitInstanceRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The ID of instance which this call targets.
@@ -2193,7 +2291,7 @@ type WaitInstanceRequest struct {
 
 func (x *WaitInstanceRequest) Reset() {
 	*x = WaitInstanceRequest{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[12]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2205,7 +2303,7 @@ func (x *WaitInstanceRequest) String() string {
 func (*WaitInstanceRequest) ProtoMessage() {}
 
 func (x *WaitInstanceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[12]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2218,7 +2316,7 @@ func (x *WaitInstanceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WaitInstanceRequest.ProtoReflect.Descriptor instead.
 func (*WaitInstanceRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{12}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *WaitInstanceRequest) GetInstanceId() string {
@@ -2261,7 +2359,7 @@ type WaitInstanceResponse struct {
 
 func (x *WaitInstanceResponse) Reset() {
 	*x = WaitInstanceResponse{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[13]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2273,7 +2371,7 @@ func (x *WaitInstanceResponse) String() string {
 func (*WaitInstanceResponse) ProtoMessage() {}
 
 func (x *WaitInstanceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[13]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2286,7 +2384,7 @@ func (x *WaitInstanceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WaitInstanceResponse.ProtoReflect.Descriptor instead.
 func (*WaitInstanceResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{13}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *WaitInstanceResponse) GetMetadata() *InstanceMetadata {
@@ -2332,7 +2430,7 @@ type ExtendInstanceRequest struct {
 
 func (x *ExtendInstanceRequest) Reset() {
 	*x = ExtendInstanceRequest{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[14]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2344,7 +2442,7 @@ func (x *ExtendInstanceRequest) String() string {
 func (*ExtendInstanceRequest) ProtoMessage() {}
 
 func (x *ExtendInstanceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[14]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2357,7 +2455,7 @@ func (x *ExtendInstanceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExtendInstanceRequest.ProtoReflect.Descriptor instead.
 func (*ExtendInstanceRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{14}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *ExtendInstanceRequest) GetInstanceId() string {
@@ -2398,7 +2496,7 @@ type ExtendInstanceResponse struct {
 
 func (x *ExtendInstanceResponse) Reset() {
 	*x = ExtendInstanceResponse{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[15]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2410,7 +2508,7 @@ func (x *ExtendInstanceResponse) String() string {
 func (*ExtendInstanceResponse) ProtoMessage() {}
 
 func (x *ExtendInstanceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[15]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2423,7 +2521,7 @@ func (x *ExtendInstanceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExtendInstanceResponse.ProtoReflect.Descriptor instead.
 func (*ExtendInstanceResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{15}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *ExtendInstanceResponse) GetNewDeadline() *timestamppb.Timestamp {
@@ -2446,7 +2544,7 @@ type DestroyInstanceRequest struct {
 
 func (x *DestroyInstanceRequest) Reset() {
 	*x = DestroyInstanceRequest{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[16]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2458,7 +2556,7 @@ func (x *DestroyInstanceRequest) String() string {
 func (*DestroyInstanceRequest) ProtoMessage() {}
 
 func (x *DestroyInstanceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[16]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2471,7 +2569,7 @@ func (x *DestroyInstanceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DestroyInstanceRequest.ProtoReflect.Descriptor instead.
 func (*DestroyInstanceRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{16}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *DestroyInstanceRequest) GetInstanceId() string {
@@ -2500,7 +2598,7 @@ type UpdateInstanceAnnotationsRequest struct {
 
 func (x *UpdateInstanceAnnotationsRequest) Reset() {
 	*x = UpdateInstanceAnnotationsRequest{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[17]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2512,7 +2610,7 @@ func (x *UpdateInstanceAnnotationsRequest) String() string {
 func (*UpdateInstanceAnnotationsRequest) ProtoMessage() {}
 
 func (x *UpdateInstanceAnnotationsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[17]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2525,7 +2623,7 @@ func (x *UpdateInstanceAnnotationsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateInstanceAnnotationsRequest.ProtoReflect.Descriptor instead.
 func (*UpdateInstanceAnnotationsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{17}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *UpdateInstanceAnnotationsRequest) GetInstanceId() string {
@@ -2558,7 +2656,7 @@ type AnnotationOperation struct {
 
 func (x *AnnotationOperation) Reset() {
 	*x = AnnotationOperation{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[18]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2570,7 +2668,7 @@ func (x *AnnotationOperation) String() string {
 func (*AnnotationOperation) ProtoMessage() {}
 
 func (x *AnnotationOperation) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[18]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2583,7 +2681,7 @@ func (x *AnnotationOperation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnnotationOperation.ProtoReflect.Descriptor instead.
 func (*AnnotationOperation) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{18}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *AnnotationOperation) GetOp() AnnotationOperation_Operator {
@@ -2617,7 +2715,7 @@ type UpdateInstanceAnnotationsResponse struct {
 
 func (x *UpdateInstanceAnnotationsResponse) Reset() {
 	*x = UpdateInstanceAnnotationsResponse{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[19]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2629,7 +2727,7 @@ func (x *UpdateInstanceAnnotationsResponse) String() string {
 func (*UpdateInstanceAnnotationsResponse) ProtoMessage() {}
 
 func (x *UpdateInstanceAnnotationsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[19]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2642,7 +2740,7 @@ func (x *UpdateInstanceAnnotationsResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use UpdateInstanceAnnotationsResponse.ProtoReflect.Descriptor instead.
 func (*UpdateInstanceAnnotationsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{19}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *UpdateInstanceAnnotationsResponse) GetAnnotations() map[string]string {
@@ -2687,7 +2785,7 @@ type ListInstancesRequest struct {
 
 func (x *ListInstancesRequest) Reset() {
 	*x = ListInstancesRequest{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[20]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2699,7 +2797,7 @@ func (x *ListInstancesRequest) String() string {
 func (*ListInstancesRequest) ProtoMessage() {}
 
 func (x *ListInstancesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[20]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2712,7 +2810,7 @@ func (x *ListInstancesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInstancesRequest.ProtoReflect.Descriptor instead.
 func (*ListInstancesRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{20}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *ListInstancesRequest) GetPaginationCursor() []byte {
@@ -2770,7 +2868,7 @@ type ListInstancesResponse struct {
 
 func (x *ListInstancesResponse) Reset() {
 	*x = ListInstancesResponse{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[21]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2782,7 +2880,7 @@ func (x *ListInstancesResponse) String() string {
 func (*ListInstancesResponse) ProtoMessage() {}
 
 func (x *ListInstancesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[21]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2795,7 +2893,7 @@ func (x *ListInstancesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInstancesResponse.ProtoReflect.Descriptor instead.
 func (*ListInstancesResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{21}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *ListInstancesResponse) GetInstances() []*InstanceMetadata {
@@ -2866,7 +2964,7 @@ type Ingress struct {
 
 func (x *Ingress) Reset() {
 	*x = Ingress{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[22]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2878,7 +2976,7 @@ func (x *Ingress) String() string {
 func (*Ingress) ProtoMessage() {}
 
 func (x *Ingress) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[22]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2891,7 +2989,7 @@ func (x *Ingress) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Ingress.ProtoReflect.Descriptor instead.
 func (*Ingress) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{22}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *Ingress) GetName() string {
@@ -2976,7 +3074,7 @@ type ContainerPort struct {
 
 func (x *ContainerPort) Reset() {
 	*x = ContainerPort{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[23]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2988,7 +3086,7 @@ func (x *ContainerPort) String() string {
 func (*ContainerPort) ProtoMessage() {}
 
 func (x *ContainerPort) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[23]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3001,7 +3099,7 @@ func (x *ContainerPort) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ContainerPort.ProtoReflect.Descriptor instead.
 func (*ContainerPort) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{23}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *ContainerPort) GetProto() ContainerPort_Proto {
@@ -3054,7 +3152,7 @@ type HttpMatchRule struct {
 
 func (x *HttpMatchRule) Reset() {
 	*x = HttpMatchRule{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[24]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3066,7 +3164,7 @@ func (x *HttpMatchRule) String() string {
 func (*HttpMatchRule) ProtoMessage() {}
 
 func (x *HttpMatchRule) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[24]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3079,7 +3177,7 @@ func (x *HttpMatchRule) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HttpMatchRule.ProtoReflect.Descriptor instead.
 func (*HttpMatchRule) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{24}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *HttpMatchRule) GetMatch() *HttpMatchRule_HttpMatch {
@@ -3113,7 +3211,7 @@ type AllocatedContainer struct {
 
 func (x *AllocatedContainer) Reset() {
 	*x = AllocatedContainer{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[25]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3125,7 +3223,7 @@ func (x *AllocatedContainer) String() string {
 func (*AllocatedContainer) ProtoMessage() {}
 
 func (x *AllocatedContainer) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[25]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3138,7 +3236,7 @@ func (x *AllocatedContainer) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AllocatedContainer.ProtoReflect.Descriptor instead.
 func (*AllocatedContainer) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{25}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *AllocatedContainer) GetId() string {
@@ -3188,7 +3286,7 @@ type InstanceExtendedMetadata struct {
 
 func (x *InstanceExtendedMetadata) Reset() {
 	*x = InstanceExtendedMetadata{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[26]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3200,7 +3298,7 @@ func (x *InstanceExtendedMetadata) String() string {
 func (*InstanceExtendedMetadata) ProtoMessage() {}
 
 func (x *InstanceExtendedMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[26]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3213,7 +3311,7 @@ func (x *InstanceExtendedMetadata) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstanceExtendedMetadata.ProtoReflect.Descriptor instead.
 func (*InstanceExtendedMetadata) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{26}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *InstanceExtendedMetadata) GetSshMetadata() *InstanceExtendedMetadata_SshMetadata {
@@ -3289,7 +3387,7 @@ type InstanceMetadata struct {
 
 func (x *InstanceMetadata) Reset() {
 	*x = InstanceMetadata{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[27]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3301,7 +3399,7 @@ func (x *InstanceMetadata) String() string {
 func (*InstanceMetadata) ProtoMessage() {}
 
 func (x *InstanceMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[27]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3314,7 +3412,7 @@ func (x *InstanceMetadata) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstanceMetadata.ProtoReflect.Descriptor instead.
 func (*InstanceMetadata) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{27}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *InstanceMetadata) GetInstanceId() string {
@@ -3442,7 +3540,7 @@ type InstanceShape struct {
 
 func (x *InstanceShape) Reset() {
 	*x = InstanceShape{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[28]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3454,7 +3552,7 @@ func (x *InstanceShape) String() string {
 func (*InstanceShape) ProtoMessage() {}
 
 func (x *InstanceShape) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[28]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3467,7 +3565,7 @@ func (x *InstanceShape) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstanceShape.ProtoReflect.Descriptor instead.
 func (*InstanceShape) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{28}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *InstanceShape) GetVirtualCpu() int32 {
@@ -3519,7 +3617,7 @@ type ImageRegistry struct {
 
 func (x *ImageRegistry) Reset() {
 	*x = ImageRegistry{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[29]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3531,7 +3629,7 @@ func (x *ImageRegistry) String() string {
 func (*ImageRegistry) ProtoMessage() {}
 
 func (x *ImageRegistry) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[29]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3544,7 +3642,7 @@ func (x *ImageRegistry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ImageRegistry.ProtoReflect.Descriptor instead.
 func (*ImageRegistry) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{29}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *ImageRegistry) GetEndpointAddress() string {
@@ -3571,7 +3669,7 @@ type CreateIngressRequest struct {
 
 func (x *CreateIngressRequest) Reset() {
 	*x = CreateIngressRequest{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[30]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3583,7 +3681,7 @@ func (x *CreateIngressRequest) String() string {
 func (*CreateIngressRequest) ProtoMessage() {}
 
 func (x *CreateIngressRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[30]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3596,7 +3694,7 @@ func (x *CreateIngressRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateIngressRequest.ProtoReflect.Descriptor instead.
 func (*CreateIngressRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{30}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *CreateIngressRequest) GetInstanceId() string {
@@ -3628,7 +3726,7 @@ type IngressRequest struct {
 
 func (x *IngressRequest) Reset() {
 	*x = IngressRequest{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[31]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3640,7 +3738,7 @@ func (x *IngressRequest) String() string {
 func (*IngressRequest) ProtoMessage() {}
 
 func (x *IngressRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[31]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3653,7 +3751,7 @@ func (x *IngressRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IngressRequest.ProtoReflect.Descriptor instead.
 func (*IngressRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{31}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *IngressRequest) GetName() string {
@@ -3693,7 +3791,7 @@ type CreateIngressResponse struct {
 
 func (x *CreateIngressResponse) Reset() {
 	*x = CreateIngressResponse{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[32]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3705,7 +3803,7 @@ func (x *CreateIngressResponse) String() string {
 func (*CreateIngressResponse) ProtoMessage() {}
 
 func (x *CreateIngressResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[32]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3718,7 +3816,7 @@ func (x *CreateIngressResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateIngressResponse.ProtoReflect.Descriptor instead.
 func (*CreateIngressResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{32}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *CreateIngressResponse) GetAllocatedIngresses() []*AllocatedIngress {
@@ -3737,7 +3835,7 @@ type ListIngressesRequest struct {
 
 func (x *ListIngressesRequest) Reset() {
 	*x = ListIngressesRequest{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[33]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3749,7 +3847,7 @@ func (x *ListIngressesRequest) String() string {
 func (*ListIngressesRequest) ProtoMessage() {}
 
 func (x *ListIngressesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[33]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3762,7 +3860,7 @@ func (x *ListIngressesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListIngressesRequest.ProtoReflect.Descriptor instead.
 func (*ListIngressesRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{33}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *ListIngressesRequest) GetInstanceId() string {
@@ -3781,7 +3879,7 @@ type ListIngressesResponse struct {
 
 func (x *ListIngressesResponse) Reset() {
 	*x = ListIngressesResponse{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[34]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3793,7 +3891,7 @@ func (x *ListIngressesResponse) String() string {
 func (*ListIngressesResponse) ProtoMessage() {}
 
 func (x *ListIngressesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[34]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3806,7 +3904,7 @@ func (x *ListIngressesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListIngressesResponse.ProtoReflect.Descriptor instead.
 func (*ListIngressesResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{34}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *ListIngressesResponse) GetAllocatedIngresses() []*AllocatedIngress {
@@ -3827,7 +3925,7 @@ type DeleteIngressRequest struct {
 
 func (x *DeleteIngressRequest) Reset() {
 	*x = DeleteIngressRequest{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[35]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3839,7 +3937,7 @@ func (x *DeleteIngressRequest) String() string {
 func (*DeleteIngressRequest) ProtoMessage() {}
 
 func (x *DeleteIngressRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[35]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3852,7 +3950,7 @@ func (x *DeleteIngressRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteIngressRequest.ProtoReflect.Descriptor instead.
 func (*DeleteIngressRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{35}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *DeleteIngressRequest) GetInstanceId() string {
@@ -3881,7 +3979,7 @@ type AllocatedIngress struct {
 
 func (x *AllocatedIngress) Reset() {
 	*x = AllocatedIngress{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[36]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3893,7 +3991,7 @@ func (x *AllocatedIngress) String() string {
 func (*AllocatedIngress) ProtoMessage() {}
 
 func (x *AllocatedIngress) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[36]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3906,7 +4004,7 @@ func (x *AllocatedIngress) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AllocatedIngress.ProtoReflect.Descriptor instead.
 func (*AllocatedIngress) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{36}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *AllocatedIngress) GetName() string {
@@ -3951,7 +4049,7 @@ type ExportedPortBackend struct {
 
 func (x *ExportedPortBackend) Reset() {
 	*x = ExportedPortBackend{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[37]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3963,7 +4061,7 @@ func (x *ExportedPortBackend) String() string {
 func (*ExportedPortBackend) ProtoMessage() {}
 
 func (x *ExportedPortBackend) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[37]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3976,7 +4074,7 @@ func (x *ExportedPortBackend) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExportedPortBackend.ProtoReflect.Descriptor instead.
 func (*ExportedPortBackend) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{37}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *ExportedPortBackend) GetPort() int32 {
@@ -4002,7 +4100,7 @@ type GetKubernetesConfigRequest struct {
 
 func (x *GetKubernetesConfigRequest) Reset() {
 	*x = GetKubernetesConfigRequest{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[38]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4014,7 +4112,7 @@ func (x *GetKubernetesConfigRequest) String() string {
 func (*GetKubernetesConfigRequest) ProtoMessage() {}
 
 func (x *GetKubernetesConfigRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[38]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4027,7 +4125,7 @@ func (x *GetKubernetesConfigRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetKubernetesConfigRequest.ProtoReflect.Descriptor instead.
 func (*GetKubernetesConfigRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{38}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *GetKubernetesConfigRequest) GetInstanceId() string {
@@ -4046,7 +4144,7 @@ type GetKubernetesConfigResponse struct {
 
 func (x *GetKubernetesConfigResponse) Reset() {
 	*x = GetKubernetesConfigResponse{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[39]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4058,7 +4156,7 @@ func (x *GetKubernetesConfigResponse) String() string {
 func (*GetKubernetesConfigResponse) ProtoMessage() {}
 
 func (x *GetKubernetesConfigResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[39]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4071,7 +4169,7 @@ func (x *GetKubernetesConfigResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetKubernetesConfigResponse.ProtoReflect.Descriptor instead.
 func (*GetKubernetesConfigResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{39}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *GetKubernetesConfigResponse) GetKubeconfig() string {
@@ -4112,7 +4210,7 @@ type VolumeRequest struct {
 
 func (x *VolumeRequest) Reset() {
 	*x = VolumeRequest{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[40]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4124,7 +4222,7 @@ func (x *VolumeRequest) String() string {
 func (*VolumeRequest) ProtoMessage() {}
 
 func (x *VolumeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[40]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4137,7 +4235,7 @@ func (x *VolumeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VolumeRequest.ProtoReflect.Descriptor instead.
 func (*VolumeRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{40}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *VolumeRequest) GetMountPoint() string {
@@ -4203,7 +4301,7 @@ type GetInstanceMetricsRequest struct {
 
 func (x *GetInstanceMetricsRequest) Reset() {
 	*x = GetInstanceMetricsRequest{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[41]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4215,7 +4313,7 @@ func (x *GetInstanceMetricsRequest) String() string {
 func (*GetInstanceMetricsRequest) ProtoMessage() {}
 
 func (x *GetInstanceMetricsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[41]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4228,7 +4326,7 @@ func (x *GetInstanceMetricsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetInstanceMetricsRequest.ProtoReflect.Descriptor instead.
 func (*GetInstanceMetricsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{41}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *GetInstanceMetricsRequest) GetInstanceId() string {
@@ -4272,7 +4370,7 @@ type GetInstanceMetricsResponse struct {
 
 func (x *GetInstanceMetricsResponse) Reset() {
 	*x = GetInstanceMetricsResponse{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[42]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4284,7 +4382,7 @@ func (x *GetInstanceMetricsResponse) String() string {
 func (*GetInstanceMetricsResponse) ProtoMessage() {}
 
 func (x *GetInstanceMetricsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[42]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4297,7 +4395,7 @@ func (x *GetInstanceMetricsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetInstanceMetricsResponse.ProtoReflect.Descriptor instead.
 func (*GetInstanceMetricsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{42}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *GetInstanceMetricsResponse) GetTimeSeries() []*stdlib.TimeSeries {
@@ -4321,7 +4419,7 @@ type ResourceLimitsError struct {
 
 func (x *ResourceLimitsError) Reset() {
 	*x = ResourceLimitsError{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[43]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4333,7 +4431,7 @@ func (x *ResourceLimitsError) String() string {
 func (*ResourceLimitsError) ProtoMessage() {}
 
 func (x *ResourceLimitsError) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[43]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4346,7 +4444,7 @@ func (x *ResourceLimitsError) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResourceLimitsError.ProtoReflect.Descriptor instead.
 func (*ResourceLimitsError) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{43}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *ResourceLimitsError) GetDescription() string {
@@ -4395,7 +4493,7 @@ type UsageLimitsError struct {
 
 func (x *UsageLimitsError) Reset() {
 	*x = UsageLimitsError{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[44]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4407,7 +4505,7 @@ func (x *UsageLimitsError) String() string {
 func (*UsageLimitsError) ProtoMessage() {}
 
 func (x *UsageLimitsError) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[44]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4420,7 +4518,7 @@ func (x *UsageLimitsError) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UsageLimitsError.ProtoReflect.Descriptor instead.
 func (*UsageLimitsError) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{44}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *UsageLimitsError) GetUsed() *UsageLimitsError_Usage {
@@ -4448,7 +4546,7 @@ type PlatformNotAllowedError struct {
 
 func (x *PlatformNotAllowedError) Reset() {
 	*x = PlatformNotAllowedError{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[45]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4460,7 +4558,7 @@ func (x *PlatformNotAllowedError) String() string {
 func (*PlatformNotAllowedError) ProtoMessage() {}
 
 func (x *PlatformNotAllowedError) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[45]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4473,7 +4571,7 @@ func (x *PlatformNotAllowedError) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PlatformNotAllowedError.ProtoReflect.Descriptor instead.
 func (*PlatformNotAllowedError) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{45}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *PlatformNotAllowedError) GetRequestedPlatform() string {
@@ -4500,7 +4598,7 @@ type NoEligibleRegionError struct {
 
 func (x *NoEligibleRegionError) Reset() {
 	*x = NoEligibleRegionError{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[46]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4512,7 +4610,7 @@ func (x *NoEligibleRegionError) String() string {
 func (*NoEligibleRegionError) ProtoMessage() {}
 
 func (x *NoEligibleRegionError) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[46]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4525,7 +4623,7 @@ func (x *NoEligibleRegionError) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NoEligibleRegionError.ProtoReflect.Descriptor instead.
 func (*NoEligibleRegionError) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{46}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *NoEligibleRegionError) GetRequestedPlatform() string {
@@ -4543,7 +4641,7 @@ type GetNetworkConfigurationRequest struct {
 
 func (x *GetNetworkConfigurationRequest) Reset() {
 	*x = GetNetworkConfigurationRequest{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[47]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4555,7 +4653,7 @@ func (x *GetNetworkConfigurationRequest) String() string {
 func (*GetNetworkConfigurationRequest) ProtoMessage() {}
 
 func (x *GetNetworkConfigurationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[47]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4568,7 +4666,7 @@ func (x *GetNetworkConfigurationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetNetworkConfigurationRequest.ProtoReflect.Descriptor instead.
 func (*GetNetworkConfigurationRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{47}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{49}
 }
 
 type GetNetworkConfigurationResponse struct {
@@ -4580,7 +4678,7 @@ type GetNetworkConfigurationResponse struct {
 
 func (x *GetNetworkConfigurationResponse) Reset() {
 	*x = GetNetworkConfigurationResponse{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[48]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4592,7 +4690,7 @@ func (x *GetNetworkConfigurationResponse) String() string {
 func (*GetNetworkConfigurationResponse) ProtoMessage() {}
 
 func (x *GetNetworkConfigurationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[48]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4605,7 +4703,7 @@ func (x *GetNetworkConfigurationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetNetworkConfigurationResponse.ProtoReflect.Descriptor instead.
 func (*GetNetworkConfigurationResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{48}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *GetNetworkConfigurationResponse) GetEgress() *GetNetworkConfigurationResponse_Egress {
@@ -4627,7 +4725,7 @@ type GetSSHConfigRequest struct {
 
 func (x *GetSSHConfigRequest) Reset() {
 	*x = GetSSHConfigRequest{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[49]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4639,7 +4737,7 @@ func (x *GetSSHConfigRequest) String() string {
 func (*GetSSHConfigRequest) ProtoMessage() {}
 
 func (x *GetSSHConfigRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[49]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4652,7 +4750,7 @@ func (x *GetSSHConfigRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSSHConfigRequest.ProtoReflect.Descriptor instead.
 func (*GetSSHConfigRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{49}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *GetSSHConfigRequest) GetInstanceId() string {
@@ -4689,7 +4787,7 @@ type GetSSHConfigResponse struct {
 
 func (x *GetSSHConfigResponse) Reset() {
 	*x = GetSSHConfigResponse{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[50]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4701,7 +4799,7 @@ func (x *GetSSHConfigResponse) String() string {
 func (*GetSSHConfigResponse) ProtoMessage() {}
 
 func (x *GetSSHConfigResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[50]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4714,7 +4812,7 @@ func (x *GetSSHConfigResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSSHConfigResponse.ProtoReflect.Descriptor instead.
 func (*GetSSHConfigResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{50}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *GetSSHConfigResponse) GetSshPrivateKey() []byte {
@@ -4755,7 +4853,7 @@ type GetVNCConfigRequest struct {
 
 func (x *GetVNCConfigRequest) Reset() {
 	*x = GetVNCConfigRequest{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[51]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4767,7 +4865,7 @@ func (x *GetVNCConfigRequest) String() string {
 func (*GetVNCConfigRequest) ProtoMessage() {}
 
 func (x *GetVNCConfigRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[51]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4780,7 +4878,7 @@ func (x *GetVNCConfigRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetVNCConfigRequest.ProtoReflect.Descriptor instead.
 func (*GetVNCConfigRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{51}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *GetVNCConfigRequest) GetInstanceId() string {
@@ -4804,7 +4902,7 @@ type GetVNCConfigResponse struct {
 
 func (x *GetVNCConfigResponse) Reset() {
 	*x = GetVNCConfigResponse{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[52]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4816,7 +4914,7 @@ func (x *GetVNCConfigResponse) String() string {
 func (*GetVNCConfigResponse) ProtoMessage() {}
 
 func (x *GetVNCConfigResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[52]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4829,7 +4927,7 @@ func (x *GetVNCConfigResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetVNCConfigResponse.ProtoReflect.Descriptor instead.
 func (*GetVNCConfigResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{52}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *GetVNCConfigResponse) GetEndpoint() string {
@@ -4863,7 +4961,7 @@ type GetRemoteDesktopConfigRequest struct {
 
 func (x *GetRemoteDesktopConfigRequest) Reset() {
 	*x = GetRemoteDesktopConfigRequest{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[53]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4875,7 +4973,7 @@ func (x *GetRemoteDesktopConfigRequest) String() string {
 func (*GetRemoteDesktopConfigRequest) ProtoMessage() {}
 
 func (x *GetRemoteDesktopConfigRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[53]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4888,7 +4986,7 @@ func (x *GetRemoteDesktopConfigRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRemoteDesktopConfigRequest.ProtoReflect.Descriptor instead.
 func (*GetRemoteDesktopConfigRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{53}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *GetRemoteDesktopConfigRequest) GetInstanceId() string {
@@ -4912,7 +5010,7 @@ type GetRemoteDesktopConfigResponse struct {
 
 func (x *GetRemoteDesktopConfigResponse) Reset() {
 	*x = GetRemoteDesktopConfigResponse{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[54]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4924,7 +5022,7 @@ func (x *GetRemoteDesktopConfigResponse) String() string {
 func (*GetRemoteDesktopConfigResponse) ProtoMessage() {}
 
 func (x *GetRemoteDesktopConfigResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[54]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4937,7 +5035,7 @@ func (x *GetRemoteDesktopConfigResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRemoteDesktopConfigResponse.ProtoReflect.Descriptor instead.
 func (*GetRemoteDesktopConfigResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{54}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *GetRemoteDesktopConfigResponse) GetVnc() *GetRemoteDesktopConfigResponse_VNCConfig {
@@ -4968,7 +5066,7 @@ type ReleaseUniqueTagRequest struct {
 
 func (x *ReleaseUniqueTagRequest) Reset() {
 	*x = ReleaseUniqueTagRequest{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[55]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4980,7 +5078,7 @@ func (x *ReleaseUniqueTagRequest) String() string {
 func (*ReleaseUniqueTagRequest) ProtoMessage() {}
 
 func (x *ReleaseUniqueTagRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[55]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4993,7 +5091,7 @@ func (x *ReleaseUniqueTagRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReleaseUniqueTagRequest.ProtoReflect.Descriptor instead.
 func (*ReleaseUniqueTagRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{55}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *ReleaseUniqueTagRequest) GetUniqueTag() string {
@@ -5021,7 +5119,7 @@ type ReleaseUniqueTagResponse struct {
 
 func (x *ReleaseUniqueTagResponse) Reset() {
 	*x = ReleaseUniqueTagResponse{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[56]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5033,7 +5131,7 @@ func (x *ReleaseUniqueTagResponse) String() string {
 func (*ReleaseUniqueTagResponse) ProtoMessage() {}
 
 func (x *ReleaseUniqueTagResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[56]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5046,7 +5144,7 @@ func (x *ReleaseUniqueTagResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReleaseUniqueTagResponse.ProtoReflect.Descriptor instead.
 func (*ReleaseUniqueTagResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{56}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *ReleaseUniqueTagResponse) GetInstanceId() string {
@@ -5069,7 +5167,7 @@ type OptimizeImageRequest struct {
 
 func (x *OptimizeImageRequest) Reset() {
 	*x = OptimizeImageRequest{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[57]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5081,7 +5179,7 @@ func (x *OptimizeImageRequest) String() string {
 func (*OptimizeImageRequest) ProtoMessage() {}
 
 func (x *OptimizeImageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[57]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5094,7 +5192,7 @@ func (x *OptimizeImageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OptimizeImageRequest.ProtoReflect.Descriptor instead.
 func (*OptimizeImageRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{57}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *OptimizeImageRequest) GetImageRef() string {
@@ -5128,7 +5226,7 @@ type WaitOptimizeImageRequest struct {
 
 func (x *WaitOptimizeImageRequest) Reset() {
 	*x = WaitOptimizeImageRequest{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[58]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5140,7 +5238,7 @@ func (x *WaitOptimizeImageRequest) String() string {
 func (*WaitOptimizeImageRequest) ProtoMessage() {}
 
 func (x *WaitOptimizeImageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[58]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5153,7 +5251,7 @@ func (x *WaitOptimizeImageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WaitOptimizeImageRequest.ProtoReflect.Descriptor instead.
 func (*WaitOptimizeImageRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{58}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *WaitOptimizeImageRequest) GetOptimizeCursor() []byte {
@@ -5176,7 +5274,7 @@ type OptimizeImageProgress struct {
 
 func (x *OptimizeImageProgress) Reset() {
 	*x = OptimizeImageProgress{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[59]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5188,7 +5286,7 @@ func (x *OptimizeImageProgress) String() string {
 func (*OptimizeImageProgress) ProtoMessage() {}
 
 func (x *OptimizeImageProgress) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[59]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5201,7 +5299,7 @@ func (x *OptimizeImageProgress) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OptimizeImageProgress.ProtoReflect.Descriptor instead.
 func (*OptimizeImageProgress) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{59}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *OptimizeImageProgress) GetStatus() OptimizeImageProgress_Status {
@@ -5245,7 +5343,7 @@ type InstanceEventMetadata struct {
 
 func (x *InstanceEventMetadata) Reset() {
 	*x = InstanceEventMetadata{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[60]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5257,7 +5355,7 @@ func (x *InstanceEventMetadata) String() string {
 func (*InstanceEventMetadata) ProtoMessage() {}
 
 func (x *InstanceEventMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[60]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5270,7 +5368,7 @@ func (x *InstanceEventMetadata) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstanceEventMetadata.ProtoReflect.Descriptor instead.
 func (*InstanceEventMetadata) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{60}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *InstanceEventMetadata) GetEmittedAt() *timestamppb.Timestamp {
@@ -5325,7 +5423,7 @@ type ListInstanceNotificationsRequest struct {
 
 func (x *ListInstanceNotificationsRequest) Reset() {
 	*x = ListInstanceNotificationsRequest{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[61]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5337,7 +5435,7 @@ func (x *ListInstanceNotificationsRequest) String() string {
 func (*ListInstanceNotificationsRequest) ProtoMessage() {}
 
 func (x *ListInstanceNotificationsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[61]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5350,7 +5448,7 @@ func (x *ListInstanceNotificationsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInstanceNotificationsRequest.ProtoReflect.Descriptor instead.
 func (*ListInstanceNotificationsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{61}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *ListInstanceNotificationsRequest) GetInstanceIds() *stdlib.StringMatcher {
@@ -5385,7 +5483,7 @@ type ListInstanceNotificationsResponse struct {
 
 func (x *ListInstanceNotificationsResponse) Reset() {
 	*x = ListInstanceNotificationsResponse{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[62]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5397,7 +5495,7 @@ func (x *ListInstanceNotificationsResponse) String() string {
 func (*ListInstanceNotificationsResponse) ProtoMessage() {}
 
 func (x *ListInstanceNotificationsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[62]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5410,7 +5508,7 @@ func (x *ListInstanceNotificationsResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use ListInstanceNotificationsResponse.ProtoReflect.Descriptor instead.
 func (*ListInstanceNotificationsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{62}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *ListInstanceNotificationsResponse) GetEvents() []*InstanceEventMetadata {
@@ -5433,7 +5531,7 @@ type CreateInstanceRequest_NetworkPolicy struct {
 
 func (x *CreateInstanceRequest_NetworkPolicy) Reset() {
 	*x = CreateInstanceRequest_NetworkPolicy{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[65]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5445,7 +5543,7 @@ func (x *CreateInstanceRequest_NetworkPolicy) String() string {
 func (*CreateInstanceRequest_NetworkPolicy) ProtoMessage() {}
 
 func (x *CreateInstanceRequest_NetworkPolicy) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[65]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5536,7 +5634,7 @@ type CreateInstanceRequest_ExperimentalFeatures struct {
 
 func (x *CreateInstanceRequest_ExperimentalFeatures) Reset() {
 	*x = CreateInstanceRequest_ExperimentalFeatures{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[66]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5548,7 +5646,7 @@ func (x *CreateInstanceRequest_ExperimentalFeatures) String() string {
 func (*CreateInstanceRequest_ExperimentalFeatures) ProtoMessage() {}
 
 func (x *CreateInstanceRequest_ExperimentalFeatures) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[66]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5713,7 +5811,7 @@ type CreateInstanceRequest_FeatureConfiguration struct {
 
 func (x *CreateInstanceRequest_FeatureConfiguration) Reset() {
 	*x = CreateInstanceRequest_FeatureConfiguration{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[67]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5725,7 +5823,7 @@ func (x *CreateInstanceRequest_FeatureConfiguration) String() string {
 func (*CreateInstanceRequest_FeatureConfiguration) ProtoMessage() {}
 
 func (x *CreateInstanceRequest_FeatureConfiguration) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[67]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5772,7 +5870,7 @@ type CreateInstanceRequest_ExperimentalFeatures_Disk struct {
 
 func (x *CreateInstanceRequest_ExperimentalFeatures_Disk) Reset() {
 	*x = CreateInstanceRequest_ExperimentalFeatures_Disk{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[70]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5784,7 +5882,7 @@ func (x *CreateInstanceRequest_ExperimentalFeatures_Disk) String() string {
 func (*CreateInstanceRequest_ExperimentalFeatures_Disk) ProtoMessage() {}
 
 func (x *CreateInstanceRequest_ExperimentalFeatures_Disk) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[70]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5827,7 +5925,7 @@ type CreateInstanceRequest_ExperimentalFeatures_ContainerdShim struct {
 
 func (x *CreateInstanceRequest_ExperimentalFeatures_ContainerdShim) Reset() {
 	*x = CreateInstanceRequest_ExperimentalFeatures_ContainerdShim{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[71]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5839,7 +5937,7 @@ func (x *CreateInstanceRequest_ExperimentalFeatures_ContainerdShim) String() str
 func (*CreateInstanceRequest_ExperimentalFeatures_ContainerdShim) ProtoMessage() {}
 
 func (x *CreateInstanceRequest_ExperimentalFeatures_ContainerdShim) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[71]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5903,7 +6001,7 @@ type CreateInstanceRequest_ExperimentalFeatures_TlsBackedPort struct {
 
 func (x *CreateInstanceRequest_ExperimentalFeatures_TlsBackedPort) Reset() {
 	*x = CreateInstanceRequest_ExperimentalFeatures_TlsBackedPort{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[72]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5915,7 +6013,7 @@ func (x *CreateInstanceRequest_ExperimentalFeatures_TlsBackedPort) String() stri
 func (*CreateInstanceRequest_ExperimentalFeatures_TlsBackedPort) ProtoMessage() {}
 
 func (x *CreateInstanceRequest_ExperimentalFeatures_TlsBackedPort) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[72]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5975,7 +6073,7 @@ type CreateInstanceRequest_ExperimentalFeatures_PrewarmContainerImage struct {
 
 func (x *CreateInstanceRequest_ExperimentalFeatures_PrewarmContainerImage) Reset() {
 	*x = CreateInstanceRequest_ExperimentalFeatures_PrewarmContainerImage{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[73]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5987,7 +6085,7 @@ func (x *CreateInstanceRequest_ExperimentalFeatures_PrewarmContainerImage) Strin
 func (*CreateInstanceRequest_ExperimentalFeatures_PrewarmContainerImage) ProtoMessage() {}
 
 func (x *CreateInstanceRequest_ExperimentalFeatures_PrewarmContainerImage) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[73]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6027,7 +6125,7 @@ type CreateInstanceRequest_ExperimentalFeatures_DirectoryRequest struct {
 
 func (x *CreateInstanceRequest_ExperimentalFeatures_DirectoryRequest) Reset() {
 	*x = CreateInstanceRequest_ExperimentalFeatures_DirectoryRequest{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[74]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6039,7 +6137,7 @@ func (x *CreateInstanceRequest_ExperimentalFeatures_DirectoryRequest) String() s
 func (*CreateInstanceRequest_ExperimentalFeatures_DirectoryRequest) ProtoMessage() {}
 
 func (x *CreateInstanceRequest_ExperimentalFeatures_DirectoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[74]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6084,7 +6182,7 @@ type CreateInstanceRequest_ExperimentalFeatures_ContainerCache struct {
 
 func (x *CreateInstanceRequest_ExperimentalFeatures_ContainerCache) Reset() {
 	*x = CreateInstanceRequest_ExperimentalFeatures_ContainerCache{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[75]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6096,7 +6194,7 @@ func (x *CreateInstanceRequest_ExperimentalFeatures_ContainerCache) String() str
 func (*CreateInstanceRequest_ExperimentalFeatures_ContainerCache) ProtoMessage() {}
 
 func (x *CreateInstanceRequest_ExperimentalFeatures_ContainerCache) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[75]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6143,7 +6241,7 @@ type CreateInstanceRequest_ExperimentalFeatures_Hook struct {
 
 func (x *CreateInstanceRequest_ExperimentalFeatures_Hook) Reset() {
 	*x = CreateInstanceRequest_ExperimentalFeatures_Hook{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[76]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6155,7 +6253,7 @@ func (x *CreateInstanceRequest_ExperimentalFeatures_Hook) String() string {
 func (*CreateInstanceRequest_ExperimentalFeatures_Hook) ProtoMessage() {}
 
 func (x *CreateInstanceRequest_ExperimentalFeatures_Hook) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[76]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6190,7 +6288,7 @@ type CreateInstanceRequest_ExperimentalFeatures_PrometheusMetricsSink struct {
 
 func (x *CreateInstanceRequest_ExperimentalFeatures_PrometheusMetricsSink) Reset() {
 	*x = CreateInstanceRequest_ExperimentalFeatures_PrometheusMetricsSink{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[77]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6202,7 +6300,7 @@ func (x *CreateInstanceRequest_ExperimentalFeatures_PrometheusMetricsSink) Strin
 func (*CreateInstanceRequest_ExperimentalFeatures_PrometheusMetricsSink) ProtoMessage() {}
 
 func (x *CreateInstanceRequest_ExperimentalFeatures_PrometheusMetricsSink) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[77]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6266,7 +6364,7 @@ type CreateInstanceRequest_ExperimentalFeatures_Hook_Command struct {
 
 func (x *CreateInstanceRequest_ExperimentalFeatures_Hook_Command) Reset() {
 	*x = CreateInstanceRequest_ExperimentalFeatures_Hook_Command{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[78]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6278,7 +6376,7 @@ func (x *CreateInstanceRequest_ExperimentalFeatures_Hook_Command) String() strin
 func (*CreateInstanceRequest_ExperimentalFeatures_Hook_Command) ProtoMessage() {}
 
 func (x *CreateInstanceRequest_ExperimentalFeatures_Hook_Command) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[78]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6336,7 +6434,7 @@ type AdditionalRegistry_Authenticator struct {
 
 func (x *AdditionalRegistry_Authenticator) Reset() {
 	*x = AdditionalRegistry_Authenticator{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[80]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6348,7 +6446,7 @@ func (x *AdditionalRegistry_Authenticator) String() string {
 func (*AdditionalRegistry_Authenticator) ProtoMessage() {}
 
 func (x *AdditionalRegistry_Authenticator) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[80]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6402,7 +6500,7 @@ type AdditionalRegistry_Authenticator_Basic struct {
 
 func (x *AdditionalRegistry_Authenticator_Basic) Reset() {
 	*x = AdditionalRegistry_Authenticator_Basic{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[81]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6414,7 +6512,7 @@ func (x *AdditionalRegistry_Authenticator_Basic) String() string {
 func (*AdditionalRegistry_Authenticator_Basic) ProtoMessage() {}
 
 func (x *AdditionalRegistry_Authenticator_Basic) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[81]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6456,7 +6554,7 @@ type AdditionalRegistry_Authenticator_OpenIDFederation struct {
 
 func (x *AdditionalRegistry_Authenticator_OpenIDFederation) Reset() {
 	*x = AdditionalRegistry_Authenticator_OpenIDFederation{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[82]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6468,7 +6566,7 @@ func (x *AdditionalRegistry_Authenticator_OpenIDFederation) String() string {
 func (*AdditionalRegistry_Authenticator_OpenIDFederation) ProtoMessage() {}
 
 func (x *AdditionalRegistry_Authenticator_OpenIDFederation) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[82]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6509,7 +6607,7 @@ type AdditionalRegistry_Authenticator_AssumeRoleFromAwsFederation struct {
 
 func (x *AdditionalRegistry_Authenticator_AssumeRoleFromAwsFederation) Reset() {
 	*x = AdditionalRegistry_Authenticator_AssumeRoleFromAwsFederation{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[83]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6521,7 +6619,7 @@ func (x *AdditionalRegistry_Authenticator_AssumeRoleFromAwsFederation) String() 
 func (*AdditionalRegistry_Authenticator_AssumeRoleFromAwsFederation) ProtoMessage() {}
 
 func (x *AdditionalRegistry_Authenticator_AssumeRoleFromAwsFederation) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[83]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6568,7 +6666,7 @@ type AdditionalRegistry_Authenticator_GcpWorkloadIdentityFederation struct {
 
 func (x *AdditionalRegistry_Authenticator_GcpWorkloadIdentityFederation) Reset() {
 	*x = AdditionalRegistry_Authenticator_GcpWorkloadIdentityFederation{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[84]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6580,7 +6678,7 @@ func (x *AdditionalRegistry_Authenticator_GcpWorkloadIdentityFederation) String(
 func (*AdditionalRegistry_Authenticator_GcpWorkloadIdentityFederation) ProtoMessage() {}
 
 func (x *AdditionalRegistry_Authenticator_GcpWorkloadIdentityFederation) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[84]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6628,7 +6726,7 @@ type DescribeInstanceResponse_ExperimentalFeatures struct {
 
 func (x *DescribeInstanceResponse_ExperimentalFeatures) Reset() {
 	*x = DescribeInstanceResponse_ExperimentalFeatures{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[85]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6640,7 +6738,7 @@ func (x *DescribeInstanceResponse_ExperimentalFeatures) String() string {
 func (*DescribeInstanceResponse_ExperimentalFeatures) ProtoMessage() {}
 
 func (x *DescribeInstanceResponse_ExperimentalFeatures) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[85]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6677,7 +6775,7 @@ type DescribeInstanceResponse_ShutdownReason struct {
 
 func (x *DescribeInstanceResponse_ShutdownReason) Reset() {
 	*x = DescribeInstanceResponse_ShutdownReason{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[86]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6689,7 +6787,7 @@ func (x *DescribeInstanceResponse_ShutdownReason) String() string {
 func (*DescribeInstanceResponse_ShutdownReason) ProtoMessage() {}
 
 func (x *DescribeInstanceResponse_ShutdownReason) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[86]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6780,7 +6878,7 @@ type ContainerRequest_ExperimentalFeatures struct {
 
 func (x *ContainerRequest_ExperimentalFeatures) Reset() {
 	*x = ContainerRequest_ExperimentalFeatures{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[88]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6792,7 +6890,7 @@ func (x *ContainerRequest_ExperimentalFeatures) String() string {
 func (*ContainerRequest_ExperimentalFeatures) ProtoMessage() {}
 
 func (x *ContainerRequest_ExperimentalFeatures) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[88]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6915,7 +7013,7 @@ type ContainerRequest_SidecarVolume struct {
 
 func (x *ContainerRequest_SidecarVolume) Reset() {
 	*x = ContainerRequest_SidecarVolume{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[89]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6927,7 +7025,7 @@ func (x *ContainerRequest_SidecarVolume) String() string {
 func (*ContainerRequest_SidecarVolume) ProtoMessage() {}
 
 func (x *ContainerRequest_SidecarVolume) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[89]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6975,7 +7073,7 @@ type ContainerRequest_ExperimentalFeatures_HostMount struct {
 
 func (x *ContainerRequest_ExperimentalFeatures_HostMount) Reset() {
 	*x = ContainerRequest_ExperimentalFeatures_HostMount{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[91]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6987,7 +7085,7 @@ func (x *ContainerRequest_ExperimentalFeatures_HostMount) String() string {
 func (*ContainerRequest_ExperimentalFeatures_HostMount) ProtoMessage() {}
 
 func (x *ContainerRequest_ExperimentalFeatures_HostMount) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[91]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7035,7 +7133,7 @@ type ContainerRequest_ExperimentalFeatures_ImagePullCredentials struct {
 
 func (x *ContainerRequest_ExperimentalFeatures_ImagePullCredentials) Reset() {
 	*x = ContainerRequest_ExperimentalFeatures_ImagePullCredentials{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[92]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7047,7 +7145,7 @@ func (x *ContainerRequest_ExperimentalFeatures_ImagePullCredentials) String() st
 func (*ContainerRequest_ExperimentalFeatures_ImagePullCredentials) ProtoMessage() {}
 
 func (x *ContainerRequest_ExperimentalFeatures_ImagePullCredentials) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[92]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7080,7 +7178,7 @@ type ContainerRequest_ExperimentalFeatures_PushEphemeralDiskAsImage struct {
 
 func (x *ContainerRequest_ExperimentalFeatures_PushEphemeralDiskAsImage) Reset() {
 	*x = ContainerRequest_ExperimentalFeatures_PushEphemeralDiskAsImage{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[93]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7092,7 +7190,7 @@ func (x *ContainerRequest_ExperimentalFeatures_PushEphemeralDiskAsImage) String(
 func (*ContainerRequest_ExperimentalFeatures_PushEphemeralDiskAsImage) ProtoMessage() {}
 
 func (x *ContainerRequest_ExperimentalFeatures_PushEphemeralDiskAsImage) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[93]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7127,7 +7225,7 @@ type ContainerRequest_ExperimentalFeatures_SidecarVolume struct {
 
 func (x *ContainerRequest_ExperimentalFeatures_SidecarVolume) Reset() {
 	*x = ContainerRequest_ExperimentalFeatures_SidecarVolume{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[94]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7139,7 +7237,7 @@ func (x *ContainerRequest_ExperimentalFeatures_SidecarVolume) String() string {
 func (*ContainerRequest_ExperimentalFeatures_SidecarVolume) ProtoMessage() {}
 
 func (x *ContainerRequest_ExperimentalFeatures_SidecarVolume) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[94]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7186,7 +7284,7 @@ type ApplicationRequest_ExperimentalFeatures struct {
 
 func (x *ApplicationRequest_ExperimentalFeatures) Reset() {
 	*x = ApplicationRequest_ExperimentalFeatures{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[96]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7198,7 +7296,7 @@ func (x *ApplicationRequest_ExperimentalFeatures) String() string {
 func (*ApplicationRequest_ExperimentalFeatures) ProtoMessage() {}
 
 func (x *ApplicationRequest_ExperimentalFeatures) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[96]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7233,7 +7331,7 @@ type HttpMatchRule_HttpMatch struct {
 
 func (x *HttpMatchRule_HttpMatch) Reset() {
 	*x = HttpMatchRule_HttpMatch{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[98]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7245,7 +7343,7 @@ func (x *HttpMatchRule_HttpMatch) String() string {
 func (*HttpMatchRule_HttpMatch) ProtoMessage() {}
 
 func (x *HttpMatchRule_HttpMatch) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[98]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7258,7 +7356,7 @@ func (x *HttpMatchRule_HttpMatch) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HttpMatchRule_HttpMatch.ProtoReflect.Descriptor instead.
 func (*HttpMatchRule_HttpMatch) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{24, 0}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{26, 0}
 }
 
 func (x *HttpMatchRule_HttpMatch) GetMethod() []string {
@@ -7302,7 +7400,7 @@ type AllocatedContainer_ExportedContainerPort struct {
 
 func (x *AllocatedContainer_ExportedContainerPort) Reset() {
 	*x = AllocatedContainer_ExportedContainerPort{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[99]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7314,7 +7412,7 @@ func (x *AllocatedContainer_ExportedContainerPort) String() string {
 func (*AllocatedContainer_ExportedContainerPort) ProtoMessage() {}
 
 func (x *AllocatedContainer_ExportedContainerPort) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[99]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7327,7 +7425,7 @@ func (x *AllocatedContainer_ExportedContainerPort) ProtoReflect() protoreflect.M
 
 // Deprecated: Use AllocatedContainer_ExportedContainerPort.ProtoReflect.Descriptor instead.
 func (*AllocatedContainer_ExportedContainerPort) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{25, 0}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{27, 0}
 }
 
 func (x *AllocatedContainer_ExportedContainerPort) GetProto() ContainerPort_Proto {
@@ -7392,7 +7490,7 @@ type InstanceExtendedMetadata_SshMetadata struct {
 
 func (x *InstanceExtendedMetadata_SshMetadata) Reset() {
 	*x = InstanceExtendedMetadata_SshMetadata{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[100]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7404,7 +7502,7 @@ func (x *InstanceExtendedMetadata_SshMetadata) String() string {
 func (*InstanceExtendedMetadata_SshMetadata) ProtoMessage() {}
 
 func (x *InstanceExtendedMetadata_SshMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[100]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7417,7 +7515,7 @@ func (x *InstanceExtendedMetadata_SshMetadata) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use InstanceExtendedMetadata_SshMetadata.ProtoReflect.Descriptor instead.
 func (*InstanceExtendedMetadata_SshMetadata) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{26, 0}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{28, 0}
 }
 
 func (x *InstanceExtendedMetadata_SshMetadata) GetSshProxyEndpoint() string {
@@ -7452,7 +7550,7 @@ type InstanceExtendedMetadata_KubernetesInstanceMetadata struct {
 
 func (x *InstanceExtendedMetadata_KubernetesInstanceMetadata) Reset() {
 	*x = InstanceExtendedMetadata_KubernetesInstanceMetadata{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[101]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7464,7 +7562,7 @@ func (x *InstanceExtendedMetadata_KubernetesInstanceMetadata) String() string {
 func (*InstanceExtendedMetadata_KubernetesInstanceMetadata) ProtoMessage() {}
 
 func (x *InstanceExtendedMetadata_KubernetesInstanceMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[101]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7477,7 +7575,7 @@ func (x *InstanceExtendedMetadata_KubernetesInstanceMetadata) ProtoReflect() pro
 
 // Deprecated: Use InstanceExtendedMetadata_KubernetesInstanceMetadata.ProtoReflect.Descriptor instead.
 func (*InstanceExtendedMetadata_KubernetesInstanceMetadata) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{26, 1}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{28, 1}
 }
 
 func (x *InstanceExtendedMetadata_KubernetesInstanceMetadata) GetEndpointAddress() string {
@@ -7533,7 +7631,7 @@ type InstanceExtendedMetadata_AllocatedTlsBackedPort struct {
 
 func (x *InstanceExtendedMetadata_AllocatedTlsBackedPort) Reset() {
 	*x = InstanceExtendedMetadata_AllocatedTlsBackedPort{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[102]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7545,7 +7643,7 @@ func (x *InstanceExtendedMetadata_AllocatedTlsBackedPort) String() string {
 func (*InstanceExtendedMetadata_AllocatedTlsBackedPort) ProtoMessage() {}
 
 func (x *InstanceExtendedMetadata_AllocatedTlsBackedPort) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[102]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7558,7 +7656,7 @@ func (x *InstanceExtendedMetadata_AllocatedTlsBackedPort) ProtoReflect() protore
 
 // Deprecated: Use InstanceExtendedMetadata_AllocatedTlsBackedPort.ProtoReflect.Descriptor instead.
 func (*InstanceExtendedMetadata_AllocatedTlsBackedPort) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{26, 2}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{28, 2}
 }
 
 func (x *InstanceExtendedMetadata_AllocatedTlsBackedPort) GetName() string {
@@ -7625,7 +7723,7 @@ type InstanceMetadata_Service struct {
 
 func (x *InstanceMetadata_Service) Reset() {
 	*x = InstanceMetadata_Service{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[104]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7637,7 +7735,7 @@ func (x *InstanceMetadata_Service) String() string {
 func (*InstanceMetadata_Service) ProtoMessage() {}
 
 func (x *InstanceMetadata_Service) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[104]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7650,7 +7748,7 @@ func (x *InstanceMetadata_Service) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstanceMetadata_Service.ProtoReflect.Descriptor instead.
 func (*InstanceMetadata_Service) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{27, 1}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{29, 1}
 }
 
 func (x *InstanceMetadata_Service) GetName() string {
@@ -7693,7 +7791,7 @@ type InstanceMetadata_HWDeployment struct {
 
 func (x *InstanceMetadata_HWDeployment) Reset() {
 	*x = InstanceMetadata_HWDeployment{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[105]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7705,7 +7803,7 @@ func (x *InstanceMetadata_HWDeployment) String() string {
 func (*InstanceMetadata_HWDeployment) ProtoMessage() {}
 
 func (x *InstanceMetadata_HWDeployment) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[105]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7718,7 +7816,7 @@ func (x *InstanceMetadata_HWDeployment) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstanceMetadata_HWDeployment.ProtoReflect.Descriptor instead.
 func (*InstanceMetadata_HWDeployment) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{27, 2}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{29, 2}
 }
 
 func (x *InstanceMetadata_HWDeployment) GetGeoContinent() string {
@@ -7746,7 +7844,7 @@ type ResourceLimitsError_Resource struct {
 
 func (x *ResourceLimitsError_Resource) Reset() {
 	*x = ResourceLimitsError_Resource{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[106]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7758,7 +7856,7 @@ func (x *ResourceLimitsError_Resource) String() string {
 func (*ResourceLimitsError_Resource) ProtoMessage() {}
 
 func (x *ResourceLimitsError_Resource) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[106]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7771,7 +7869,7 @@ func (x *ResourceLimitsError_Resource) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResourceLimitsError_Resource.ProtoReflect.Descriptor instead.
 func (*ResourceLimitsError_Resource) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{43, 0}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{45, 0}
 }
 
 func (x *ResourceLimitsError_Resource) GetVirtualCpu() int32 {
@@ -7805,7 +7903,7 @@ type UsageLimitsError_Usage struct {
 
 func (x *UsageLimitsError_Usage) Reset() {
 	*x = UsageLimitsError_Usage{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[107]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7817,7 +7915,7 @@ func (x *UsageLimitsError_Usage) String() string {
 func (*UsageLimitsError_Usage) ProtoMessage() {}
 
 func (x *UsageLimitsError_Usage) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[107]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7830,7 +7928,7 @@ func (x *UsageLimitsError_Usage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UsageLimitsError_Usage.ProtoReflect.Descriptor instead.
 func (*UsageLimitsError_Usage) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{44, 0}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{46, 0}
 }
 
 func (x *UsageLimitsError_Usage) GetComputeUnitMinutes() int64 {
@@ -7858,7 +7956,7 @@ type GetNetworkConfigurationResponse_Egress struct {
 
 func (x *GetNetworkConfigurationResponse_Egress) Reset() {
 	*x = GetNetworkConfigurationResponse_Egress{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[108]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7870,7 +7968,7 @@ func (x *GetNetworkConfigurationResponse_Egress) String() string {
 func (*GetNetworkConfigurationResponse_Egress) ProtoMessage() {}
 
 func (x *GetNetworkConfigurationResponse_Egress) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[108]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7883,7 +7981,7 @@ func (x *GetNetworkConfigurationResponse_Egress) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use GetNetworkConfigurationResponse_Egress.ProtoReflect.Descriptor instead.
 func (*GetNetworkConfigurationResponse_Egress) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{48, 0}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{50, 0}
 }
 
 func (x *GetNetworkConfigurationResponse_Egress) GetEgressCidrs() []*GetNetworkConfigurationResponse_CIDR {
@@ -7906,7 +8004,7 @@ type GetNetworkConfigurationResponse_CIDR struct {
 
 func (x *GetNetworkConfigurationResponse_CIDR) Reset() {
 	*x = GetNetworkConfigurationResponse_CIDR{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[109]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7918,7 +8016,7 @@ func (x *GetNetworkConfigurationResponse_CIDR) String() string {
 func (*GetNetworkConfigurationResponse_CIDR) ProtoMessage() {}
 
 func (x *GetNetworkConfigurationResponse_CIDR) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[109]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7931,7 +8029,7 @@ func (x *GetNetworkConfigurationResponse_CIDR) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use GetNetworkConfigurationResponse_CIDR.ProtoReflect.Descriptor instead.
 func (*GetNetworkConfigurationResponse_CIDR) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{48, 1}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{50, 1}
 }
 
 func (x *GetNetworkConfigurationResponse_CIDR) GetKind() GetNetworkConfigurationResponse_CIDR_Kind {
@@ -7969,7 +8067,7 @@ type GetRemoteDesktopConfigResponse_VNCConfig struct {
 
 func (x *GetRemoteDesktopConfigResponse_VNCConfig) Reset() {
 	*x = GetRemoteDesktopConfigResponse_VNCConfig{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[110]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7981,7 +8079,7 @@ func (x *GetRemoteDesktopConfigResponse_VNCConfig) String() string {
 func (*GetRemoteDesktopConfigResponse_VNCConfig) ProtoMessage() {}
 
 func (x *GetRemoteDesktopConfigResponse_VNCConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[110]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7994,7 +8092,7 @@ func (x *GetRemoteDesktopConfigResponse_VNCConfig) ProtoReflect() protoreflect.M
 
 // Deprecated: Use GetRemoteDesktopConfigResponse_VNCConfig.ProtoReflect.Descriptor instead.
 func (*GetRemoteDesktopConfigResponse_VNCConfig) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{54, 0}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{56, 0}
 }
 
 func (x *GetRemoteDesktopConfigResponse_VNCConfig) GetEndpoint() string {
@@ -8032,7 +8130,7 @@ type GetRemoteDesktopConfigResponse_RDPConfig struct {
 
 func (x *GetRemoteDesktopConfigResponse_RDPConfig) Reset() {
 	*x = GetRemoteDesktopConfigResponse_RDPConfig{}
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[111]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8044,7 +8142,7 @@ func (x *GetRemoteDesktopConfigResponse_RDPConfig) String() string {
 func (*GetRemoteDesktopConfigResponse_RDPConfig) ProtoMessage() {}
 
 func (x *GetRemoteDesktopConfigResponse_RDPConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[111]
+	mi := &file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8057,7 +8155,7 @@ func (x *GetRemoteDesktopConfigResponse_RDPConfig) ProtoReflect() protoreflect.M
 
 // Deprecated: Use GetRemoteDesktopConfigResponse_RDPConfig.ProtoReflect.Descriptor instead.
 func (*GetRemoteDesktopConfigResponse_RDPConfig) Descriptor() ([]byte, []int) {
-	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{54, 1}
+	return file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP(), []int{56, 1}
 }
 
 func (x *GetRemoteDesktopConfigResponse_RDPConfig) GetEndpoint() string {
@@ -8355,7 +8453,13 @@ const file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDesc = "" +
 	"\x03JOB\x10\x01\":\n" +
 	"\x17DescribeInstanceRequest\x12\x1f\n" +
 	"\vinstance_id\x18\x01 \x01(\tR\n" +
-	"instanceId\"\xa3\x01\n" +
+	"instanceId\"Z\n" +
+	" GetInstanceKeyCertificateRequest\x12\x15\n" +
+	"\x06key_id\x18\x01 \x01(\tR\x05keyId\x12\x1f\n" +
+	"\vinstance_id\x18\x02 \x01(\tR\n" +
+	"instanceId\"E\n" +
+	"!GetInstanceKeyCertificateResponse\x12 \n" +
+	"\vcertificate\x18\x01 \x01(\tR\vcertificate\"\xa3\x01\n" +
 	"\x13WaitInstanceRequest\x12\x1f\n" +
 	"\vinstance_id\x18\x01 \x01(\tR\n" +
 	"instanceId\x12!\n" +
@@ -8719,7 +8823,7 @@ const file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDesc = "" +
 	"\x1bIngressClientAuthentication\x12-\n" +
 	")INGRESS_CLIENT_AUTHENTICATION_UNSPECIFIED\x10\x00\x12&\n" +
 	"\"INGRESS_CLIENT_AUTHENTICATION_NONE\x10\x01\x12&\n" +
-	"\"INGRESS_CLIENT_AUTHENTICATION_MTLS\x10\x022\xfd\x16\n" +
+	"\"INGRESS_CLIENT_AUTHENTICATION_MTLS\x10\x022\xa0\x18\n" +
 	"\x0eComputeService\x12\x81\x01\n" +
 	"\x0eCreateInstance\x125.namespace.cloud.compute.v1beta.CreateInstanceRequest\x1a8.namespace.cloud.compute.v1beta.DescribeInstanceResponse\x12{\n" +
 	"\fWaitInstance\x123.namespace.cloud.compute.v1beta.WaitInstanceRequest\x1a4.namespace.cloud.compute.v1beta.WaitInstanceResponse0\x01\x12}\n" +
@@ -8727,6 +8831,7 @@ const file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDesc = "" +
 	"\x0eExtendInstance\x125.namespace.cloud.compute.v1beta.ExtendInstanceRequest\x1a6.namespace.cloud.compute.v1beta.ExtendInstanceResponse\x12\x82\x01\n" +
 	"\x0fStartContainers\x126.namespace.cloud.compute.v1beta.StartContainersRequest\x1a7.namespace.cloud.compute.v1beta.StartContainersResponse\x12\x85\x01\n" +
 	"\x10DescribeInstance\x127.namespace.cloud.compute.v1beta.DescribeInstanceRequest\x1a8.namespace.cloud.compute.v1beta.DescribeInstanceResponse\x12\xa0\x01\n" +
+	"\x19GetInstanceKeyCertificate\x12@.namespace.cloud.compute.v1beta.GetInstanceKeyCertificateRequest\x1aA.namespace.cloud.compute.v1beta.GetInstanceKeyCertificateResponse\x12\xa0\x01\n" +
 	"\x19UpdateInstanceAnnotations\x12@.namespace.cloud.compute.v1beta.UpdateInstanceAnnotationsRequest\x1aA.namespace.cloud.compute.v1beta.UpdateInstanceAnnotationsResponse\x12a\n" +
 	"\x0fDestroyInstance\x126.namespace.cloud.compute.v1beta.DestroyInstanceRequest\x1a\x16.google.protobuf.Empty\x12|\n" +
 	"\rListInstances\x124.namespace.cloud.compute.v1beta.ListInstancesRequest\x1a5.namespace.cloud.compute.v1beta.ListInstancesResponse\x12|\n" +
@@ -8758,7 +8863,7 @@ func file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDescGZIP() []byt
 }
 
 var file_proto_namespace_cloud_compute_v1beta_compute_proto_enumTypes = make([]protoimpl.EnumInfo, 16)
-var file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes = make([]protoimpl.MessageInfo, 112)
+var file_proto_namespace_cloud_compute_v1beta_compute_proto_msgTypes = make([]protoimpl.MessageInfo, 114)
 var file_proto_namespace_cloud_compute_v1beta_compute_proto_goTypes = []any{
 	(IngressClientAuthentication)(0),               // 0: namespace.cloud.compute.v1beta.IngressClientAuthentication
 	(CreateInstanceRequest_Feature)(0),             // 1: namespace.cloud.compute.v1beta.CreateInstanceRequest.Feature
@@ -8788,300 +8893,304 @@ var file_proto_namespace_cloud_compute_v1beta_compute_proto_goTypes = []any{
 	(*StartContainersResponse)(nil),                // 25: namespace.cloud.compute.v1beta.StartContainersResponse
 	(*ApplicationRequest)(nil),                     // 26: namespace.cloud.compute.v1beta.ApplicationRequest
 	(*DescribeInstanceRequest)(nil),                // 27: namespace.cloud.compute.v1beta.DescribeInstanceRequest
-	(*WaitInstanceRequest)(nil),                    // 28: namespace.cloud.compute.v1beta.WaitInstanceRequest
-	(*WaitInstanceResponse)(nil),                   // 29: namespace.cloud.compute.v1beta.WaitInstanceResponse
-	(*ExtendInstanceRequest)(nil),                  // 30: namespace.cloud.compute.v1beta.ExtendInstanceRequest
-	(*ExtendInstanceResponse)(nil),                 // 31: namespace.cloud.compute.v1beta.ExtendInstanceResponse
-	(*DestroyInstanceRequest)(nil),                 // 32: namespace.cloud.compute.v1beta.DestroyInstanceRequest
-	(*UpdateInstanceAnnotationsRequest)(nil),       // 33: namespace.cloud.compute.v1beta.UpdateInstanceAnnotationsRequest
-	(*AnnotationOperation)(nil),                    // 34: namespace.cloud.compute.v1beta.AnnotationOperation
-	(*UpdateInstanceAnnotationsResponse)(nil),      // 35: namespace.cloud.compute.v1beta.UpdateInstanceAnnotationsResponse
-	(*ListInstancesRequest)(nil),                   // 36: namespace.cloud.compute.v1beta.ListInstancesRequest
-	(*ListInstancesResponse)(nil),                  // 37: namespace.cloud.compute.v1beta.ListInstancesResponse
-	(*Ingress)(nil),                                // 38: namespace.cloud.compute.v1beta.Ingress
-	(*ContainerPort)(nil),                          // 39: namespace.cloud.compute.v1beta.ContainerPort
-	(*HttpMatchRule)(nil),                          // 40: namespace.cloud.compute.v1beta.HttpMatchRule
-	(*AllocatedContainer)(nil),                     // 41: namespace.cloud.compute.v1beta.AllocatedContainer
-	(*InstanceExtendedMetadata)(nil),               // 42: namespace.cloud.compute.v1beta.InstanceExtendedMetadata
-	(*InstanceMetadata)(nil),                       // 43: namespace.cloud.compute.v1beta.InstanceMetadata
-	(*InstanceShape)(nil),                          // 44: namespace.cloud.compute.v1beta.InstanceShape
-	(*ImageRegistry)(nil),                          // 45: namespace.cloud.compute.v1beta.ImageRegistry
-	(*CreateIngressRequest)(nil),                   // 46: namespace.cloud.compute.v1beta.CreateIngressRequest
-	(*IngressRequest)(nil),                         // 47: namespace.cloud.compute.v1beta.IngressRequest
-	(*CreateIngressResponse)(nil),                  // 48: namespace.cloud.compute.v1beta.CreateIngressResponse
-	(*ListIngressesRequest)(nil),                   // 49: namespace.cloud.compute.v1beta.ListIngressesRequest
-	(*ListIngressesResponse)(nil),                  // 50: namespace.cloud.compute.v1beta.ListIngressesResponse
-	(*DeleteIngressRequest)(nil),                   // 51: namespace.cloud.compute.v1beta.DeleteIngressRequest
-	(*AllocatedIngress)(nil),                       // 52: namespace.cloud.compute.v1beta.AllocatedIngress
-	(*ExportedPortBackend)(nil),                    // 53: namespace.cloud.compute.v1beta.ExportedPortBackend
-	(*GetKubernetesConfigRequest)(nil),             // 54: namespace.cloud.compute.v1beta.GetKubernetesConfigRequest
-	(*GetKubernetesConfigResponse)(nil),            // 55: namespace.cloud.compute.v1beta.GetKubernetesConfigResponse
-	(*VolumeRequest)(nil),                          // 56: namespace.cloud.compute.v1beta.VolumeRequest
-	(*GetInstanceMetricsRequest)(nil),              // 57: namespace.cloud.compute.v1beta.GetInstanceMetricsRequest
-	(*GetInstanceMetricsResponse)(nil),             // 58: namespace.cloud.compute.v1beta.GetInstanceMetricsResponse
-	(*ResourceLimitsError)(nil),                    // 59: namespace.cloud.compute.v1beta.ResourceLimitsError
-	(*UsageLimitsError)(nil),                       // 60: namespace.cloud.compute.v1beta.UsageLimitsError
-	(*PlatformNotAllowedError)(nil),                // 61: namespace.cloud.compute.v1beta.PlatformNotAllowedError
-	(*NoEligibleRegionError)(nil),                  // 62: namespace.cloud.compute.v1beta.NoEligibleRegionError
-	(*GetNetworkConfigurationRequest)(nil),         // 63: namespace.cloud.compute.v1beta.GetNetworkConfigurationRequest
-	(*GetNetworkConfigurationResponse)(nil),        // 64: namespace.cloud.compute.v1beta.GetNetworkConfigurationResponse
-	(*GetSSHConfigRequest)(nil),                    // 65: namespace.cloud.compute.v1beta.GetSSHConfigRequest
-	(*GetSSHConfigResponse)(nil),                   // 66: namespace.cloud.compute.v1beta.GetSSHConfigResponse
-	(*GetVNCConfigRequest)(nil),                    // 67: namespace.cloud.compute.v1beta.GetVNCConfigRequest
-	(*GetVNCConfigResponse)(nil),                   // 68: namespace.cloud.compute.v1beta.GetVNCConfigResponse
-	(*GetRemoteDesktopConfigRequest)(nil),          // 69: namespace.cloud.compute.v1beta.GetRemoteDesktopConfigRequest
-	(*GetRemoteDesktopConfigResponse)(nil),         // 70: namespace.cloud.compute.v1beta.GetRemoteDesktopConfigResponse
-	(*ReleaseUniqueTagRequest)(nil),                // 71: namespace.cloud.compute.v1beta.ReleaseUniqueTagRequest
-	(*ReleaseUniqueTagResponse)(nil),               // 72: namespace.cloud.compute.v1beta.ReleaseUniqueTagResponse
-	(*OptimizeImageRequest)(nil),                   // 73: namespace.cloud.compute.v1beta.OptimizeImageRequest
-	(*WaitOptimizeImageRequest)(nil),               // 74: namespace.cloud.compute.v1beta.WaitOptimizeImageRequest
-	(*OptimizeImageProgress)(nil),                  // 75: namespace.cloud.compute.v1beta.OptimizeImageProgress
-	(*InstanceEventMetadata)(nil),                  // 76: namespace.cloud.compute.v1beta.InstanceEventMetadata
-	(*ListInstanceNotificationsRequest)(nil),       // 77: namespace.cloud.compute.v1beta.ListInstanceNotificationsRequest
-	(*ListInstanceNotificationsResponse)(nil),      // 78: namespace.cloud.compute.v1beta.ListInstanceNotificationsResponse
-	nil, // 79: namespace.cloud.compute.v1beta.CreateInstanceRequest.AnnotationsEntry
-	nil, // 80: namespace.cloud.compute.v1beta.CreateInstanceRequest.AdditionalRegistriesEntry
-	(*CreateInstanceRequest_NetworkPolicy)(nil),        // 81: namespace.cloud.compute.v1beta.CreateInstanceRequest.NetworkPolicy
-	(*CreateInstanceRequest_ExperimentalFeatures)(nil), // 82: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures
-	(*CreateInstanceRequest_FeatureConfiguration)(nil), // 83: namespace.cloud.compute.v1beta.CreateInstanceRequest.FeatureConfiguration
-	nil, // 84: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.ExportedUnixSocketsEntry
-	nil, // 85: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.InternalEntry
-	(*CreateInstanceRequest_ExperimentalFeatures_Disk)(nil),                  // 86: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.Disk
-	(*CreateInstanceRequest_ExperimentalFeatures_ContainerdShim)(nil),        // 87: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.ContainerdShim
-	(*CreateInstanceRequest_ExperimentalFeatures_TlsBackedPort)(nil),         // 88: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.TlsBackedPort
-	(*CreateInstanceRequest_ExperimentalFeatures_PrewarmContainerImage)(nil), // 89: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.PrewarmContainerImage
-	(*CreateInstanceRequest_ExperimentalFeatures_DirectoryRequest)(nil),      // 90: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.DirectoryRequest
-	(*CreateInstanceRequest_ExperimentalFeatures_ContainerCache)(nil),        // 91: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.ContainerCache
-	(*CreateInstanceRequest_ExperimentalFeatures_Hook)(nil),                  // 92: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.Hook
-	(*CreateInstanceRequest_ExperimentalFeatures_PrometheusMetricsSink)(nil), // 93: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.PrometheusMetricsSink
-	(*CreateInstanceRequest_ExperimentalFeatures_Hook_Command)(nil),          // 94: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.Hook.Command
-	nil,                                      // 95: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.Hook.Command.EnvironmentEntry
-	(*AdditionalRegistry_Authenticator)(nil), // 96: namespace.cloud.compute.v1beta.AdditionalRegistry.Authenticator
-	(*AdditionalRegistry_Authenticator_Basic)(nil),                         // 97: namespace.cloud.compute.v1beta.AdditionalRegistry.Authenticator.Basic
-	(*AdditionalRegistry_Authenticator_OpenIDFederation)(nil),              // 98: namespace.cloud.compute.v1beta.AdditionalRegistry.Authenticator.OpenIDFederation
-	(*AdditionalRegistry_Authenticator_AssumeRoleFromAwsFederation)(nil),   // 99: namespace.cloud.compute.v1beta.AdditionalRegistry.Authenticator.AssumeRoleFromAwsFederation
-	(*AdditionalRegistry_Authenticator_GcpWorkloadIdentityFederation)(nil), // 100: namespace.cloud.compute.v1beta.AdditionalRegistry.Authenticator.GcpWorkloadIdentityFederation
-	(*DescribeInstanceResponse_ExperimentalFeatures)(nil),                  // 101: namespace.cloud.compute.v1beta.DescribeInstanceResponse.ExperimentalFeatures
-	(*DescribeInstanceResponse_ShutdownReason)(nil),                        // 102: namespace.cloud.compute.v1beta.DescribeInstanceResponse.ShutdownReason
-	nil, // 103: namespace.cloud.compute.v1beta.ContainerRequest.EnvironmentEntry
-	(*ContainerRequest_ExperimentalFeatures)(nil), // 104: namespace.cloud.compute.v1beta.ContainerRequest.ExperimentalFeatures
-	(*ContainerRequest_SidecarVolume)(nil),        // 105: namespace.cloud.compute.v1beta.ContainerRequest.SidecarVolume
-	nil,                                           // 106: namespace.cloud.compute.v1beta.ContainerRequest.ExperimentalFeatures.ExportedUnixSocketsEntry
-	(*ContainerRequest_ExperimentalFeatures_HostMount)(nil),                // 107: namespace.cloud.compute.v1beta.ContainerRequest.ExperimentalFeatures.HostMount
-	(*ContainerRequest_ExperimentalFeatures_ImagePullCredentials)(nil),     // 108: namespace.cloud.compute.v1beta.ContainerRequest.ExperimentalFeatures.ImagePullCredentials
-	(*ContainerRequest_ExperimentalFeatures_PushEphemeralDiskAsImage)(nil), // 109: namespace.cloud.compute.v1beta.ContainerRequest.ExperimentalFeatures.PushEphemeralDiskAsImage
-	(*ContainerRequest_ExperimentalFeatures_SidecarVolume)(nil),            // 110: namespace.cloud.compute.v1beta.ContainerRequest.ExperimentalFeatures.SidecarVolume
-	nil, // 111: namespace.cloud.compute.v1beta.ApplicationRequest.EnvironmentEntry
-	(*ApplicationRequest_ExperimentalFeatures)(nil), // 112: namespace.cloud.compute.v1beta.ApplicationRequest.ExperimentalFeatures
-	nil,                             // 113: namespace.cloud.compute.v1beta.UpdateInstanceAnnotationsResponse.AnnotationsEntry
-	(*HttpMatchRule_HttpMatch)(nil), // 114: namespace.cloud.compute.v1beta.HttpMatchRule.HttpMatch
-	(*AllocatedContainer_ExportedContainerPort)(nil),            // 115: namespace.cloud.compute.v1beta.AllocatedContainer.ExportedContainerPort
-	(*InstanceExtendedMetadata_SshMetadata)(nil),                // 116: namespace.cloud.compute.v1beta.InstanceExtendedMetadata.SshMetadata
-	(*InstanceExtendedMetadata_KubernetesInstanceMetadata)(nil), // 117: namespace.cloud.compute.v1beta.InstanceExtendedMetadata.KubernetesInstanceMetadata
-	(*InstanceExtendedMetadata_AllocatedTlsBackedPort)(nil),     // 118: namespace.cloud.compute.v1beta.InstanceExtendedMetadata.AllocatedTlsBackedPort
-	nil,                                              // 119: namespace.cloud.compute.v1beta.InstanceMetadata.AnnotationsEntry
-	(*InstanceMetadata_Service)(nil),                 // 120: namespace.cloud.compute.v1beta.InstanceMetadata.Service
-	(*InstanceMetadata_HWDeployment)(nil),            // 121: namespace.cloud.compute.v1beta.InstanceMetadata.HWDeployment
-	(*ResourceLimitsError_Resource)(nil),             // 122: namespace.cloud.compute.v1beta.ResourceLimitsError.Resource
-	(*UsageLimitsError_Usage)(nil),                   // 123: namespace.cloud.compute.v1beta.UsageLimitsError.Usage
-	(*GetNetworkConfigurationResponse_Egress)(nil),   // 124: namespace.cloud.compute.v1beta.GetNetworkConfigurationResponse.Egress
-	(*GetNetworkConfigurationResponse_CIDR)(nil),     // 125: namespace.cloud.compute.v1beta.GetNetworkConfigurationResponse.CIDR
-	(*GetRemoteDesktopConfigResponse_VNCConfig)(nil), // 126: namespace.cloud.compute.v1beta.GetRemoteDesktopConfigResponse.VNCConfig
-	(*GetRemoteDesktopConfigResponse_RDPConfig)(nil), // 127: namespace.cloud.compute.v1beta.GetRemoteDesktopConfigResponse.RDPConfig
-	(*stdlib.Label)(nil),                             // 128: namespace.stdlib.Label
-	(*timestamppb.Timestamp)(nil),                    // 129: google.protobuf.Timestamp
-	(*stdlib.HttpCallbackEndpoint)(nil),              // 130: namespace.stdlib.HttpCallbackEndpoint
-	(*v1beta.Permission)(nil),                        // 131: namespace.cloud.iam.v1beta.Permission
-	(*durationpb.Duration)(nil),                      // 132: google.protobuf.Duration
-	(*stdlib.LabelFilterEntry)(nil),                  // 133: namespace.stdlib.LabelFilterEntry
-	(*stdlib.TimeSeries)(nil),                        // 134: namespace.stdlib.TimeSeries
-	(*stdlib.StringMatcher)(nil),                     // 135: namespace.stdlib.StringMatcher
-	(*v1beta1.EgressPolicySpec)(nil),                 // 136: namespace.cloud.network.v1beta.EgressPolicySpec
-	(*emptypb.Empty)(nil),                            // 137: google.protobuf.Empty
+	(*GetInstanceKeyCertificateRequest)(nil),       // 28: namespace.cloud.compute.v1beta.GetInstanceKeyCertificateRequest
+	(*GetInstanceKeyCertificateResponse)(nil),      // 29: namespace.cloud.compute.v1beta.GetInstanceKeyCertificateResponse
+	(*WaitInstanceRequest)(nil),                    // 30: namespace.cloud.compute.v1beta.WaitInstanceRequest
+	(*WaitInstanceResponse)(nil),                   // 31: namespace.cloud.compute.v1beta.WaitInstanceResponse
+	(*ExtendInstanceRequest)(nil),                  // 32: namespace.cloud.compute.v1beta.ExtendInstanceRequest
+	(*ExtendInstanceResponse)(nil),                 // 33: namespace.cloud.compute.v1beta.ExtendInstanceResponse
+	(*DestroyInstanceRequest)(nil),                 // 34: namespace.cloud.compute.v1beta.DestroyInstanceRequest
+	(*UpdateInstanceAnnotationsRequest)(nil),       // 35: namespace.cloud.compute.v1beta.UpdateInstanceAnnotationsRequest
+	(*AnnotationOperation)(nil),                    // 36: namespace.cloud.compute.v1beta.AnnotationOperation
+	(*UpdateInstanceAnnotationsResponse)(nil),      // 37: namespace.cloud.compute.v1beta.UpdateInstanceAnnotationsResponse
+	(*ListInstancesRequest)(nil),                   // 38: namespace.cloud.compute.v1beta.ListInstancesRequest
+	(*ListInstancesResponse)(nil),                  // 39: namespace.cloud.compute.v1beta.ListInstancesResponse
+	(*Ingress)(nil),                                // 40: namespace.cloud.compute.v1beta.Ingress
+	(*ContainerPort)(nil),                          // 41: namespace.cloud.compute.v1beta.ContainerPort
+	(*HttpMatchRule)(nil),                          // 42: namespace.cloud.compute.v1beta.HttpMatchRule
+	(*AllocatedContainer)(nil),                     // 43: namespace.cloud.compute.v1beta.AllocatedContainer
+	(*InstanceExtendedMetadata)(nil),               // 44: namespace.cloud.compute.v1beta.InstanceExtendedMetadata
+	(*InstanceMetadata)(nil),                       // 45: namespace.cloud.compute.v1beta.InstanceMetadata
+	(*InstanceShape)(nil),                          // 46: namespace.cloud.compute.v1beta.InstanceShape
+	(*ImageRegistry)(nil),                          // 47: namespace.cloud.compute.v1beta.ImageRegistry
+	(*CreateIngressRequest)(nil),                   // 48: namespace.cloud.compute.v1beta.CreateIngressRequest
+	(*IngressRequest)(nil),                         // 49: namespace.cloud.compute.v1beta.IngressRequest
+	(*CreateIngressResponse)(nil),                  // 50: namespace.cloud.compute.v1beta.CreateIngressResponse
+	(*ListIngressesRequest)(nil),                   // 51: namespace.cloud.compute.v1beta.ListIngressesRequest
+	(*ListIngressesResponse)(nil),                  // 52: namespace.cloud.compute.v1beta.ListIngressesResponse
+	(*DeleteIngressRequest)(nil),                   // 53: namespace.cloud.compute.v1beta.DeleteIngressRequest
+	(*AllocatedIngress)(nil),                       // 54: namespace.cloud.compute.v1beta.AllocatedIngress
+	(*ExportedPortBackend)(nil),                    // 55: namespace.cloud.compute.v1beta.ExportedPortBackend
+	(*GetKubernetesConfigRequest)(nil),             // 56: namespace.cloud.compute.v1beta.GetKubernetesConfigRequest
+	(*GetKubernetesConfigResponse)(nil),            // 57: namespace.cloud.compute.v1beta.GetKubernetesConfigResponse
+	(*VolumeRequest)(nil),                          // 58: namespace.cloud.compute.v1beta.VolumeRequest
+	(*GetInstanceMetricsRequest)(nil),              // 59: namespace.cloud.compute.v1beta.GetInstanceMetricsRequest
+	(*GetInstanceMetricsResponse)(nil),             // 60: namespace.cloud.compute.v1beta.GetInstanceMetricsResponse
+	(*ResourceLimitsError)(nil),                    // 61: namespace.cloud.compute.v1beta.ResourceLimitsError
+	(*UsageLimitsError)(nil),                       // 62: namespace.cloud.compute.v1beta.UsageLimitsError
+	(*PlatformNotAllowedError)(nil),                // 63: namespace.cloud.compute.v1beta.PlatformNotAllowedError
+	(*NoEligibleRegionError)(nil),                  // 64: namespace.cloud.compute.v1beta.NoEligibleRegionError
+	(*GetNetworkConfigurationRequest)(nil),         // 65: namespace.cloud.compute.v1beta.GetNetworkConfigurationRequest
+	(*GetNetworkConfigurationResponse)(nil),        // 66: namespace.cloud.compute.v1beta.GetNetworkConfigurationResponse
+	(*GetSSHConfigRequest)(nil),                    // 67: namespace.cloud.compute.v1beta.GetSSHConfigRequest
+	(*GetSSHConfigResponse)(nil),                   // 68: namespace.cloud.compute.v1beta.GetSSHConfigResponse
+	(*GetVNCConfigRequest)(nil),                    // 69: namespace.cloud.compute.v1beta.GetVNCConfigRequest
+	(*GetVNCConfigResponse)(nil),                   // 70: namespace.cloud.compute.v1beta.GetVNCConfigResponse
+	(*GetRemoteDesktopConfigRequest)(nil),          // 71: namespace.cloud.compute.v1beta.GetRemoteDesktopConfigRequest
+	(*GetRemoteDesktopConfigResponse)(nil),         // 72: namespace.cloud.compute.v1beta.GetRemoteDesktopConfigResponse
+	(*ReleaseUniqueTagRequest)(nil),                // 73: namespace.cloud.compute.v1beta.ReleaseUniqueTagRequest
+	(*ReleaseUniqueTagResponse)(nil),               // 74: namespace.cloud.compute.v1beta.ReleaseUniqueTagResponse
+	(*OptimizeImageRequest)(nil),                   // 75: namespace.cloud.compute.v1beta.OptimizeImageRequest
+	(*WaitOptimizeImageRequest)(nil),               // 76: namespace.cloud.compute.v1beta.WaitOptimizeImageRequest
+	(*OptimizeImageProgress)(nil),                  // 77: namespace.cloud.compute.v1beta.OptimizeImageProgress
+	(*InstanceEventMetadata)(nil),                  // 78: namespace.cloud.compute.v1beta.InstanceEventMetadata
+	(*ListInstanceNotificationsRequest)(nil),       // 79: namespace.cloud.compute.v1beta.ListInstanceNotificationsRequest
+	(*ListInstanceNotificationsResponse)(nil),      // 80: namespace.cloud.compute.v1beta.ListInstanceNotificationsResponse
+	nil, // 81: namespace.cloud.compute.v1beta.CreateInstanceRequest.AnnotationsEntry
+	nil, // 82: namespace.cloud.compute.v1beta.CreateInstanceRequest.AdditionalRegistriesEntry
+	(*CreateInstanceRequest_NetworkPolicy)(nil),        // 83: namespace.cloud.compute.v1beta.CreateInstanceRequest.NetworkPolicy
+	(*CreateInstanceRequest_ExperimentalFeatures)(nil), // 84: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures
+	(*CreateInstanceRequest_FeatureConfiguration)(nil), // 85: namespace.cloud.compute.v1beta.CreateInstanceRequest.FeatureConfiguration
+	nil, // 86: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.ExportedUnixSocketsEntry
+	nil, // 87: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.InternalEntry
+	(*CreateInstanceRequest_ExperimentalFeatures_Disk)(nil),                  // 88: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.Disk
+	(*CreateInstanceRequest_ExperimentalFeatures_ContainerdShim)(nil),        // 89: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.ContainerdShim
+	(*CreateInstanceRequest_ExperimentalFeatures_TlsBackedPort)(nil),         // 90: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.TlsBackedPort
+	(*CreateInstanceRequest_ExperimentalFeatures_PrewarmContainerImage)(nil), // 91: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.PrewarmContainerImage
+	(*CreateInstanceRequest_ExperimentalFeatures_DirectoryRequest)(nil),      // 92: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.DirectoryRequest
+	(*CreateInstanceRequest_ExperimentalFeatures_ContainerCache)(nil),        // 93: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.ContainerCache
+	(*CreateInstanceRequest_ExperimentalFeatures_Hook)(nil),                  // 94: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.Hook
+	(*CreateInstanceRequest_ExperimentalFeatures_PrometheusMetricsSink)(nil), // 95: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.PrometheusMetricsSink
+	(*CreateInstanceRequest_ExperimentalFeatures_Hook_Command)(nil),          // 96: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.Hook.Command
+	nil,                                      // 97: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.Hook.Command.EnvironmentEntry
+	(*AdditionalRegistry_Authenticator)(nil), // 98: namespace.cloud.compute.v1beta.AdditionalRegistry.Authenticator
+	(*AdditionalRegistry_Authenticator_Basic)(nil),                         // 99: namespace.cloud.compute.v1beta.AdditionalRegistry.Authenticator.Basic
+	(*AdditionalRegistry_Authenticator_OpenIDFederation)(nil),              // 100: namespace.cloud.compute.v1beta.AdditionalRegistry.Authenticator.OpenIDFederation
+	(*AdditionalRegistry_Authenticator_AssumeRoleFromAwsFederation)(nil),   // 101: namespace.cloud.compute.v1beta.AdditionalRegistry.Authenticator.AssumeRoleFromAwsFederation
+	(*AdditionalRegistry_Authenticator_GcpWorkloadIdentityFederation)(nil), // 102: namespace.cloud.compute.v1beta.AdditionalRegistry.Authenticator.GcpWorkloadIdentityFederation
+	(*DescribeInstanceResponse_ExperimentalFeatures)(nil),                  // 103: namespace.cloud.compute.v1beta.DescribeInstanceResponse.ExperimentalFeatures
+	(*DescribeInstanceResponse_ShutdownReason)(nil),                        // 104: namespace.cloud.compute.v1beta.DescribeInstanceResponse.ShutdownReason
+	nil, // 105: namespace.cloud.compute.v1beta.ContainerRequest.EnvironmentEntry
+	(*ContainerRequest_ExperimentalFeatures)(nil), // 106: namespace.cloud.compute.v1beta.ContainerRequest.ExperimentalFeatures
+	(*ContainerRequest_SidecarVolume)(nil),        // 107: namespace.cloud.compute.v1beta.ContainerRequest.SidecarVolume
+	nil,                                           // 108: namespace.cloud.compute.v1beta.ContainerRequest.ExperimentalFeatures.ExportedUnixSocketsEntry
+	(*ContainerRequest_ExperimentalFeatures_HostMount)(nil),                // 109: namespace.cloud.compute.v1beta.ContainerRequest.ExperimentalFeatures.HostMount
+	(*ContainerRequest_ExperimentalFeatures_ImagePullCredentials)(nil),     // 110: namespace.cloud.compute.v1beta.ContainerRequest.ExperimentalFeatures.ImagePullCredentials
+	(*ContainerRequest_ExperimentalFeatures_PushEphemeralDiskAsImage)(nil), // 111: namespace.cloud.compute.v1beta.ContainerRequest.ExperimentalFeatures.PushEphemeralDiskAsImage
+	(*ContainerRequest_ExperimentalFeatures_SidecarVolume)(nil),            // 112: namespace.cloud.compute.v1beta.ContainerRequest.ExperimentalFeatures.SidecarVolume
+	nil, // 113: namespace.cloud.compute.v1beta.ApplicationRequest.EnvironmentEntry
+	(*ApplicationRequest_ExperimentalFeatures)(nil), // 114: namespace.cloud.compute.v1beta.ApplicationRequest.ExperimentalFeatures
+	nil,                             // 115: namespace.cloud.compute.v1beta.UpdateInstanceAnnotationsResponse.AnnotationsEntry
+	(*HttpMatchRule_HttpMatch)(nil), // 116: namespace.cloud.compute.v1beta.HttpMatchRule.HttpMatch
+	(*AllocatedContainer_ExportedContainerPort)(nil),            // 117: namespace.cloud.compute.v1beta.AllocatedContainer.ExportedContainerPort
+	(*InstanceExtendedMetadata_SshMetadata)(nil),                // 118: namespace.cloud.compute.v1beta.InstanceExtendedMetadata.SshMetadata
+	(*InstanceExtendedMetadata_KubernetesInstanceMetadata)(nil), // 119: namespace.cloud.compute.v1beta.InstanceExtendedMetadata.KubernetesInstanceMetadata
+	(*InstanceExtendedMetadata_AllocatedTlsBackedPort)(nil),     // 120: namespace.cloud.compute.v1beta.InstanceExtendedMetadata.AllocatedTlsBackedPort
+	nil,                                              // 121: namespace.cloud.compute.v1beta.InstanceMetadata.AnnotationsEntry
+	(*InstanceMetadata_Service)(nil),                 // 122: namespace.cloud.compute.v1beta.InstanceMetadata.Service
+	(*InstanceMetadata_HWDeployment)(nil),            // 123: namespace.cloud.compute.v1beta.InstanceMetadata.HWDeployment
+	(*ResourceLimitsError_Resource)(nil),             // 124: namespace.cloud.compute.v1beta.ResourceLimitsError.Resource
+	(*UsageLimitsError_Usage)(nil),                   // 125: namespace.cloud.compute.v1beta.UsageLimitsError.Usage
+	(*GetNetworkConfigurationResponse_Egress)(nil),   // 126: namespace.cloud.compute.v1beta.GetNetworkConfigurationResponse.Egress
+	(*GetNetworkConfigurationResponse_CIDR)(nil),     // 127: namespace.cloud.compute.v1beta.GetNetworkConfigurationResponse.CIDR
+	(*GetRemoteDesktopConfigResponse_VNCConfig)(nil), // 128: namespace.cloud.compute.v1beta.GetRemoteDesktopConfigResponse.VNCConfig
+	(*GetRemoteDesktopConfigResponse_RDPConfig)(nil), // 129: namespace.cloud.compute.v1beta.GetRemoteDesktopConfigResponse.RDPConfig
+	(*stdlib.Label)(nil),                             // 130: namespace.stdlib.Label
+	(*timestamppb.Timestamp)(nil),                    // 131: google.protobuf.Timestamp
+	(*stdlib.HttpCallbackEndpoint)(nil),              // 132: namespace.stdlib.HttpCallbackEndpoint
+	(*v1beta.Permission)(nil),                        // 133: namespace.cloud.iam.v1beta.Permission
+	(*durationpb.Duration)(nil),                      // 134: google.protobuf.Duration
+	(*stdlib.LabelFilterEntry)(nil),                  // 135: namespace.stdlib.LabelFilterEntry
+	(*stdlib.TimeSeries)(nil),                        // 136: namespace.stdlib.TimeSeries
+	(*stdlib.StringMatcher)(nil),                     // 137: namespace.stdlib.StringMatcher
+	(*v1beta1.EgressPolicySpec)(nil),                 // 138: namespace.cloud.network.v1beta.EgressPolicySpec
+	(*emptypb.Empty)(nil),                            // 139: google.protobuf.Empty
 }
 var file_proto_namespace_cloud_compute_v1beta_compute_proto_depIdxs = []int32{
-	44,  // 0: namespace.cloud.compute.v1beta.CreateInstanceRequest.shape:type_name -> namespace.cloud.compute.v1beta.InstanceShape
+	46,  // 0: namespace.cloud.compute.v1beta.CreateInstanceRequest.shape:type_name -> namespace.cloud.compute.v1beta.InstanceShape
 	1,   // 1: namespace.cloud.compute.v1beta.CreateInstanceRequest.features:type_name -> namespace.cloud.compute.v1beta.CreateInstanceRequest.Feature
-	83,  // 2: namespace.cloud.compute.v1beta.CreateInstanceRequest.feature_configuration:type_name -> namespace.cloud.compute.v1beta.CreateInstanceRequest.FeatureConfiguration
-	128, // 3: namespace.cloud.compute.v1beta.CreateInstanceRequest.labels:type_name -> namespace.stdlib.Label
-	79,  // 4: namespace.cloud.compute.v1beta.CreateInstanceRequest.annotations:type_name -> namespace.cloud.compute.v1beta.CreateInstanceRequest.AnnotationsEntry
-	129, // 5: namespace.cloud.compute.v1beta.CreateInstanceRequest.deadline:type_name -> google.protobuf.Timestamp
+	85,  // 2: namespace.cloud.compute.v1beta.CreateInstanceRequest.feature_configuration:type_name -> namespace.cloud.compute.v1beta.CreateInstanceRequest.FeatureConfiguration
+	130, // 3: namespace.cloud.compute.v1beta.CreateInstanceRequest.labels:type_name -> namespace.stdlib.Label
+	81,  // 4: namespace.cloud.compute.v1beta.CreateInstanceRequest.annotations:type_name -> namespace.cloud.compute.v1beta.CreateInstanceRequest.AnnotationsEntry
+	131, // 5: namespace.cloud.compute.v1beta.CreateInstanceRequest.deadline:type_name -> google.protobuf.Timestamp
 	22,  // 6: namespace.cloud.compute.v1beta.CreateInstanceRequest.containers:type_name -> namespace.cloud.compute.v1beta.ContainerRequest
-	38,  // 7: namespace.cloud.compute.v1beta.CreateInstanceRequest.ingresses:type_name -> namespace.cloud.compute.v1beta.Ingress
+	40,  // 7: namespace.cloud.compute.v1beta.CreateInstanceRequest.ingresses:type_name -> namespace.cloud.compute.v1beta.Ingress
 	26,  // 8: namespace.cloud.compute.v1beta.CreateInstanceRequest.applications:type_name -> namespace.cloud.compute.v1beta.ApplicationRequest
-	82,  // 9: namespace.cloud.compute.v1beta.CreateInstanceRequest.experimental:type_name -> namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures
-	56,  // 10: namespace.cloud.compute.v1beta.CreateInstanceRequest.volumes:type_name -> namespace.cloud.compute.v1beta.VolumeRequest
+	84,  // 9: namespace.cloud.compute.v1beta.CreateInstanceRequest.experimental:type_name -> namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures
+	58,  // 10: namespace.cloud.compute.v1beta.CreateInstanceRequest.volumes:type_name -> namespace.cloud.compute.v1beta.VolumeRequest
 	19,  // 11: namespace.cloud.compute.v1beta.CreateInstanceRequest.container_cache:type_name -> namespace.cloud.compute.v1beta.ContainerCache
-	130, // 12: namespace.cloud.compute.v1beta.CreateInstanceRequest.http_event_callback:type_name -> namespace.stdlib.HttpCallbackEndpoint
-	80,  // 13: namespace.cloud.compute.v1beta.CreateInstanceRequest.additional_registries:type_name -> namespace.cloud.compute.v1beta.CreateInstanceRequest.AdditionalRegistriesEntry
-	131, // 14: namespace.cloud.compute.v1beta.CreateInstanceRequest.workload_permissions:type_name -> namespace.cloud.iam.v1beta.Permission
-	81,  // 15: namespace.cloud.compute.v1beta.CreateInstanceRequest.network_policy:type_name -> namespace.cloud.compute.v1beta.CreateInstanceRequest.NetworkPolicy
-	96,  // 16: namespace.cloud.compute.v1beta.AdditionalRegistry.authentication:type_name -> namespace.cloud.compute.v1beta.AdditionalRegistry.Authenticator
-	43,  // 17: namespace.cloud.compute.v1beta.DescribeInstanceResponse.metadata:type_name -> namespace.cloud.compute.v1beta.InstanceMetadata
-	42,  // 18: namespace.cloud.compute.v1beta.DescribeInstanceResponse.extended_metadata:type_name -> namespace.cloud.compute.v1beta.InstanceExtendedMetadata
-	45,  // 19: namespace.cloud.compute.v1beta.DescribeInstanceResponse.registry:type_name -> namespace.cloud.compute.v1beta.ImageRegistry
-	41,  // 20: namespace.cloud.compute.v1beta.DescribeInstanceResponse.containers:type_name -> namespace.cloud.compute.v1beta.AllocatedContainer
-	101, // 21: namespace.cloud.compute.v1beta.DescribeInstanceResponse.experimental:type_name -> namespace.cloud.compute.v1beta.DescribeInstanceResponse.ExperimentalFeatures
+	132, // 12: namespace.cloud.compute.v1beta.CreateInstanceRequest.http_event_callback:type_name -> namespace.stdlib.HttpCallbackEndpoint
+	82,  // 13: namespace.cloud.compute.v1beta.CreateInstanceRequest.additional_registries:type_name -> namespace.cloud.compute.v1beta.CreateInstanceRequest.AdditionalRegistriesEntry
+	133, // 14: namespace.cloud.compute.v1beta.CreateInstanceRequest.workload_permissions:type_name -> namespace.cloud.iam.v1beta.Permission
+	83,  // 15: namespace.cloud.compute.v1beta.CreateInstanceRequest.network_policy:type_name -> namespace.cloud.compute.v1beta.CreateInstanceRequest.NetworkPolicy
+	98,  // 16: namespace.cloud.compute.v1beta.AdditionalRegistry.authentication:type_name -> namespace.cloud.compute.v1beta.AdditionalRegistry.Authenticator
+	45,  // 17: namespace.cloud.compute.v1beta.DescribeInstanceResponse.metadata:type_name -> namespace.cloud.compute.v1beta.InstanceMetadata
+	44,  // 18: namespace.cloud.compute.v1beta.DescribeInstanceResponse.extended_metadata:type_name -> namespace.cloud.compute.v1beta.InstanceExtendedMetadata
+	47,  // 19: namespace.cloud.compute.v1beta.DescribeInstanceResponse.registry:type_name -> namespace.cloud.compute.v1beta.ImageRegistry
+	43,  // 20: namespace.cloud.compute.v1beta.DescribeInstanceResponse.containers:type_name -> namespace.cloud.compute.v1beta.AllocatedContainer
+	103, // 21: namespace.cloud.compute.v1beta.DescribeInstanceResponse.experimental:type_name -> namespace.cloud.compute.v1beta.DescribeInstanceResponse.ExperimentalFeatures
 	20,  // 22: namespace.cloud.compute.v1beta.DescribeInstanceResponse.attachments:type_name -> namespace.cloud.compute.v1beta.Attachment
 	19,  // 23: namespace.cloud.compute.v1beta.DescribeInstanceResponse.container_cache:type_name -> namespace.cloud.compute.v1beta.ContainerCache
-	102, // 24: namespace.cloud.compute.v1beta.DescribeInstanceResponse.shutdown_reasons:type_name -> namespace.cloud.compute.v1beta.DescribeInstanceResponse.ShutdownReason
-	131, // 25: namespace.cloud.compute.v1beta.DescribeInstanceResponse.workload_permissions:type_name -> namespace.cloud.iam.v1beta.Permission
+	104, // 24: namespace.cloud.compute.v1beta.DescribeInstanceResponse.shutdown_reasons:type_name -> namespace.cloud.compute.v1beta.DescribeInstanceResponse.ShutdownReason
+	133, // 25: namespace.cloud.compute.v1beta.DescribeInstanceResponse.workload_permissions:type_name -> namespace.cloud.iam.v1beta.Permission
 	22,  // 26: namespace.cloud.compute.v1beta.StartContainersRequest.containers:type_name -> namespace.cloud.compute.v1beta.ContainerRequest
-	103, // 27: namespace.cloud.compute.v1beta.ContainerRequest.environment:type_name -> namespace.cloud.compute.v1beta.ContainerRequest.EnvironmentEntry
+	105, // 27: namespace.cloud.compute.v1beta.ContainerRequest.environment:type_name -> namespace.cloud.compute.v1beta.ContainerRequest.EnvironmentEntry
 	23,  // 28: namespace.cloud.compute.v1beta.ContainerRequest.env_vars:type_name -> namespace.cloud.compute.v1beta.EnvironmentVariable
-	39,  // 29: namespace.cloud.compute.v1beta.ContainerRequest.export_ports:type_name -> namespace.cloud.compute.v1beta.ContainerPort
+	41,  // 29: namespace.cloud.compute.v1beta.ContainerRequest.export_ports:type_name -> namespace.cloud.compute.v1beta.ContainerPort
 	2,   // 30: namespace.cloud.compute.v1beta.ContainerRequest.network:type_name -> namespace.cloud.compute.v1beta.ContainerRequest.Network
-	104, // 31: namespace.cloud.compute.v1beta.ContainerRequest.experimental:type_name -> namespace.cloud.compute.v1beta.ContainerRequest.ExperimentalFeatures
-	56,  // 32: namespace.cloud.compute.v1beta.ContainerRequest.volumes:type_name -> namespace.cloud.compute.v1beta.VolumeRequest
+	106, // 31: namespace.cloud.compute.v1beta.ContainerRequest.experimental:type_name -> namespace.cloud.compute.v1beta.ContainerRequest.ExperimentalFeatures
+	58,  // 32: namespace.cloud.compute.v1beta.ContainerRequest.volumes:type_name -> namespace.cloud.compute.v1beta.VolumeRequest
 	3,   // 33: namespace.cloud.compute.v1beta.ContainerRequest.workload_type:type_name -> namespace.cloud.compute.v1beta.ContainerRequest.WorkloadType
-	105, // 34: namespace.cloud.compute.v1beta.ContainerRequest.sidecar_volumes:type_name -> namespace.cloud.compute.v1beta.ContainerRequest.SidecarVolume
-	41,  // 35: namespace.cloud.compute.v1beta.StartContainersResponse.containers:type_name -> namespace.cloud.compute.v1beta.AllocatedContainer
-	111, // 36: namespace.cloud.compute.v1beta.ApplicationRequest.environment:type_name -> namespace.cloud.compute.v1beta.ApplicationRequest.EnvironmentEntry
+	107, // 34: namespace.cloud.compute.v1beta.ContainerRequest.sidecar_volumes:type_name -> namespace.cloud.compute.v1beta.ContainerRequest.SidecarVolume
+	43,  // 35: namespace.cloud.compute.v1beta.StartContainersResponse.containers:type_name -> namespace.cloud.compute.v1beta.AllocatedContainer
+	113, // 36: namespace.cloud.compute.v1beta.ApplicationRequest.environment:type_name -> namespace.cloud.compute.v1beta.ApplicationRequest.EnvironmentEntry
 	23,  // 37: namespace.cloud.compute.v1beta.ApplicationRequest.env_vars:type_name -> namespace.cloud.compute.v1beta.EnvironmentVariable
 	4,   // 38: namespace.cloud.compute.v1beta.ApplicationRequest.workload_type:type_name -> namespace.cloud.compute.v1beta.ApplicationRequest.WorkloadType
-	112, // 39: namespace.cloud.compute.v1beta.ApplicationRequest.experimental:type_name -> namespace.cloud.compute.v1beta.ApplicationRequest.ExperimentalFeatures
-	43,  // 40: namespace.cloud.compute.v1beta.WaitInstanceResponse.metadata:type_name -> namespace.cloud.compute.v1beta.InstanceMetadata
-	132, // 41: namespace.cloud.compute.v1beta.ExtendInstanceRequest.extend_by:type_name -> google.protobuf.Duration
-	132, // 42: namespace.cloud.compute.v1beta.ExtendInstanceRequest.ensure_minimum:type_name -> google.protobuf.Duration
-	129, // 43: namespace.cloud.compute.v1beta.ExtendInstanceRequest.new_deadline:type_name -> google.protobuf.Timestamp
-	129, // 44: namespace.cloud.compute.v1beta.ExtendInstanceResponse.new_deadline:type_name -> google.protobuf.Timestamp
-	34,  // 45: namespace.cloud.compute.v1beta.UpdateInstanceAnnotationsRequest.operations:type_name -> namespace.cloud.compute.v1beta.AnnotationOperation
+	114, // 39: namespace.cloud.compute.v1beta.ApplicationRequest.experimental:type_name -> namespace.cloud.compute.v1beta.ApplicationRequest.ExperimentalFeatures
+	45,  // 40: namespace.cloud.compute.v1beta.WaitInstanceResponse.metadata:type_name -> namespace.cloud.compute.v1beta.InstanceMetadata
+	134, // 41: namespace.cloud.compute.v1beta.ExtendInstanceRequest.extend_by:type_name -> google.protobuf.Duration
+	134, // 42: namespace.cloud.compute.v1beta.ExtendInstanceRequest.ensure_minimum:type_name -> google.protobuf.Duration
+	131, // 43: namespace.cloud.compute.v1beta.ExtendInstanceRequest.new_deadline:type_name -> google.protobuf.Timestamp
+	131, // 44: namespace.cloud.compute.v1beta.ExtendInstanceResponse.new_deadline:type_name -> google.protobuf.Timestamp
+	36,  // 45: namespace.cloud.compute.v1beta.UpdateInstanceAnnotationsRequest.operations:type_name -> namespace.cloud.compute.v1beta.AnnotationOperation
 	5,   // 46: namespace.cloud.compute.v1beta.AnnotationOperation.op:type_name -> namespace.cloud.compute.v1beta.AnnotationOperation.Operator
-	113, // 47: namespace.cloud.compute.v1beta.UpdateInstanceAnnotationsResponse.annotations:type_name -> namespace.cloud.compute.v1beta.UpdateInstanceAnnotationsResponse.AnnotationsEntry
-	129, // 48: namespace.cloud.compute.v1beta.ListInstancesRequest.not_older_than:type_name -> google.protobuf.Timestamp
-	133, // 49: namespace.cloud.compute.v1beta.ListInstancesRequest.label_filter:type_name -> namespace.stdlib.LabelFilterEntry
-	133, // 50: namespace.cloud.compute.v1beta.ListInstancesRequest.annotation_filter:type_name -> namespace.stdlib.LabelFilterEntry
-	43,  // 51: namespace.cloud.compute.v1beta.ListInstancesResponse.instances:type_name -> namespace.cloud.compute.v1beta.InstanceMetadata
+	115, // 47: namespace.cloud.compute.v1beta.UpdateInstanceAnnotationsResponse.annotations:type_name -> namespace.cloud.compute.v1beta.UpdateInstanceAnnotationsResponse.AnnotationsEntry
+	131, // 48: namespace.cloud.compute.v1beta.ListInstancesRequest.not_older_than:type_name -> google.protobuf.Timestamp
+	135, // 49: namespace.cloud.compute.v1beta.ListInstancesRequest.label_filter:type_name -> namespace.stdlib.LabelFilterEntry
+	135, // 50: namespace.cloud.compute.v1beta.ListInstancesRequest.annotation_filter:type_name -> namespace.stdlib.LabelFilterEntry
+	45,  // 51: namespace.cloud.compute.v1beta.ListInstancesResponse.instances:type_name -> namespace.cloud.compute.v1beta.InstanceMetadata
 	6,   // 52: namespace.cloud.compute.v1beta.Ingress.mode:type_name -> namespace.cloud.compute.v1beta.Ingress.Mode
-	40,  // 53: namespace.cloud.compute.v1beta.Ingress.http_match_rule:type_name -> namespace.cloud.compute.v1beta.HttpMatchRule
+	42,  // 53: namespace.cloud.compute.v1beta.Ingress.http_match_rule:type_name -> namespace.cloud.compute.v1beta.HttpMatchRule
 	0,   // 54: namespace.cloud.compute.v1beta.Ingress.client_authentication:type_name -> namespace.cloud.compute.v1beta.IngressClientAuthentication
 	7,   // 55: namespace.cloud.compute.v1beta.ContainerPort.proto:type_name -> namespace.cloud.compute.v1beta.ContainerPort.Proto
-	40,  // 56: namespace.cloud.compute.v1beta.ContainerPort.http_match_rule:type_name -> namespace.cloud.compute.v1beta.HttpMatchRule
+	42,  // 56: namespace.cloud.compute.v1beta.ContainerPort.http_match_rule:type_name -> namespace.cloud.compute.v1beta.HttpMatchRule
 	0,   // 57: namespace.cloud.compute.v1beta.ContainerPort.client_authentication:type_name -> namespace.cloud.compute.v1beta.IngressClientAuthentication
-	114, // 58: namespace.cloud.compute.v1beta.HttpMatchRule.match:type_name -> namespace.cloud.compute.v1beta.HttpMatchRule.HttpMatch
-	115, // 59: namespace.cloud.compute.v1beta.AllocatedContainer.exported_port:type_name -> namespace.cloud.compute.v1beta.AllocatedContainer.ExportedContainerPort
-	116, // 60: namespace.cloud.compute.v1beta.InstanceExtendedMetadata.ssh_metadata:type_name -> namespace.cloud.compute.v1beta.InstanceExtendedMetadata.SshMetadata
-	117, // 61: namespace.cloud.compute.v1beta.InstanceExtendedMetadata.kubernetes_metadata:type_name -> namespace.cloud.compute.v1beta.InstanceExtendedMetadata.KubernetesInstanceMetadata
-	118, // 62: namespace.cloud.compute.v1beta.InstanceExtendedMetadata.tls_backed_port:type_name -> namespace.cloud.compute.v1beta.InstanceExtendedMetadata.AllocatedTlsBackedPort
-	129, // 63: namespace.cloud.compute.v1beta.InstanceMetadata.created_at:type_name -> google.protobuf.Timestamp
-	129, // 64: namespace.cloud.compute.v1beta.InstanceMetadata.ready_at:type_name -> google.protobuf.Timestamp
-	129, // 65: namespace.cloud.compute.v1beta.InstanceMetadata.destroyed_at:type_name -> google.protobuf.Timestamp
-	129, // 66: namespace.cloud.compute.v1beta.InstanceMetadata.deadline:type_name -> google.protobuf.Timestamp
-	44,  // 67: namespace.cloud.compute.v1beta.InstanceMetadata.shape:type_name -> namespace.cloud.compute.v1beta.InstanceShape
+	116, // 58: namespace.cloud.compute.v1beta.HttpMatchRule.match:type_name -> namespace.cloud.compute.v1beta.HttpMatchRule.HttpMatch
+	117, // 59: namespace.cloud.compute.v1beta.AllocatedContainer.exported_port:type_name -> namespace.cloud.compute.v1beta.AllocatedContainer.ExportedContainerPort
+	118, // 60: namespace.cloud.compute.v1beta.InstanceExtendedMetadata.ssh_metadata:type_name -> namespace.cloud.compute.v1beta.InstanceExtendedMetadata.SshMetadata
+	119, // 61: namespace.cloud.compute.v1beta.InstanceExtendedMetadata.kubernetes_metadata:type_name -> namespace.cloud.compute.v1beta.InstanceExtendedMetadata.KubernetesInstanceMetadata
+	120, // 62: namespace.cloud.compute.v1beta.InstanceExtendedMetadata.tls_backed_port:type_name -> namespace.cloud.compute.v1beta.InstanceExtendedMetadata.AllocatedTlsBackedPort
+	131, // 63: namespace.cloud.compute.v1beta.InstanceMetadata.created_at:type_name -> google.protobuf.Timestamp
+	131, // 64: namespace.cloud.compute.v1beta.InstanceMetadata.ready_at:type_name -> google.protobuf.Timestamp
+	131, // 65: namespace.cloud.compute.v1beta.InstanceMetadata.destroyed_at:type_name -> google.protobuf.Timestamp
+	131, // 66: namespace.cloud.compute.v1beta.InstanceMetadata.deadline:type_name -> google.protobuf.Timestamp
+	46,  // 67: namespace.cloud.compute.v1beta.InstanceMetadata.shape:type_name -> namespace.cloud.compute.v1beta.InstanceShape
 	8,   // 68: namespace.cloud.compute.v1beta.InstanceMetadata.status:type_name -> namespace.cloud.compute.v1beta.InstanceMetadata.Status
-	128, // 69: namespace.cloud.compute.v1beta.InstanceMetadata.labels:type_name -> namespace.stdlib.Label
-	119, // 70: namespace.cloud.compute.v1beta.InstanceMetadata.annotations:type_name -> namespace.cloud.compute.v1beta.InstanceMetadata.AnnotationsEntry
-	120, // 71: namespace.cloud.compute.v1beta.InstanceMetadata.services:type_name -> namespace.cloud.compute.v1beta.InstanceMetadata.Service
-	121, // 72: namespace.cloud.compute.v1beta.InstanceMetadata.hw_deployment:type_name -> namespace.cloud.compute.v1beta.InstanceMetadata.HWDeployment
-	128, // 73: namespace.cloud.compute.v1beta.InstanceShape.selectors:type_name -> namespace.stdlib.Label
-	47,  // 74: namespace.cloud.compute.v1beta.CreateIngressRequest.ingresses:type_name -> namespace.cloud.compute.v1beta.IngressRequest
-	40,  // 75: namespace.cloud.compute.v1beta.IngressRequest.http_match_rule:type_name -> namespace.cloud.compute.v1beta.HttpMatchRule
-	53,  // 76: namespace.cloud.compute.v1beta.IngressRequest.exported_port_backend:type_name -> namespace.cloud.compute.v1beta.ExportedPortBackend
-	52,  // 77: namespace.cloud.compute.v1beta.CreateIngressResponse.allocated_ingresses:type_name -> namespace.cloud.compute.v1beta.AllocatedIngress
-	52,  // 78: namespace.cloud.compute.v1beta.ListIngressesResponse.allocated_ingresses:type_name -> namespace.cloud.compute.v1beta.AllocatedIngress
+	130, // 69: namespace.cloud.compute.v1beta.InstanceMetadata.labels:type_name -> namespace.stdlib.Label
+	121, // 70: namespace.cloud.compute.v1beta.InstanceMetadata.annotations:type_name -> namespace.cloud.compute.v1beta.InstanceMetadata.AnnotationsEntry
+	122, // 71: namespace.cloud.compute.v1beta.InstanceMetadata.services:type_name -> namespace.cloud.compute.v1beta.InstanceMetadata.Service
+	123, // 72: namespace.cloud.compute.v1beta.InstanceMetadata.hw_deployment:type_name -> namespace.cloud.compute.v1beta.InstanceMetadata.HWDeployment
+	130, // 73: namespace.cloud.compute.v1beta.InstanceShape.selectors:type_name -> namespace.stdlib.Label
+	49,  // 74: namespace.cloud.compute.v1beta.CreateIngressRequest.ingresses:type_name -> namespace.cloud.compute.v1beta.IngressRequest
+	42,  // 75: namespace.cloud.compute.v1beta.IngressRequest.http_match_rule:type_name -> namespace.cloud.compute.v1beta.HttpMatchRule
+	55,  // 76: namespace.cloud.compute.v1beta.IngressRequest.exported_port_backend:type_name -> namespace.cloud.compute.v1beta.ExportedPortBackend
+	54,  // 77: namespace.cloud.compute.v1beta.CreateIngressResponse.allocated_ingresses:type_name -> namespace.cloud.compute.v1beta.AllocatedIngress
+	54,  // 78: namespace.cloud.compute.v1beta.ListIngressesResponse.allocated_ingresses:type_name -> namespace.cloud.compute.v1beta.AllocatedIngress
 	11,  // 79: namespace.cloud.compute.v1beta.VolumeRequest.persistency_kind:type_name -> namespace.cloud.compute.v1beta.VolumeRequest.PersistencyKind
-	129, // 80: namespace.cloud.compute.v1beta.GetInstanceMetricsRequest.start_timestamp:type_name -> google.protobuf.Timestamp
-	129, // 81: namespace.cloud.compute.v1beta.GetInstanceMetricsRequest.end_timestamp:type_name -> google.protobuf.Timestamp
+	131, // 80: namespace.cloud.compute.v1beta.GetInstanceMetricsRequest.start_timestamp:type_name -> google.protobuf.Timestamp
+	131, // 81: namespace.cloud.compute.v1beta.GetInstanceMetricsRequest.end_timestamp:type_name -> google.protobuf.Timestamp
 	12,  // 82: namespace.cloud.compute.v1beta.GetInstanceMetricsRequest.metric_resource:type_name -> namespace.cloud.compute.v1beta.GetInstanceMetricsRequest.MetricResource
-	134, // 83: namespace.cloud.compute.v1beta.GetInstanceMetricsResponse.time_series:type_name -> namespace.stdlib.TimeSeries
+	136, // 83: namespace.cloud.compute.v1beta.GetInstanceMetricsResponse.time_series:type_name -> namespace.stdlib.TimeSeries
 	13,  // 84: namespace.cloud.compute.v1beta.ResourceLimitsError.kind:type_name -> namespace.cloud.compute.v1beta.ResourceLimitsError.LimitKind
-	122, // 85: namespace.cloud.compute.v1beta.ResourceLimitsError.requested:type_name -> namespace.cloud.compute.v1beta.ResourceLimitsError.Resource
-	122, // 86: namespace.cloud.compute.v1beta.ResourceLimitsError.used:type_name -> namespace.cloud.compute.v1beta.ResourceLimitsError.Resource
-	122, // 87: namespace.cloud.compute.v1beta.ResourceLimitsError.limits:type_name -> namespace.cloud.compute.v1beta.ResourceLimitsError.Resource
-	123, // 88: namespace.cloud.compute.v1beta.UsageLimitsError.used:type_name -> namespace.cloud.compute.v1beta.UsageLimitsError.Usage
-	123, // 89: namespace.cloud.compute.v1beta.UsageLimitsError.limits:type_name -> namespace.cloud.compute.v1beta.UsageLimitsError.Usage
-	124, // 90: namespace.cloud.compute.v1beta.GetNetworkConfigurationResponse.egress:type_name -> namespace.cloud.compute.v1beta.GetNetworkConfigurationResponse.Egress
-	126, // 91: namespace.cloud.compute.v1beta.GetRemoteDesktopConfigResponse.vnc:type_name -> namespace.cloud.compute.v1beta.GetRemoteDesktopConfigResponse.VNCConfig
-	127, // 92: namespace.cloud.compute.v1beta.GetRemoteDesktopConfigResponse.rdp:type_name -> namespace.cloud.compute.v1beta.GetRemoteDesktopConfigResponse.RDPConfig
-	135, // 93: namespace.cloud.compute.v1beta.ReleaseUniqueTagRequest.if_instance_id:type_name -> namespace.stdlib.StringMatcher
+	124, // 85: namespace.cloud.compute.v1beta.ResourceLimitsError.requested:type_name -> namespace.cloud.compute.v1beta.ResourceLimitsError.Resource
+	124, // 86: namespace.cloud.compute.v1beta.ResourceLimitsError.used:type_name -> namespace.cloud.compute.v1beta.ResourceLimitsError.Resource
+	124, // 87: namespace.cloud.compute.v1beta.ResourceLimitsError.limits:type_name -> namespace.cloud.compute.v1beta.ResourceLimitsError.Resource
+	125, // 88: namespace.cloud.compute.v1beta.UsageLimitsError.used:type_name -> namespace.cloud.compute.v1beta.UsageLimitsError.Usage
+	125, // 89: namespace.cloud.compute.v1beta.UsageLimitsError.limits:type_name -> namespace.cloud.compute.v1beta.UsageLimitsError.Usage
+	126, // 90: namespace.cloud.compute.v1beta.GetNetworkConfigurationResponse.egress:type_name -> namespace.cloud.compute.v1beta.GetNetworkConfigurationResponse.Egress
+	128, // 91: namespace.cloud.compute.v1beta.GetRemoteDesktopConfigResponse.vnc:type_name -> namespace.cloud.compute.v1beta.GetRemoteDesktopConfigResponse.VNCConfig
+	129, // 92: namespace.cloud.compute.v1beta.GetRemoteDesktopConfigResponse.rdp:type_name -> namespace.cloud.compute.v1beta.GetRemoteDesktopConfigResponse.RDPConfig
+	137, // 93: namespace.cloud.compute.v1beta.ReleaseUniqueTagRequest.if_instance_id:type_name -> namespace.stdlib.StringMatcher
 	15,  // 94: namespace.cloud.compute.v1beta.OptimizeImageProgress.status:type_name -> namespace.cloud.compute.v1beta.OptimizeImageProgress.Status
-	129, // 95: namespace.cloud.compute.v1beta.InstanceEventMetadata.emitted_at:type_name -> google.protobuf.Timestamp
+	131, // 95: namespace.cloud.compute.v1beta.InstanceEventMetadata.emitted_at:type_name -> google.protobuf.Timestamp
 	8,   // 96: namespace.cloud.compute.v1beta.InstanceEventMetadata.status:type_name -> namespace.cloud.compute.v1beta.InstanceMetadata.Status
-	128, // 97: namespace.cloud.compute.v1beta.InstanceEventMetadata.labels:type_name -> namespace.stdlib.Label
-	135, // 98: namespace.cloud.compute.v1beta.ListInstanceNotificationsRequest.instance_ids:type_name -> namespace.stdlib.StringMatcher
-	76,  // 99: namespace.cloud.compute.v1beta.ListInstanceNotificationsResponse.events:type_name -> namespace.cloud.compute.v1beta.InstanceEventMetadata
+	130, // 97: namespace.cloud.compute.v1beta.InstanceEventMetadata.labels:type_name -> namespace.stdlib.Label
+	137, // 98: namespace.cloud.compute.v1beta.ListInstanceNotificationsRequest.instance_ids:type_name -> namespace.stdlib.StringMatcher
+	78,  // 99: namespace.cloud.compute.v1beta.ListInstanceNotificationsResponse.events:type_name -> namespace.cloud.compute.v1beta.InstanceEventMetadata
 	17,  // 100: namespace.cloud.compute.v1beta.CreateInstanceRequest.AdditionalRegistriesEntry.value:type_name -> namespace.cloud.compute.v1beta.AdditionalRegistry
-	136, // 101: namespace.cloud.compute.v1beta.CreateInstanceRequest.NetworkPolicy.egress:type_name -> namespace.cloud.network.v1beta.EgressPolicySpec
-	86,  // 102: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.disks:type_name -> namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.Disk
-	87,  // 103: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.containerd_shims:type_name -> namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.ContainerdShim
-	88,  // 104: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.tls_backed_ports:type_name -> namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.TlsBackedPort
-	89,  // 105: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.prewarm_container_images:type_name -> namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.PrewarmContainerImage
-	56,  // 106: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.volumes:type_name -> namespace.cloud.compute.v1beta.VolumeRequest
-	90,  // 107: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.ensure_directory:type_name -> namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.DirectoryRequest
-	84,  // 108: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.exported_unix_sockets:type_name -> namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.ExportedUnixSocketsEntry
-	91,  // 109: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.container_cache:type_name -> namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.ContainerCache
-	92,  // 110: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.pre_start_hook:type_name -> namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.Hook
-	92,  // 111: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.pre_shutdown_hook:type_name -> namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.Hook
-	85,  // 112: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.internal:type_name -> namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.InternalEntry
-	93,  // 113: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.prometheus_metrics_sink:type_name -> namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.PrometheusMetricsSink
+	138, // 101: namespace.cloud.compute.v1beta.CreateInstanceRequest.NetworkPolicy.egress:type_name -> namespace.cloud.network.v1beta.EgressPolicySpec
+	88,  // 102: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.disks:type_name -> namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.Disk
+	89,  // 103: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.containerd_shims:type_name -> namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.ContainerdShim
+	90,  // 104: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.tls_backed_ports:type_name -> namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.TlsBackedPort
+	91,  // 105: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.prewarm_container_images:type_name -> namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.PrewarmContainerImage
+	58,  // 106: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.volumes:type_name -> namespace.cloud.compute.v1beta.VolumeRequest
+	92,  // 107: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.ensure_directory:type_name -> namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.DirectoryRequest
+	86,  // 108: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.exported_unix_sockets:type_name -> namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.ExportedUnixSocketsEntry
+	93,  // 109: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.container_cache:type_name -> namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.ContainerCache
+	94,  // 110: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.pre_start_hook:type_name -> namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.Hook
+	94,  // 111: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.pre_shutdown_hook:type_name -> namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.Hook
+	87,  // 112: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.internal:type_name -> namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.InternalEntry
+	95,  // 113: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.prometheus_metrics_sink:type_name -> namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.PrometheusMetricsSink
 	0,   // 114: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.TlsBackedPort.client_authentication:type_name -> namespace.cloud.compute.v1beta.IngressClientAuthentication
-	94,  // 115: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.Hook.command:type_name -> namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.Hook.Command
-	95,  // 116: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.Hook.Command.environment:type_name -> namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.Hook.Command.EnvironmentEntry
-	97,  // 117: namespace.cloud.compute.v1beta.AdditionalRegistry.Authenticator.basic:type_name -> namespace.cloud.compute.v1beta.AdditionalRegistry.Authenticator.Basic
-	98,  // 118: namespace.cloud.compute.v1beta.AdditionalRegistry.Authenticator.openid:type_name -> namespace.cloud.compute.v1beta.AdditionalRegistry.Authenticator.OpenIDFederation
-	99,  // 119: namespace.cloud.compute.v1beta.AdditionalRegistry.Authenticator.ecr_token_from_aws_federation:type_name -> namespace.cloud.compute.v1beta.AdditionalRegistry.Authenticator.AssumeRoleFromAwsFederation
-	100, // 120: namespace.cloud.compute.v1beta.AdditionalRegistry.Authenticator.gcp_workload_identity_federation:type_name -> namespace.cloud.compute.v1beta.AdditionalRegistry.Authenticator.GcpWorkloadIdentityFederation
-	107, // 121: namespace.cloud.compute.v1beta.ContainerRequest.ExperimentalFeatures.host_mount:type_name -> namespace.cloud.compute.v1beta.ContainerRequest.ExperimentalFeatures.HostMount
-	106, // 122: namespace.cloud.compute.v1beta.ContainerRequest.ExperimentalFeatures.exported_unix_sockets:type_name -> namespace.cloud.compute.v1beta.ContainerRequest.ExperimentalFeatures.ExportedUnixSocketsEntry
-	108, // 123: namespace.cloud.compute.v1beta.ContainerRequest.ExperimentalFeatures.image_pull_credentials:type_name -> namespace.cloud.compute.v1beta.ContainerRequest.ExperimentalFeatures.ImagePullCredentials
-	109, // 124: namespace.cloud.compute.v1beta.ContainerRequest.ExperimentalFeatures.push_ephemeral_disk_as_image:type_name -> namespace.cloud.compute.v1beta.ContainerRequest.ExperimentalFeatures.PushEphemeralDiskAsImage
-	110, // 125: namespace.cloud.compute.v1beta.ContainerRequest.ExperimentalFeatures.sidecar_volumes:type_name -> namespace.cloud.compute.v1beta.ContainerRequest.ExperimentalFeatures.SidecarVolume
+	96,  // 115: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.Hook.command:type_name -> namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.Hook.Command
+	97,  // 116: namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.Hook.Command.environment:type_name -> namespace.cloud.compute.v1beta.CreateInstanceRequest.ExperimentalFeatures.Hook.Command.EnvironmentEntry
+	99,  // 117: namespace.cloud.compute.v1beta.AdditionalRegistry.Authenticator.basic:type_name -> namespace.cloud.compute.v1beta.AdditionalRegistry.Authenticator.Basic
+	100, // 118: namespace.cloud.compute.v1beta.AdditionalRegistry.Authenticator.openid:type_name -> namespace.cloud.compute.v1beta.AdditionalRegistry.Authenticator.OpenIDFederation
+	101, // 119: namespace.cloud.compute.v1beta.AdditionalRegistry.Authenticator.ecr_token_from_aws_federation:type_name -> namespace.cloud.compute.v1beta.AdditionalRegistry.Authenticator.AssumeRoleFromAwsFederation
+	102, // 120: namespace.cloud.compute.v1beta.AdditionalRegistry.Authenticator.gcp_workload_identity_federation:type_name -> namespace.cloud.compute.v1beta.AdditionalRegistry.Authenticator.GcpWorkloadIdentityFederation
+	109, // 121: namespace.cloud.compute.v1beta.ContainerRequest.ExperimentalFeatures.host_mount:type_name -> namespace.cloud.compute.v1beta.ContainerRequest.ExperimentalFeatures.HostMount
+	108, // 122: namespace.cloud.compute.v1beta.ContainerRequest.ExperimentalFeatures.exported_unix_sockets:type_name -> namespace.cloud.compute.v1beta.ContainerRequest.ExperimentalFeatures.ExportedUnixSocketsEntry
+	110, // 123: namespace.cloud.compute.v1beta.ContainerRequest.ExperimentalFeatures.image_pull_credentials:type_name -> namespace.cloud.compute.v1beta.ContainerRequest.ExperimentalFeatures.ImagePullCredentials
+	111, // 124: namespace.cloud.compute.v1beta.ContainerRequest.ExperimentalFeatures.push_ephemeral_disk_as_image:type_name -> namespace.cloud.compute.v1beta.ContainerRequest.ExperimentalFeatures.PushEphemeralDiskAsImage
+	112, // 125: namespace.cloud.compute.v1beta.ContainerRequest.ExperimentalFeatures.sidecar_volumes:type_name -> namespace.cloud.compute.v1beta.ContainerRequest.ExperimentalFeatures.SidecarVolume
 	24,  // 126: namespace.cloud.compute.v1beta.ContainerRequest.ExperimentalFeatures.ImagePullCredentials.aws_ecr:type_name -> namespace.cloud.compute.v1beta.AWSCredentials
 	7,   // 127: namespace.cloud.compute.v1beta.AllocatedContainer.ExportedContainerPort.proto:type_name -> namespace.cloud.compute.v1beta.ContainerPort.Proto
-	40,  // 128: namespace.cloud.compute.v1beta.AllocatedContainer.ExportedContainerPort.http_match_rule:type_name -> namespace.cloud.compute.v1beta.HttpMatchRule
+	42,  // 128: namespace.cloud.compute.v1beta.AllocatedContainer.ExportedContainerPort.http_match_rule:type_name -> namespace.cloud.compute.v1beta.HttpMatchRule
 	0,   // 129: namespace.cloud.compute.v1beta.AllocatedContainer.ExportedContainerPort.client_authentication:type_name -> namespace.cloud.compute.v1beta.IngressClientAuthentication
 	6,   // 130: namespace.cloud.compute.v1beta.InstanceExtendedMetadata.AllocatedTlsBackedPort.mode:type_name -> namespace.cloud.compute.v1beta.Ingress.Mode
 	0,   // 131: namespace.cloud.compute.v1beta.InstanceExtendedMetadata.AllocatedTlsBackedPort.client_authentication:type_name -> namespace.cloud.compute.v1beta.IngressClientAuthentication
 	9,   // 132: namespace.cloud.compute.v1beta.InstanceMetadata.Service.status:type_name -> namespace.cloud.compute.v1beta.InstanceMetadata.Service.Status
 	10,  // 133: namespace.cloud.compute.v1beta.InstanceMetadata.Service.endpoint_kind:type_name -> namespace.cloud.compute.v1beta.InstanceMetadata.Service.EndpointKind
-	125, // 134: namespace.cloud.compute.v1beta.GetNetworkConfigurationResponse.Egress.egress_cidrs:type_name -> namespace.cloud.compute.v1beta.GetNetworkConfigurationResponse.CIDR
+	127, // 134: namespace.cloud.compute.v1beta.GetNetworkConfigurationResponse.Egress.egress_cidrs:type_name -> namespace.cloud.compute.v1beta.GetNetworkConfigurationResponse.CIDR
 	14,  // 135: namespace.cloud.compute.v1beta.GetNetworkConfigurationResponse.CIDR.kind:type_name -> namespace.cloud.compute.v1beta.GetNetworkConfigurationResponse.CIDR.Kind
 	16,  // 136: namespace.cloud.compute.v1beta.ComputeService.CreateInstance:input_type -> namespace.cloud.compute.v1beta.CreateInstanceRequest
-	28,  // 137: namespace.cloud.compute.v1beta.ComputeService.WaitInstance:input_type -> namespace.cloud.compute.v1beta.WaitInstanceRequest
-	28,  // 138: namespace.cloud.compute.v1beta.ComputeService.WaitInstanceSync:input_type -> namespace.cloud.compute.v1beta.WaitInstanceRequest
-	30,  // 139: namespace.cloud.compute.v1beta.ComputeService.ExtendInstance:input_type -> namespace.cloud.compute.v1beta.ExtendInstanceRequest
+	30,  // 137: namespace.cloud.compute.v1beta.ComputeService.WaitInstance:input_type -> namespace.cloud.compute.v1beta.WaitInstanceRequest
+	30,  // 138: namespace.cloud.compute.v1beta.ComputeService.WaitInstanceSync:input_type -> namespace.cloud.compute.v1beta.WaitInstanceRequest
+	32,  // 139: namespace.cloud.compute.v1beta.ComputeService.ExtendInstance:input_type -> namespace.cloud.compute.v1beta.ExtendInstanceRequest
 	21,  // 140: namespace.cloud.compute.v1beta.ComputeService.StartContainers:input_type -> namespace.cloud.compute.v1beta.StartContainersRequest
 	27,  // 141: namespace.cloud.compute.v1beta.ComputeService.DescribeInstance:input_type -> namespace.cloud.compute.v1beta.DescribeInstanceRequest
-	33,  // 142: namespace.cloud.compute.v1beta.ComputeService.UpdateInstanceAnnotations:input_type -> namespace.cloud.compute.v1beta.UpdateInstanceAnnotationsRequest
-	32,  // 143: namespace.cloud.compute.v1beta.ComputeService.DestroyInstance:input_type -> namespace.cloud.compute.v1beta.DestroyInstanceRequest
-	36,  // 144: namespace.cloud.compute.v1beta.ComputeService.ListInstances:input_type -> namespace.cloud.compute.v1beta.ListInstancesRequest
-	46,  // 145: namespace.cloud.compute.v1beta.ComputeService.CreateIngress:input_type -> namespace.cloud.compute.v1beta.CreateIngressRequest
-	49,  // 146: namespace.cloud.compute.v1beta.ComputeService.ListIngresses:input_type -> namespace.cloud.compute.v1beta.ListIngressesRequest
-	51,  // 147: namespace.cloud.compute.v1beta.ComputeService.DeleteIngress:input_type -> namespace.cloud.compute.v1beta.DeleteIngressRequest
-	54,  // 148: namespace.cloud.compute.v1beta.ComputeService.GetKubernetesConfig:input_type -> namespace.cloud.compute.v1beta.GetKubernetesConfigRequest
-	57,  // 149: namespace.cloud.compute.v1beta.ComputeService.GetInstanceMetrics:input_type -> namespace.cloud.compute.v1beta.GetInstanceMetricsRequest
-	63,  // 150: namespace.cloud.compute.v1beta.ComputeService.GetNetworkConfiguration:input_type -> namespace.cloud.compute.v1beta.GetNetworkConfigurationRequest
-	65,  // 151: namespace.cloud.compute.v1beta.ComputeService.GetSSHConfig:input_type -> namespace.cloud.compute.v1beta.GetSSHConfigRequest
-	67,  // 152: namespace.cloud.compute.v1beta.ComputeService.GetVNCConfig:input_type -> namespace.cloud.compute.v1beta.GetVNCConfigRequest
-	69,  // 153: namespace.cloud.compute.v1beta.ComputeService.GetRemoteDesktopConfig:input_type -> namespace.cloud.compute.v1beta.GetRemoteDesktopConfigRequest
-	71,  // 154: namespace.cloud.compute.v1beta.ComputeService.ReleaseUniqueTag:input_type -> namespace.cloud.compute.v1beta.ReleaseUniqueTagRequest
-	73,  // 155: namespace.cloud.compute.v1beta.ComputeService.OptimizeImage:input_type -> namespace.cloud.compute.v1beta.OptimizeImageRequest
-	74,  // 156: namespace.cloud.compute.v1beta.ComputeService.WaitOptimizeImage:input_type -> namespace.cloud.compute.v1beta.WaitOptimizeImageRequest
-	77,  // 157: namespace.cloud.compute.v1beta.ComputeService.ListInstanceNotifications:input_type -> namespace.cloud.compute.v1beta.ListInstanceNotificationsRequest
-	18,  // 158: namespace.cloud.compute.v1beta.ComputeService.CreateInstance:output_type -> namespace.cloud.compute.v1beta.DescribeInstanceResponse
-	29,  // 159: namespace.cloud.compute.v1beta.ComputeService.WaitInstance:output_type -> namespace.cloud.compute.v1beta.WaitInstanceResponse
-	29,  // 160: namespace.cloud.compute.v1beta.ComputeService.WaitInstanceSync:output_type -> namespace.cloud.compute.v1beta.WaitInstanceResponse
-	31,  // 161: namespace.cloud.compute.v1beta.ComputeService.ExtendInstance:output_type -> namespace.cloud.compute.v1beta.ExtendInstanceResponse
-	25,  // 162: namespace.cloud.compute.v1beta.ComputeService.StartContainers:output_type -> namespace.cloud.compute.v1beta.StartContainersResponse
-	18,  // 163: namespace.cloud.compute.v1beta.ComputeService.DescribeInstance:output_type -> namespace.cloud.compute.v1beta.DescribeInstanceResponse
-	35,  // 164: namespace.cloud.compute.v1beta.ComputeService.UpdateInstanceAnnotations:output_type -> namespace.cloud.compute.v1beta.UpdateInstanceAnnotationsResponse
-	137, // 165: namespace.cloud.compute.v1beta.ComputeService.DestroyInstance:output_type -> google.protobuf.Empty
-	37,  // 166: namespace.cloud.compute.v1beta.ComputeService.ListInstances:output_type -> namespace.cloud.compute.v1beta.ListInstancesResponse
-	48,  // 167: namespace.cloud.compute.v1beta.ComputeService.CreateIngress:output_type -> namespace.cloud.compute.v1beta.CreateIngressResponse
-	50,  // 168: namespace.cloud.compute.v1beta.ComputeService.ListIngresses:output_type -> namespace.cloud.compute.v1beta.ListIngressesResponse
-	137, // 169: namespace.cloud.compute.v1beta.ComputeService.DeleteIngress:output_type -> google.protobuf.Empty
-	55,  // 170: namespace.cloud.compute.v1beta.ComputeService.GetKubernetesConfig:output_type -> namespace.cloud.compute.v1beta.GetKubernetesConfigResponse
-	58,  // 171: namespace.cloud.compute.v1beta.ComputeService.GetInstanceMetrics:output_type -> namespace.cloud.compute.v1beta.GetInstanceMetricsResponse
-	64,  // 172: namespace.cloud.compute.v1beta.ComputeService.GetNetworkConfiguration:output_type -> namespace.cloud.compute.v1beta.GetNetworkConfigurationResponse
-	66,  // 173: namespace.cloud.compute.v1beta.ComputeService.GetSSHConfig:output_type -> namespace.cloud.compute.v1beta.GetSSHConfigResponse
-	68,  // 174: namespace.cloud.compute.v1beta.ComputeService.GetVNCConfig:output_type -> namespace.cloud.compute.v1beta.GetVNCConfigResponse
-	70,  // 175: namespace.cloud.compute.v1beta.ComputeService.GetRemoteDesktopConfig:output_type -> namespace.cloud.compute.v1beta.GetRemoteDesktopConfigResponse
-	72,  // 176: namespace.cloud.compute.v1beta.ComputeService.ReleaseUniqueTag:output_type -> namespace.cloud.compute.v1beta.ReleaseUniqueTagResponse
-	75,  // 177: namespace.cloud.compute.v1beta.ComputeService.OptimizeImage:output_type -> namespace.cloud.compute.v1beta.OptimizeImageProgress
-	75,  // 178: namespace.cloud.compute.v1beta.ComputeService.WaitOptimizeImage:output_type -> namespace.cloud.compute.v1beta.OptimizeImageProgress
-	78,  // 179: namespace.cloud.compute.v1beta.ComputeService.ListInstanceNotifications:output_type -> namespace.cloud.compute.v1beta.ListInstanceNotificationsResponse
-	158, // [158:180] is the sub-list for method output_type
-	136, // [136:158] is the sub-list for method input_type
+	28,  // 142: namespace.cloud.compute.v1beta.ComputeService.GetInstanceKeyCertificate:input_type -> namespace.cloud.compute.v1beta.GetInstanceKeyCertificateRequest
+	35,  // 143: namespace.cloud.compute.v1beta.ComputeService.UpdateInstanceAnnotations:input_type -> namespace.cloud.compute.v1beta.UpdateInstanceAnnotationsRequest
+	34,  // 144: namespace.cloud.compute.v1beta.ComputeService.DestroyInstance:input_type -> namespace.cloud.compute.v1beta.DestroyInstanceRequest
+	38,  // 145: namespace.cloud.compute.v1beta.ComputeService.ListInstances:input_type -> namespace.cloud.compute.v1beta.ListInstancesRequest
+	48,  // 146: namespace.cloud.compute.v1beta.ComputeService.CreateIngress:input_type -> namespace.cloud.compute.v1beta.CreateIngressRequest
+	51,  // 147: namespace.cloud.compute.v1beta.ComputeService.ListIngresses:input_type -> namespace.cloud.compute.v1beta.ListIngressesRequest
+	53,  // 148: namespace.cloud.compute.v1beta.ComputeService.DeleteIngress:input_type -> namespace.cloud.compute.v1beta.DeleteIngressRequest
+	56,  // 149: namespace.cloud.compute.v1beta.ComputeService.GetKubernetesConfig:input_type -> namespace.cloud.compute.v1beta.GetKubernetesConfigRequest
+	59,  // 150: namespace.cloud.compute.v1beta.ComputeService.GetInstanceMetrics:input_type -> namespace.cloud.compute.v1beta.GetInstanceMetricsRequest
+	65,  // 151: namespace.cloud.compute.v1beta.ComputeService.GetNetworkConfiguration:input_type -> namespace.cloud.compute.v1beta.GetNetworkConfigurationRequest
+	67,  // 152: namespace.cloud.compute.v1beta.ComputeService.GetSSHConfig:input_type -> namespace.cloud.compute.v1beta.GetSSHConfigRequest
+	69,  // 153: namespace.cloud.compute.v1beta.ComputeService.GetVNCConfig:input_type -> namespace.cloud.compute.v1beta.GetVNCConfigRequest
+	71,  // 154: namespace.cloud.compute.v1beta.ComputeService.GetRemoteDesktopConfig:input_type -> namespace.cloud.compute.v1beta.GetRemoteDesktopConfigRequest
+	73,  // 155: namespace.cloud.compute.v1beta.ComputeService.ReleaseUniqueTag:input_type -> namespace.cloud.compute.v1beta.ReleaseUniqueTagRequest
+	75,  // 156: namespace.cloud.compute.v1beta.ComputeService.OptimizeImage:input_type -> namespace.cloud.compute.v1beta.OptimizeImageRequest
+	76,  // 157: namespace.cloud.compute.v1beta.ComputeService.WaitOptimizeImage:input_type -> namespace.cloud.compute.v1beta.WaitOptimizeImageRequest
+	79,  // 158: namespace.cloud.compute.v1beta.ComputeService.ListInstanceNotifications:input_type -> namespace.cloud.compute.v1beta.ListInstanceNotificationsRequest
+	18,  // 159: namespace.cloud.compute.v1beta.ComputeService.CreateInstance:output_type -> namespace.cloud.compute.v1beta.DescribeInstanceResponse
+	31,  // 160: namespace.cloud.compute.v1beta.ComputeService.WaitInstance:output_type -> namespace.cloud.compute.v1beta.WaitInstanceResponse
+	31,  // 161: namespace.cloud.compute.v1beta.ComputeService.WaitInstanceSync:output_type -> namespace.cloud.compute.v1beta.WaitInstanceResponse
+	33,  // 162: namespace.cloud.compute.v1beta.ComputeService.ExtendInstance:output_type -> namespace.cloud.compute.v1beta.ExtendInstanceResponse
+	25,  // 163: namespace.cloud.compute.v1beta.ComputeService.StartContainers:output_type -> namespace.cloud.compute.v1beta.StartContainersResponse
+	18,  // 164: namespace.cloud.compute.v1beta.ComputeService.DescribeInstance:output_type -> namespace.cloud.compute.v1beta.DescribeInstanceResponse
+	29,  // 165: namespace.cloud.compute.v1beta.ComputeService.GetInstanceKeyCertificate:output_type -> namespace.cloud.compute.v1beta.GetInstanceKeyCertificateResponse
+	37,  // 166: namespace.cloud.compute.v1beta.ComputeService.UpdateInstanceAnnotations:output_type -> namespace.cloud.compute.v1beta.UpdateInstanceAnnotationsResponse
+	139, // 167: namespace.cloud.compute.v1beta.ComputeService.DestroyInstance:output_type -> google.protobuf.Empty
+	39,  // 168: namespace.cloud.compute.v1beta.ComputeService.ListInstances:output_type -> namespace.cloud.compute.v1beta.ListInstancesResponse
+	50,  // 169: namespace.cloud.compute.v1beta.ComputeService.CreateIngress:output_type -> namespace.cloud.compute.v1beta.CreateIngressResponse
+	52,  // 170: namespace.cloud.compute.v1beta.ComputeService.ListIngresses:output_type -> namespace.cloud.compute.v1beta.ListIngressesResponse
+	139, // 171: namespace.cloud.compute.v1beta.ComputeService.DeleteIngress:output_type -> google.protobuf.Empty
+	57,  // 172: namespace.cloud.compute.v1beta.ComputeService.GetKubernetesConfig:output_type -> namespace.cloud.compute.v1beta.GetKubernetesConfigResponse
+	60,  // 173: namespace.cloud.compute.v1beta.ComputeService.GetInstanceMetrics:output_type -> namespace.cloud.compute.v1beta.GetInstanceMetricsResponse
+	66,  // 174: namespace.cloud.compute.v1beta.ComputeService.GetNetworkConfiguration:output_type -> namespace.cloud.compute.v1beta.GetNetworkConfigurationResponse
+	68,  // 175: namespace.cloud.compute.v1beta.ComputeService.GetSSHConfig:output_type -> namespace.cloud.compute.v1beta.GetSSHConfigResponse
+	70,  // 176: namespace.cloud.compute.v1beta.ComputeService.GetVNCConfig:output_type -> namespace.cloud.compute.v1beta.GetVNCConfigResponse
+	72,  // 177: namespace.cloud.compute.v1beta.ComputeService.GetRemoteDesktopConfig:output_type -> namespace.cloud.compute.v1beta.GetRemoteDesktopConfigResponse
+	74,  // 178: namespace.cloud.compute.v1beta.ComputeService.ReleaseUniqueTag:output_type -> namespace.cloud.compute.v1beta.ReleaseUniqueTagResponse
+	77,  // 179: namespace.cloud.compute.v1beta.ComputeService.OptimizeImage:output_type -> namespace.cloud.compute.v1beta.OptimizeImageProgress
+	77,  // 180: namespace.cloud.compute.v1beta.ComputeService.WaitOptimizeImage:output_type -> namespace.cloud.compute.v1beta.OptimizeImageProgress
+	80,  // 181: namespace.cloud.compute.v1beta.ComputeService.ListInstanceNotifications:output_type -> namespace.cloud.compute.v1beta.ListInstanceNotificationsResponse
+	159, // [159:182] is the sub-list for method output_type
+	136, // [136:159] is the sub-list for method input_type
 	136, // [136:136] is the sub-list for extension type_name
 	136, // [136:136] is the sub-list for extension extendee
 	0,   // [0:136] is the sub-list for field type_name
@@ -9098,7 +9207,7 @@ func file_proto_namespace_cloud_compute_v1beta_compute_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDesc), len(file_proto_namespace_cloud_compute_v1beta_compute_proto_rawDesc)),
 			NumEnums:      16,
-			NumMessages:   112,
+			NumMessages:   114,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -45,9 +45,14 @@ type testHostServer struct {
 
 func newTestHostServer(t *testing.T, seed byte) (*testHostServer, *grpc.ClientConn) {
 	t.Helper()
+	cert, err := json.Marshal(KeyCertEnvelope{
+		Version: EnvelopeVersion, Algorithm: AlgorithmMLDSA65,
+		Payload: []byte(`{"instance_id":"inst_alpha"}`),
+	})
+	assert.NoError(t, err)
 	h := &testHostServer{
 		issuerURL: "https://compute.zrh2.namespaceapis.com",
-		keyCert:   "cert-payload",
+		keyCert:   base64.RawURLEncoding.EncodeToString(cert),
 	}
 	h.rotateKey(seed)
 	h.fetchFn = func(audience, keyID string) (string, time.Time, error) {
@@ -287,6 +292,7 @@ func TestClientKeysSignedEnvelopesAndPoP(t *testing.T) {
 	parsedInline, err := ParseSignedEnvelope(inlineEnv)
 	assert.NoError(t, err)
 	assert.Equal(t, host.issuerURL, parsedInline.Issuer)
+	assert.Equal(t, "inst_alpha", parsedInline.InstanceID)
 	assert.Equal(t, key.KeyID, parsedInline.KeyID)
 	assert.Equal(t, "custom.attest.v1", parsedInline.Context)
 	assert.Equal(t, []byte("artifact-digest"), parsedInline.Payload)
@@ -297,6 +303,7 @@ func TestClientKeysSignedEnvelopesAndPoP(t *testing.T) {
 	parsedDetached, err := ParseSignedEnvelope(detachedEnv)
 	assert.NoError(t, err)
 	assert.Empty(t, parsedDetached.Payload)
+	assert.Equal(t, "inst_alpha", parsedDetached.InstanceID)
 	assert.Equal(t, parsedInline.Signature, parsedDetached.Signature)
 
 	// Reserved protocol context (including PoP) is rejected for SignValue.

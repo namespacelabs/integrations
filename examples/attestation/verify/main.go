@@ -67,6 +67,9 @@ func verify(keysPath, tenant, instance, path, attestationPath string) error {
 	if env.Issuer != claims.Issuer || env.KeyID != key.KeyID || env.Context != signingContext {
 		return errors.New("unexpected envelope issuer, key or signing context")
 	}
+	if env.InstanceID != claims.InstanceID {
+		return errors.New("envelope instance_id does not match the verified certificate")
+	}
 	pub, err := mldsa.NewPublicKey(mldsa.MLDSA44(), key.PublicKey)
 	if err != nil {
 		return err

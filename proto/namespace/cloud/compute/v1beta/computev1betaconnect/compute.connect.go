@@ -5,14 +5,13 @@
 package computev1betaconnect
 
 import (
+	connect "connectrpc.com/connect"
 	context "context"
 	errors "errors"
-	http "net/http"
-	strings "strings"
-
-	connect "connectrpc.com/connect"
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
 	v1beta "namespacelabs.dev/integrations/proto/namespace/cloud/compute/v1beta"
+	http "net/http"
+	strings "strings"
 )
 
 // This is a compile-time assertion to ensure that this generated file and the connect package are
@@ -53,6 +52,9 @@ const (
 	// ComputeServiceDescribeInstanceProcedure is the fully-qualified name of the ComputeService's
 	// DescribeInstance RPC.
 	ComputeServiceDescribeInstanceProcedure = "/namespace.cloud.compute.v1beta.ComputeService/DescribeInstance"
+	// ComputeServiceGetInstanceKeyCertificateProcedure is the fully-qualified name of the
+	// ComputeService's GetInstanceKeyCertificate RPC.
+	ComputeServiceGetInstanceKeyCertificateProcedure = "/namespace.cloud.compute.v1beta.ComputeService/GetInstanceKeyCertificate"
 	// ComputeServiceUpdateInstanceAnnotationsProcedure is the fully-qualified name of the
 	// ComputeService's UpdateInstanceAnnotations RPC.
 	ComputeServiceUpdateInstanceAnnotationsProcedure = "/namespace.cloud.compute.v1beta.ComputeService/UpdateInstanceAnnotations"
@@ -112,6 +114,7 @@ var (
 	computeServiceExtendInstanceMethodDescriptor            = computeServiceServiceDescriptor.Methods().ByName("ExtendInstance")
 	computeServiceStartContainersMethodDescriptor           = computeServiceServiceDescriptor.Methods().ByName("StartContainers")
 	computeServiceDescribeInstanceMethodDescriptor          = computeServiceServiceDescriptor.Methods().ByName("DescribeInstance")
+	computeServiceGetInstanceKeyCertificateMethodDescriptor = computeServiceServiceDescriptor.Methods().ByName("GetInstanceKeyCertificate")
 	computeServiceUpdateInstanceAnnotationsMethodDescriptor = computeServiceServiceDescriptor.Methods().ByName("UpdateInstanceAnnotations")
 	computeServiceDestroyInstanceMethodDescriptor           = computeServiceServiceDescriptor.Methods().ByName("DestroyInstance")
 	computeServiceListInstancesMethodDescriptor             = computeServiceServiceDescriptor.Methods().ByName("ListInstances")
@@ -215,6 +218,10 @@ type ComputeServiceClient interface {
 	// ### Errors
 	// - If the instance does not exist, a `NotFound` status is returned.
 	DescribeInstance(context.Context, *connect.Request[v1beta.DescribeInstanceRequest]) (*connect.Response[v1beta.DescribeInstanceResponse], error)
+	// Retrieves a stored signing key certificate while the signing instance
+	// can be located, including after it exits. Requires instance:get.
+	// Returns NotFound if the key is unknown or the caller cannot access it.
+	GetInstanceKeyCertificate(context.Context, *connect.Request[v1beta.GetInstanceKeyCertificateRequest]) (*connect.Response[v1beta.GetInstanceKeyCertificateResponse], error)
 	// Atomically applies user annotation operations in order without restarting the instance.
 	// Annotations are descriptive metadata, separate from labels and attachments;
 	// they are not used for policy matching or workload identity claims.
@@ -365,6 +372,12 @@ func NewComputeServiceClient(httpClient connect.HTTPClient, baseURL string, opts
 			connect.WithSchema(computeServiceDescribeInstanceMethodDescriptor),
 			connect.WithClientOptions(opts...),
 		),
+		getInstanceKeyCertificate: connect.NewClient[v1beta.GetInstanceKeyCertificateRequest, v1beta.GetInstanceKeyCertificateResponse](
+			httpClient,
+			baseURL+ComputeServiceGetInstanceKeyCertificateProcedure,
+			connect.WithSchema(computeServiceGetInstanceKeyCertificateMethodDescriptor),
+			connect.WithClientOptions(opts...),
+		),
 		updateInstanceAnnotations: connect.NewClient[v1beta.UpdateInstanceAnnotationsRequest, v1beta.UpdateInstanceAnnotationsResponse](
 			httpClient,
 			baseURL+ComputeServiceUpdateInstanceAnnotationsProcedure,
@@ -472,6 +485,7 @@ type computeServiceClient struct {
 	extendInstance            *connect.Client[v1beta.ExtendInstanceRequest, v1beta.ExtendInstanceResponse]
 	startContainers           *connect.Client[v1beta.StartContainersRequest, v1beta.StartContainersResponse]
 	describeInstance          *connect.Client[v1beta.DescribeInstanceRequest, v1beta.DescribeInstanceResponse]
+	getInstanceKeyCertificate *connect.Client[v1beta.GetInstanceKeyCertificateRequest, v1beta.GetInstanceKeyCertificateResponse]
 	updateInstanceAnnotations *connect.Client[v1beta.UpdateInstanceAnnotationsRequest, v1beta.UpdateInstanceAnnotationsResponse]
 	destroyInstance           *connect.Client[v1beta.DestroyInstanceRequest, emptypb.Empty]
 	listInstances             *connect.Client[v1beta.ListInstancesRequest, v1beta.ListInstancesResponse]
@@ -518,6 +532,12 @@ func (c *computeServiceClient) StartContainers(ctx context.Context, req *connect
 // DescribeInstance calls namespace.cloud.compute.v1beta.ComputeService.DescribeInstance.
 func (c *computeServiceClient) DescribeInstance(ctx context.Context, req *connect.Request[v1beta.DescribeInstanceRequest]) (*connect.Response[v1beta.DescribeInstanceResponse], error) {
 	return c.describeInstance.CallUnary(ctx, req)
+}
+
+// GetInstanceKeyCertificate calls
+// namespace.cloud.compute.v1beta.ComputeService.GetInstanceKeyCertificate.
+func (c *computeServiceClient) GetInstanceKeyCertificate(ctx context.Context, req *connect.Request[v1beta.GetInstanceKeyCertificateRequest]) (*connect.Response[v1beta.GetInstanceKeyCertificateResponse], error) {
+	return c.getInstanceKeyCertificate.CallUnary(ctx, req)
 }
 
 // UpdateInstanceAnnotations calls
@@ -690,6 +710,10 @@ type ComputeServiceHandler interface {
 	// ### Errors
 	// - If the instance does not exist, a `NotFound` status is returned.
 	DescribeInstance(context.Context, *connect.Request[v1beta.DescribeInstanceRequest]) (*connect.Response[v1beta.DescribeInstanceResponse], error)
+	// Retrieves a stored signing key certificate while the signing instance
+	// can be located, including after it exits. Requires instance:get.
+	// Returns NotFound if the key is unknown or the caller cannot access it.
+	GetInstanceKeyCertificate(context.Context, *connect.Request[v1beta.GetInstanceKeyCertificateRequest]) (*connect.Response[v1beta.GetInstanceKeyCertificateResponse], error)
 	// Atomically applies user annotation operations in order without restarting the instance.
 	// Annotations are descriptive metadata, separate from labels and attachments;
 	// they are not used for policy matching or workload identity claims.
@@ -836,6 +860,12 @@ func NewComputeServiceHandler(svc ComputeServiceHandler, opts ...connect.Handler
 		connect.WithSchema(computeServiceDescribeInstanceMethodDescriptor),
 		connect.WithHandlerOptions(opts...),
 	)
+	computeServiceGetInstanceKeyCertificateHandler := connect.NewUnaryHandler(
+		ComputeServiceGetInstanceKeyCertificateProcedure,
+		svc.GetInstanceKeyCertificate,
+		connect.WithSchema(computeServiceGetInstanceKeyCertificateMethodDescriptor),
+		connect.WithHandlerOptions(opts...),
+	)
 	computeServiceUpdateInstanceAnnotationsHandler := connect.NewUnaryHandler(
 		ComputeServiceUpdateInstanceAnnotationsProcedure,
 		svc.UpdateInstanceAnnotations,
@@ -946,6 +976,8 @@ func NewComputeServiceHandler(svc ComputeServiceHandler, opts ...connect.Handler
 			computeServiceStartContainersHandler.ServeHTTP(w, r)
 		case ComputeServiceDescribeInstanceProcedure:
 			computeServiceDescribeInstanceHandler.ServeHTTP(w, r)
+		case ComputeServiceGetInstanceKeyCertificateProcedure:
+			computeServiceGetInstanceKeyCertificateHandler.ServeHTTP(w, r)
 		case ComputeServiceUpdateInstanceAnnotationsProcedure:
 			computeServiceUpdateInstanceAnnotationsHandler.ServeHTTP(w, r)
 		case ComputeServiceDestroyInstanceProcedure:
@@ -1009,6 +1041,10 @@ func (UnimplementedComputeServiceHandler) StartContainers(context.Context, *conn
 
 func (UnimplementedComputeServiceHandler) DescribeInstance(context.Context, *connect.Request[v1beta.DescribeInstanceRequest]) (*connect.Response[v1beta.DescribeInstanceResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("namespace.cloud.compute.v1beta.ComputeService.DescribeInstance is not implemented"))
+}
+
+func (UnimplementedComputeServiceHandler) GetInstanceKeyCertificate(context.Context, *connect.Request[v1beta.GetInstanceKeyCertificateRequest]) (*connect.Response[v1beta.GetInstanceKeyCertificateResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("namespace.cloud.compute.v1beta.ComputeService.GetInstanceKeyCertificate is not implemented"))
 }
 
 func (UnimplementedComputeServiceHandler) UpdateInstanceAnnotations(context.Context, *connect.Request[v1beta.UpdateInstanceAnnotationsRequest]) (*connect.Response[v1beta.UpdateInstanceAnnotationsResponse], error) {

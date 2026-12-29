@@ -8,7 +8,6 @@ package computev1beta
 
 import (
 	context "context"
-
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
@@ -27,6 +26,7 @@ const (
 	ComputeService_ExtendInstance_FullMethodName            = "/namespace.cloud.compute.v1beta.ComputeService/ExtendInstance"
 	ComputeService_StartContainers_FullMethodName           = "/namespace.cloud.compute.v1beta.ComputeService/StartContainers"
 	ComputeService_DescribeInstance_FullMethodName          = "/namespace.cloud.compute.v1beta.ComputeService/DescribeInstance"
+	ComputeService_GetInstanceKeyCertificate_FullMethodName = "/namespace.cloud.compute.v1beta.ComputeService/GetInstanceKeyCertificate"
 	ComputeService_UpdateInstanceAnnotations_FullMethodName = "/namespace.cloud.compute.v1beta.ComputeService/UpdateInstanceAnnotations"
 	ComputeService_DestroyInstance_FullMethodName           = "/namespace.cloud.compute.v1beta.ComputeService/DestroyInstance"
 	ComputeService_ListInstances_FullMethodName             = "/namespace.cloud.compute.v1beta.ComputeService/ListInstances"
@@ -216,6 +216,10 @@ type ComputeServiceClient interface {
 	// ### Errors
 	// - If the instance does not exist, a `NotFound` status is returned.
 	DescribeInstance(ctx context.Context, in *DescribeInstanceRequest, opts ...grpc.CallOption) (*DescribeInstanceResponse, error)
+	// Retrieves a stored signing key certificate while the signing instance
+	// can be located, including after it exits. Requires instance:get.
+	// Returns NotFound if the key is unknown or the caller cannot access it.
+	GetInstanceKeyCertificate(ctx context.Context, in *GetInstanceKeyCertificateRequest, opts ...grpc.CallOption) (*GetInstanceKeyCertificateResponse, error)
 	// Atomically applies user annotation operations in order without restarting the instance.
 	// Annotations are descriptive metadata, separate from labels and attachments;
 	// they are not used for policy matching or workload identity claims.
@@ -391,6 +395,16 @@ func (c *computeServiceClient) DescribeInstance(ctx context.Context, in *Describ
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(DescribeInstanceResponse)
 	err := c.cc.Invoke(ctx, ComputeService_DescribeInstance_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *computeServiceClient) GetInstanceKeyCertificate(ctx context.Context, in *GetInstanceKeyCertificateRequest, opts ...grpc.CallOption) (*GetInstanceKeyCertificateResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetInstanceKeyCertificateResponse)
+	err := c.cc.Invoke(ctx, ComputeService_GetInstanceKeyCertificate_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -746,6 +760,10 @@ type ComputeServiceServer interface {
 	// ### Errors
 	// - If the instance does not exist, a `NotFound` status is returned.
 	DescribeInstance(context.Context, *DescribeInstanceRequest) (*DescribeInstanceResponse, error)
+	// Retrieves a stored signing key certificate while the signing instance
+	// can be located, including after it exits. Requires instance:get.
+	// Returns NotFound if the key is unknown or the caller cannot access it.
+	GetInstanceKeyCertificate(context.Context, *GetInstanceKeyCertificateRequest) (*GetInstanceKeyCertificateResponse, error)
 	// Atomically applies user annotation operations in order without restarting the instance.
 	// Annotations are descriptive metadata, separate from labels and attachments;
 	// they are not used for policy matching or workload identity claims.
@@ -875,6 +893,9 @@ func (UnimplementedComputeServiceServer) StartContainers(context.Context, *Start
 }
 func (UnimplementedComputeServiceServer) DescribeInstance(context.Context, *DescribeInstanceRequest) (*DescribeInstanceResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method DescribeInstance not implemented")
+}
+func (UnimplementedComputeServiceServer) GetInstanceKeyCertificate(context.Context, *GetInstanceKeyCertificateRequest) (*GetInstanceKeyCertificateResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetInstanceKeyCertificate not implemented")
 }
 func (UnimplementedComputeServiceServer) UpdateInstanceAnnotations(context.Context, *UpdateInstanceAnnotationsRequest) (*UpdateInstanceAnnotationsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method UpdateInstanceAnnotations not implemented")
@@ -1042,6 +1063,24 @@ func _ComputeService_DescribeInstance_Handler(srv interface{}, ctx context.Conte
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(ComputeServiceServer).DescribeInstance(ctx, req.(*DescribeInstanceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ComputeService_GetInstanceKeyCertificate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetInstanceKeyCertificateRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ComputeServiceServer).GetInstanceKeyCertificate(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ComputeService_GetInstanceKeyCertificate_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ComputeServiceServer).GetInstanceKeyCertificate(ctx, req.(*GetInstanceKeyCertificateRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1346,6 +1385,10 @@ var ComputeService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DescribeInstance",
 			Handler:    _ComputeService_DescribeInstance_Handler,
+		},
+		{
+			MethodName: "GetInstanceKeyCertificate",
+			Handler:    _ComputeService_GetInstanceKeyCertificate_Handler,
 		},
 		{
 			MethodName: "UpdateInstanceAnnotations",
