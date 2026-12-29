@@ -11,6 +11,9 @@ The SDK also handles credential management for you:
 
 And then use the resulting `api.TokenSource` with the APIs.
 
+The [attestation example](examples/attestation) shows how to sign a build artifact's
+digest with a host-held instance key and verify it offline.
+
 ### Compute SDK
 
 The Namespace Compute SDK can be found at `api/compute`.
