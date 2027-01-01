@@ -23,15 +23,67 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type EnsureGradleCacheRequest_Mode int32
+
+const (
+	EnsureGradleCacheRequest_MODE_UNSPECIFIED EnsureGradleCacheRequest_Mode = 0
+	EnsureGradleCacheRequest_MODE_BASIC       EnsureGradleCacheRequest_Mode = 1
+	EnsureGradleCacheRequest_MODE_LOCAL_PROXY EnsureGradleCacheRequest_Mode = 2
+)
+
+// Enum value maps for EnsureGradleCacheRequest_Mode.
+var (
+	EnsureGradleCacheRequest_Mode_name = map[int32]string{
+		0: "MODE_UNSPECIFIED",
+		1: "MODE_BASIC",
+		2: "MODE_LOCAL_PROXY",
+	}
+	EnsureGradleCacheRequest_Mode_value = map[string]int32{
+		"MODE_UNSPECIFIED": 0,
+		"MODE_BASIC":       1,
+		"MODE_LOCAL_PROXY": 2,
+	}
+)
+
+func (x EnsureGradleCacheRequest_Mode) Enum() *EnsureGradleCacheRequest_Mode {
+	p := new(EnsureGradleCacheRequest_Mode)
+	*p = x
+	return p
+}
+
+func (x EnsureGradleCacheRequest_Mode) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (EnsureGradleCacheRequest_Mode) Descriptor() protoreflect.EnumDescriptor {
+	return file_proto_namespace_cloud_integrations_gradle_v1beta_gradle_proto_enumTypes[0].Descriptor()
+}
+
+func (EnsureGradleCacheRequest_Mode) Type() protoreflect.EnumType {
+	return &file_proto_namespace_cloud_integrations_gradle_v1beta_gradle_proto_enumTypes[0]
+}
+
+func (x EnsureGradleCacheRequest_Mode) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use EnsureGradleCacheRequest_Mode.Descriptor instead.
+func (EnsureGradleCacheRequest_Mode) EnumDescriptor() ([]byte, []int) {
+	return file_proto_namespace_cloud_integrations_gradle_v1beta_gradle_proto_rawDescGZIP(), []int{0, 0}
+}
+
 type EnsureGradleCacheRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// A name of the cache.
 	Name string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
 	// Optional site preference (e.g., "iad", "ord"). If not set, the site is
 	// determined from the caller's location or workload context.
-	Site          string `protobuf:"bytes,2,opt,name=site,proto3" json:"site,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Site string `protobuf:"bytes,2,opt,name=site,proto3" json:"site,omitempty"`
+	// An empty list means Basic only for compatibility with older clients.
+	// DPoP callers must explicitly advertise MODE_LOCAL_PROXY.
+	SupportedModes []EnsureGradleCacheRequest_Mode `protobuf:"varint,3,rep,packed,name=supported_modes,json=supportedModes,proto3,enum=namespace.cloud.integrations.gradle.v1beta.EnsureGradleCacheRequest_Mode" json:"supported_modes,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *EnsureGradleCacheRequest) Reset() {
@@ -78,16 +130,27 @@ func (x *EnsureGradleCacheRequest) GetSite() string {
 	return ""
 }
 
+func (x *EnsureGradleCacheRequest) GetSupportedModes() []EnsureGradleCacheRequest_Mode {
+	if x != nil {
+		return x.SupportedModes
+	}
+	return nil
+}
+
 type EnsureGradleCacheResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The URL endpoint for the Gradle build cache.
 	CacheEndpointUrl string `protobuf:"bytes,1,opt,name=cache_endpoint_url,json=cacheEndpointUrl,proto3" json:"cache_endpoint_url,omitempty"`
 	Username         string `protobuf:"bytes,2,opt,name=username,proto3" json:"username,omitempty"`
 	Password         string `protobuf:"bytes,3,opt,name=password,proto3" json:"password,omitempty"`
-	// Until when is the returned cache configuration usable.
+	// Expiration of the returned Basic credentials, if present.
 	ExpiresAt *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
 	// The site where the cache is located (e.g., "iad", "ord").
-	Site          string `protobuf:"bytes,5,opt,name=site,proto3" json:"site,omitempty"`
+	Site string `protobuf:"bytes,5,opt,name=site,proto3" json:"site,omitempty"`
+	// When present, start a local proxy for cache_endpoint_url and generate
+	// local credentials at startup. The proxy signs each upstream request.
+	// No username, password or expiration is returned in this mode.
+	RunLocalProxy *EnsureGradleCacheResponse_RunLocalProxy `protobuf:"bytes,6,opt,name=run_local_proxy,json=runLocalProxy,proto3" json:"run_local_proxy,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -155,6 +218,13 @@ func (x *EnsureGradleCacheResponse) GetSite() string {
 		return x.Site
 	}
 	return ""
+}
+
+func (x *EnsureGradleCacheResponse) GetRunLocalProxy() *EnsureGradleCacheResponse_RunLocalProxy {
+	if x != nil {
+		return x.RunLocalProxy
+	}
+	return nil
 }
 
 type GetAccessPolicyRequest struct {
@@ -247,21 +317,65 @@ func (x *AccessPolicy) GetRequiredPermission() []*v1beta.Permission {
 	return nil
 }
 
+type EnsureGradleCacheResponse_RunLocalProxy struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EnsureGradleCacheResponse_RunLocalProxy) Reset() {
+	*x = EnsureGradleCacheResponse_RunLocalProxy{}
+	mi := &file_proto_namespace_cloud_integrations_gradle_v1beta_gradle_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EnsureGradleCacheResponse_RunLocalProxy) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EnsureGradleCacheResponse_RunLocalProxy) ProtoMessage() {}
+
+func (x *EnsureGradleCacheResponse_RunLocalProxy) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_namespace_cloud_integrations_gradle_v1beta_gradle_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EnsureGradleCacheResponse_RunLocalProxy.ProtoReflect.Descriptor instead.
+func (*EnsureGradleCacheResponse_RunLocalProxy) Descriptor() ([]byte, []int) {
+	return file_proto_namespace_cloud_integrations_gradle_v1beta_gradle_proto_rawDescGZIP(), []int{1, 0}
+}
+
 var File_proto_namespace_cloud_integrations_gradle_v1beta_gradle_proto protoreflect.FileDescriptor
 
 const file_proto_namespace_cloud_integrations_gradle_v1beta_gradle_proto_rawDesc = "" +
 	"\n" +
-	"=proto/namespace/cloud/integrations/gradle/v1beta/gradle.proto\x12*namespace.cloud.integrations.gradle.v1beta\x1a\x1fgoogle/protobuf/timestamp.proto\x1a,proto/namespace/cloud/iam/v1beta/authz.proto\"B\n" +
+	"=proto/namespace/cloud/integrations/gradle/v1beta/gradle.proto\x12*namespace.cloud.integrations.gradle.v1beta\x1a\x1fgoogle/protobuf/timestamp.proto\x1a,proto/namespace/cloud/iam/v1beta/authz.proto\"\xfa\x01\n" +
 	"\x18EnsureGradleCacheRequest\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x12\n" +
-	"\x04site\x18\x02 \x01(\tR\x04site\"\xd0\x01\n" +
+	"\x04site\x18\x02 \x01(\tR\x04site\x12r\n" +
+	"\x0fsupported_modes\x18\x03 \x03(\x0e2I.namespace.cloud.integrations.gradle.v1beta.EnsureGradleCacheRequest.ModeR\x0esupportedModes\"B\n" +
+	"\x04Mode\x12\x14\n" +
+	"\x10MODE_UNSPECIFIED\x10\x00\x12\x0e\n" +
+	"\n" +
+	"MODE_BASIC\x10\x01\x12\x14\n" +
+	"\x10MODE_LOCAL_PROXY\x10\x02\"\xde\x02\n" +
 	"\x19EnsureGradleCacheResponse\x12,\n" +
 	"\x12cache_endpoint_url\x18\x01 \x01(\tR\x10cacheEndpointUrl\x12\x1a\n" +
 	"\busername\x18\x02 \x01(\tR\busername\x12\x1a\n" +
 	"\bpassword\x18\x03 \x01(\tR\bpassword\x129\n" +
 	"\n" +
 	"expires_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\x12\x12\n" +
-	"\x04site\x18\x05 \x01(\tR\x04site\",\n" +
+	"\x04site\x18\x05 \x01(\tR\x04site\x12{\n" +
+	"\x0frun_local_proxy\x18\x06 \x01(\v2S.namespace.cloud.integrations.gradle.v1beta.EnsureGradleCacheResponse.RunLocalProxyR\rrunLocalProxy\x1a\x0f\n" +
+	"\rRunLocalProxy\",\n" +
 	"\x16GetAccessPolicyRequest\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\"g\n" +
 	"\fAccessPolicy\x12W\n" +
@@ -283,27 +397,32 @@ func file_proto_namespace_cloud_integrations_gradle_v1beta_gradle_proto_rawDescG
 	return file_proto_namespace_cloud_integrations_gradle_v1beta_gradle_proto_rawDescData
 }
 
-var file_proto_namespace_cloud_integrations_gradle_v1beta_gradle_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
+var file_proto_namespace_cloud_integrations_gradle_v1beta_gradle_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_proto_namespace_cloud_integrations_gradle_v1beta_gradle_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
 var file_proto_namespace_cloud_integrations_gradle_v1beta_gradle_proto_goTypes = []any{
-	(*EnsureGradleCacheRequest)(nil),  // 0: namespace.cloud.integrations.gradle.v1beta.EnsureGradleCacheRequest
-	(*EnsureGradleCacheResponse)(nil), // 1: namespace.cloud.integrations.gradle.v1beta.EnsureGradleCacheResponse
-	(*GetAccessPolicyRequest)(nil),    // 2: namespace.cloud.integrations.gradle.v1beta.GetAccessPolicyRequest
-	(*AccessPolicy)(nil),              // 3: namespace.cloud.integrations.gradle.v1beta.AccessPolicy
-	(*timestamppb.Timestamp)(nil),     // 4: google.protobuf.Timestamp
-	(*v1beta.Permission)(nil),         // 5: namespace.cloud.iam.v1beta.Permission
+	(EnsureGradleCacheRequest_Mode)(0),              // 0: namespace.cloud.integrations.gradle.v1beta.EnsureGradleCacheRequest.Mode
+	(*EnsureGradleCacheRequest)(nil),                // 1: namespace.cloud.integrations.gradle.v1beta.EnsureGradleCacheRequest
+	(*EnsureGradleCacheResponse)(nil),               // 2: namespace.cloud.integrations.gradle.v1beta.EnsureGradleCacheResponse
+	(*GetAccessPolicyRequest)(nil),                  // 3: namespace.cloud.integrations.gradle.v1beta.GetAccessPolicyRequest
+	(*AccessPolicy)(nil),                            // 4: namespace.cloud.integrations.gradle.v1beta.AccessPolicy
+	(*EnsureGradleCacheResponse_RunLocalProxy)(nil), // 5: namespace.cloud.integrations.gradle.v1beta.EnsureGradleCacheResponse.RunLocalProxy
+	(*timestamppb.Timestamp)(nil),                   // 6: google.protobuf.Timestamp
+	(*v1beta.Permission)(nil),                       // 7: namespace.cloud.iam.v1beta.Permission
 }
 var file_proto_namespace_cloud_integrations_gradle_v1beta_gradle_proto_depIdxs = []int32{
-	4, // 0: namespace.cloud.integrations.gradle.v1beta.EnsureGradleCacheResponse.expires_at:type_name -> google.protobuf.Timestamp
-	5, // 1: namespace.cloud.integrations.gradle.v1beta.AccessPolicy.required_permission:type_name -> namespace.cloud.iam.v1beta.Permission
-	0, // 2: namespace.cloud.integrations.gradle.v1beta.GradleCacheService.EnsureGradleCache:input_type -> namespace.cloud.integrations.gradle.v1beta.EnsureGradleCacheRequest
-	2, // 3: namespace.cloud.integrations.gradle.v1beta.GradleCacheService.GetAccessPolicy:input_type -> namespace.cloud.integrations.gradle.v1beta.GetAccessPolicyRequest
-	1, // 4: namespace.cloud.integrations.gradle.v1beta.GradleCacheService.EnsureGradleCache:output_type -> namespace.cloud.integrations.gradle.v1beta.EnsureGradleCacheResponse
-	3, // 5: namespace.cloud.integrations.gradle.v1beta.GradleCacheService.GetAccessPolicy:output_type -> namespace.cloud.integrations.gradle.v1beta.AccessPolicy
-	4, // [4:6] is the sub-list for method output_type
-	2, // [2:4] is the sub-list for method input_type
-	2, // [2:2] is the sub-list for extension type_name
-	2, // [2:2] is the sub-list for extension extendee
-	0, // [0:2] is the sub-list for field type_name
+	0, // 0: namespace.cloud.integrations.gradle.v1beta.EnsureGradleCacheRequest.supported_modes:type_name -> namespace.cloud.integrations.gradle.v1beta.EnsureGradleCacheRequest.Mode
+	6, // 1: namespace.cloud.integrations.gradle.v1beta.EnsureGradleCacheResponse.expires_at:type_name -> google.protobuf.Timestamp
+	5, // 2: namespace.cloud.integrations.gradle.v1beta.EnsureGradleCacheResponse.run_local_proxy:type_name -> namespace.cloud.integrations.gradle.v1beta.EnsureGradleCacheResponse.RunLocalProxy
+	7, // 3: namespace.cloud.integrations.gradle.v1beta.AccessPolicy.required_permission:type_name -> namespace.cloud.iam.v1beta.Permission
+	1, // 4: namespace.cloud.integrations.gradle.v1beta.GradleCacheService.EnsureGradleCache:input_type -> namespace.cloud.integrations.gradle.v1beta.EnsureGradleCacheRequest
+	3, // 5: namespace.cloud.integrations.gradle.v1beta.GradleCacheService.GetAccessPolicy:input_type -> namespace.cloud.integrations.gradle.v1beta.GetAccessPolicyRequest
+	2, // 6: namespace.cloud.integrations.gradle.v1beta.GradleCacheService.EnsureGradleCache:output_type -> namespace.cloud.integrations.gradle.v1beta.EnsureGradleCacheResponse
+	4, // 7: namespace.cloud.integrations.gradle.v1beta.GradleCacheService.GetAccessPolicy:output_type -> namespace.cloud.integrations.gradle.v1beta.AccessPolicy
+	6, // [6:8] is the sub-list for method output_type
+	4, // [4:6] is the sub-list for method input_type
+	4, // [4:4] is the sub-list for extension type_name
+	4, // [4:4] is the sub-list for extension extendee
+	0, // [0:4] is the sub-list for field type_name
 }
 
 func init() { file_proto_namespace_cloud_integrations_gradle_v1beta_gradle_proto_init() }
@@ -316,13 +435,14 @@ func file_proto_namespace_cloud_integrations_gradle_v1beta_gradle_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_namespace_cloud_integrations_gradle_v1beta_gradle_proto_rawDesc), len(file_proto_namespace_cloud_integrations_gradle_v1beta_gradle_proto_rawDesc)),
-			NumEnums:      0,
-			NumMessages:   4,
+			NumEnums:      1,
+			NumMessages:   5,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
 		GoTypes:           file_proto_namespace_cloud_integrations_gradle_v1beta_gradle_proto_goTypes,
 		DependencyIndexes: file_proto_namespace_cloud_integrations_gradle_v1beta_gradle_proto_depIdxs,
+		EnumInfos:         file_proto_namespace_cloud_integrations_gradle_v1beta_gradle_proto_enumTypes,
 		MessageInfos:      file_proto_namespace_cloud_integrations_gradle_v1beta_gradle_proto_msgTypes,
 	}.Build()
 	File_proto_namespace_cloud_integrations_gradle_v1beta_gradle_proto = out.File

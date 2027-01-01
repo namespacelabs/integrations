@@ -40,7 +40,7 @@ const (
 //
 // ## Authentication
 //
-// Calls require a *tenant token* passed as a Bearer token.
+// Calls accept a tenant Bearer token or a workload grant with a DPoP proof.
 // See the [IAM API](https://buf.build/namespace/cloud/docs/main:namespace.cloud.iam.v1beta)
 // for obtaining tokens.
 type GradleCacheServiceClient interface {
@@ -96,7 +96,7 @@ func (c *gradleCacheServiceClient) GetAccessPolicy(ctx context.Context, in *GetA
 //
 // ## Authentication
 //
-// Calls require a *tenant token* passed as a Bearer token.
+// Calls accept a tenant Bearer token or a workload grant with a DPoP proof.
 // See the [IAM API](https://buf.build/namespace/cloud/docs/main:namespace.cloud.iam.v1beta)
 // for obtaining tokens.
 type GradleCacheServiceServer interface {
